@@ -1,6 +1,6 @@
 ---
 name: mock-interview
-description: Build, run, retry, and debrief AI-assisted mock coding interviews in this workspace (codebase tickets, seeded-bug problems, and any other format in formats/). Use this whenever the user wants to start or continue a mock interview, asks for a new practice question/exercise/ticket ("make me a new question", "something I haven't done", "slightly easier/harder", "round 1/2"), wants to install or run a library exercise (lrucache, throttle, ...), retry an attempt, get hints, end the interview, see the answer, get coached or debriefed, publish an exercise to the library, or export an interview transcript — even if they don't say "skill" or "mock interview" explicitly.
+description: Build, run, retry, and debrief AI-assisted mock coding interviews in this workspace (problem types in formats/: codebase tickets, seeded-bug problems, walkthrough-first, spec-first design, and any added later). Use this whenever the user wants to start or continue a mock interview, asks for a new practice question/exercise/ticket ("make me a new question", "something I haven't done", "slightly easier/harder", "round 1/2"), wants to install or run a library exercise (lrucache, throttle, ...), retry an attempt, get hints, end the interview, see the answer, get coached or debriefed, publish an exercise to the library, or export an interview transcript — even if they don't say "skill" or "mock interview" explicitly.
 ---
 
 # Mock interview runner
@@ -11,7 +11,7 @@ repo. The user is the candidate.
 ## Read first, every session
 
 1. [interviewer.md](interviewer.md): how the round works, interviewer behaviour, debrief rubric.
-2. The exercise's **format** file `formats/<format>.md`, **platform** file `platforms/<platform>.md`
+2. The exercise's **format** (problem type) file `formats/<format>.md`, **platform** file `platforms/<platform>.md`
    (none for `local`), and **profile** `profiles/<profile>.md`. These three are listed in the
    exercise's `exercise.json`. For a new build, the user's request picks them.
 3. `me/progress/profile.md` if it exists: the candidate's strengths and weak spots, to aim
@@ -57,8 +57,8 @@ candidate would see before the debrief.
    if present. A concept the candidate missed may come back if the form and domain are new; say
    so in the notes.
 2. **Pick the format.** If the request doesn't make the format and round clear, ask one question
-   that covers both, e.g. "Which format: codebase ticket, seeded-bug problem, or another one from
-   formats/? And round 1 or 2?". Don't ask anything else. Then follow that format file's build
+   that covers both, e.g. "Which problem type: codebase ticket, seeded-bug problem, walkthrough
+   first, or spec-first design? And round 1 or 2?" (list whatever is in formats/). Don't ask anything else. Then follow that format file's build
    section.
 3. **Keep it short.** Size it for the profile's working time (round 1 ≈ 45 minutes). For "harder",
    make the bug harder to *reach*, not the repo bigger. See the profile.

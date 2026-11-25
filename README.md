@@ -28,7 +28,7 @@ Requirements: Claude Code, Python 3.10+, git.
 .claude/skills/mock-interview/
   SKILL.md          how Claude builds, runs and debriefs (start here to change behaviour)
   interviewer.md    interviewer behaviour, candidate workflow, debrief rubric
-  formats/          one file per kind of round: what the task is, how to build it, how to grade it
+  formats/          one file per problem type: ticket, seeded-problem, walkthrough, spec-first
   platforms/        environment constraints (e.g. hackerrank: no git history, ZIP import)
   profiles/         timing and round shapes (default: ~45 working minutes in round 1)
   genres.json       controlled vocabulary: difficulty, domains, bug classes, traits
@@ -65,7 +65,7 @@ python3 -I tools/catalog.py check     # validate metadata against the vocabulary
 
 ## Extending
 
-- **New kind of round:** add `formats/<id>.md` with sections for the task, what's handed out,
+- **New problem type** (e.g. a lesson from a real round): add `formats/<id>.md` with sections for the task, what's handed out,
   building, interviewer notes and rubric. Copy an existing format file.
 - **New platform or company shape:** add `platforms/<id>.md` or `profiles/<id>.md`.
 - **New vocabulary:** add domains, bug classes or traits to `genres.json`.
