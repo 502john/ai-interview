@@ -35,6 +35,16 @@ STATUS_TEMPLATE = "Status: not yet run (library copy). Update this line when an 
 MILESTONES_TEMPLATE = "Milestones: start · repro · first hypothesis · root cause named · first fix · hidden green"
 
 
+def milestone_labels(line: str) -> str:
+    """Keep the exercise's milestone names, drop the times and remarks recorded during a run."""
+    labels = []
+    for part in line.split(":", 1)[1].split("·"):
+        label = re.split(r"\s+(?:\d{1,2}:\d{2}|\(|-(?:\s|$))|\s*;", part.strip(), maxsplit=1)[0].strip(" -")
+        if label:
+            labels.append(label)
+    return "Milestones: " + " · ".join(labels) if labels else MILESTONES_TEMPLATE
+
+
 def sanitize_notes(text: str, meta: dict) -> str:
     out: list[str] = []
     lines = text.splitlines()
@@ -64,7 +74,7 @@ def sanitize_notes(text: str, meta: dict) -> str:
                 i += 1
             continue
         if in_header and line.startswith("Milestones:"):
-            out.append(MILESTONES_TEMPLATE)
+            out.append(milestone_labels(line))
             i += 1
             continue
         out.append(line)
