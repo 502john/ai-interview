@@ -11,7 +11,9 @@ Writes  library/<name>/repo.bundle   git bundle of main
 
 Personal data removed from the notes: the title is normalized, the Status and Milestones lines (replaced with blank
 templates), any "## Focus ..." section (aimed at one candidate's weak spots), and the body of
-"## Log". The script refuses to publish if an absolute home path or the local user name remains.
+"## Log". Before writing anything, it scans the key, the ticket, every file on main and every
+commit's author and message for machine paths (home, temp and scratch dirs, Claude project dirs)
+and for your OS user name, git name and git email. If it finds any, it refuses and writes nothing.
 """
 
 from __future__ import annotations
@@ -72,15 +74,36 @@ def sanitize_notes(text: str, meta: dict) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def leaks(text: str) -> list[str]:
+PATH_PATTERNS = re.compile(
+    r"/Users/|/home/|/private/(?:tmp|var)/|/var/folders/|\bclaude-\d+\b|-Users-|\.claude/projects|[A-Za-z]:\\\\Users"
+)
+
+
+def identifiers() -> list[str]:
+    """Things that identify the person publishing: OS user name, git name (and its parts), git email."""
+    ids = {getpass.getuser()}
+    for key in ("user.name", "user.email"):
+        value = subprocess.run(["git", "config", key], capture_output=True, text=True).stdout.strip()
+        if value:
+            ids.add(value)
+            if key == "user.name":
+                ids |= {part for part in value.split() if len(part) >= 3}
+    return sorted(i for i in ids if i)
+
+
+def leaks(text: str, ids: list[str]) -> list[str]:
     found = []
-    home = str(Path.home())
-    if home in text:
-        found.append(home)
-    user = getpass.getuser()
-    if re.search(rf"/{re.escape(user)}/|/Users/|/home/", text):
-        found.append("absolute user path")
+    match = PATH_PATTERNS.search(text)
+    if match:
+        found.append(f"machine path near {text[max(0, match.start() - 20):match.end() + 20]!r}")
+    for ident in ids:
+        if re.search(rf"(?<![A-Za-z0-9]){re.escape(ident)}(?![A-Za-z0-9])", text, re.I):
+            found.append(f"identifier {ident!r}")
     return found
+
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True).stdout
 
 
 def main() -> int:
@@ -98,17 +121,24 @@ def main() -> int:
     if lib.exists() and not force:
         print(f"library/{name} exists; pass --force to replace it")
         return 1
-    lib.mkdir(parents=True, exist_ok=True)
 
-    subprocess.run(["git", "-C", str(repo), "bundle", "create", str(lib / "repo.bundle"), "main"],
-                   check=True, capture_output=True)
-    tracked = subprocess.run(["git", "-C", str(repo), "ls-files", "TICKET.md"],
-                             check=True, capture_output=True, text=True).stdout.strip()
-    if not tracked and (repo / "TICKET.md").exists():
-        (lib / "TICKET.md").write_text((repo / "TICKET.md").read_text())
-
+    ids = identifiers()
     meta = json.loads((key / "exercise.json").read_text())
-    problems: list[str] = []
+    problems: list[str] = [f"exercise.json: {leak}" for leak in leaks(json.dumps(meta), ids)]
+
+    # Everything that goes into the bundle: every file on main, plus authors and messages of every commit.
+    problems += [f"repo commits: {leak}" for leak in leaks(git(repo, "log", "main", "--format=%an%n%ae%n%cn%n%ce%n%B"), ids)]
+    for path in git(repo, "ls-tree", "-r", "--name-only", "main").splitlines():
+        try:
+            text = subprocess.run(["git", "-C", str(repo), "show", f"main:{path}"], check=True, capture_output=True).stdout.decode()
+        except UnicodeDecodeError:
+            continue
+        problems += [f"repo {path}: {leak}" for leak in leaks(text, ids)]
+    tracked = git(repo, "ls-files", "TICKET.md").strip()
+    ticket = (repo / "TICKET.md").read_text() if not tracked and (repo / "TICKET.md").exists() else None
+    if ticket is not None:
+        problems += [f"TICKET.md: {leak}" for leak in leaks(ticket, ids)]
+
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
         for path in sorted(key.rglob("*")):
@@ -121,16 +151,20 @@ def main() -> int:
             if rel.as_posix() == "interviewer_notes.md":
                 data = sanitize_notes(data.decode(), meta).encode()
             try:
-                problems += [f"{rel}: {leak}" for leak in leaks(data.decode())]
+                problems += [f"key {rel}: {leak}" for leak in leaks(data.decode(), ids)]
             except UnicodeDecodeError:
                 pass
             info = tarfile.TarInfo(rel.as_posix())
             info.size, info.mode, info.mtime = len(data), path.stat().st_mode & 0o777, 0
             tar.addfile(info, io.BytesIO(data))
-    problems += [f"exercise.json: {leak}" for leak in leaks(json.dumps(meta))]
     if problems:
-        print("refusing to publish, personal paths found:\n  " + "\n  ".join(problems))
+        print("refusing to publish; nothing was written. Personal data found:\n  " + "\n  ".join(problems))
         return 1
+
+    lib.mkdir(parents=True, exist_ok=True)
+    git(repo, "bundle", "create", str(lib / "repo.bundle"), "main")
+    if ticket is not None:
+        (lib / "TICKET.md").write_text(ticket)
     (lib / "key.tar.gz").write_bytes(buf.getvalue())
     (lib / "exercise.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"published library/{name}")

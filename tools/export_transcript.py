@@ -285,8 +285,11 @@ def main() -> None:
     parser.add_argument("--ide", action="store_true", help="include files opened/selected in the IDE")
     parser.add_argument("--tools", action="store_true", help="include every tool call in full")
     args = parser.parse_args()
+    session = session_path(args.session)
+    if not session.exists():
+        raise SystemExit(f"no session log at {session}\n(pass a session id from a chat started in this repo, or a path to a .jsonl)")
     turns = export(
-        session_path(args.session), args.out, args.title, args.end_before,
+        session, args.out, args.title, args.end_before,
         args.ide, args.outputs, args.outputs_from, args.tools,
     )
     print(f"wrote {args.out} ({turns} user messages)")
