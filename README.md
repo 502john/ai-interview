@@ -15,8 +15,8 @@ practice scores don't predict hiring outcomes.
    - **Use a library exercise:** say "run lrucache" (see [library/README.md](library/README.md)).
      Claude installs it into `me/` and starts the clock.
    - **Build a new one:** say "make me a new round 1 question I haven't done". Claude checks the
-     catalog for unused genres, builds and verifies the exercise, then gives you a line to paste
-     into a fresh chat to run it.
+     catalog for unused genres, builds and verifies the exercise, then tells you to start a fresh chat
+     and type `/mock-interview run <name>`.
 3. During the interview, prefix requests to the assistant with `AI:`. You can also say "hint",
    "pause", or "END INTERVIEW".
 
