@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "underground",
+  "title": "Route averages drift, and riders get stuck checked in",
+  "format": "seeded-problem",
+  "platform": "local",
+  "profile": "default",
+  "round": 1,
+  "difficulty": "standard",
+  "language": "python",
+  "domain": "transit",
+  "problem_family": "LC 1396 Design Underground System",
+  "task_id": "TRN-31",
+  "minutes": 45,
+  "history_puzzle": false,
+  "added": "2026-11-14"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "blockalloc-hr",
+  "title": "Partial fills allocate shares we never bought",
+  "format": "ticket",
+  "platform": "hackerrank",
+  "profile": "default",
+  "round": 1,
+  "difficulty": "standard",
+  "language": "python",
+  "domain": "trading",
+  "problem_family": "pro-rata allocation (largest remainder)",
+  "task_id": "ALC-212",
+  "minutes": 45,
+  "history_puzzle": false,
+  "added": "2026-11-16"
+}

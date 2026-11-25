@@ -1,0 +1,75 @@
+# AI-assisted coding interview practice
+
+Mock interviews for AI-assisted coding rounds, run by Claude Code inside real, runnable repos.
+Claude plays the interviewer and, when you ask, the in-interview AI assistant. You investigate the
+code, clarify the task, reproduce bugs, make a narrow change and prove it with tests. Then you
+get a scored debrief and a short teaching recap.
+
+The exercises are invented for practice. They aren't any company's real interview questions, and
+practice scores don't predict hiring outcomes.
+
+## Quick start
+
+1. Clone this repo and open it in Claude Code.
+2. Pick one:
+   - **Use a library exercise:** say "run lrucache" (see [library/README.md](library/README.md)).
+     Claude installs it into `me/` and starts the clock.
+   - **Build a new one:** say "make me a new round 1 question I haven't done". Claude checks the
+     catalog for unused genres, builds and verifies the exercise, then gives you a line to paste
+     into a fresh chat to run it.
+3. During the interview, prefix requests to the assistant with `AI:`. You can also say "hint",
+   "pause", or "END INTERVIEW".
+
+Requirements: Claude Code, Python 3.10+, git.
+
+## Layout
+
+```
+.claude/skills/mock-interview/
+  SKILL.md          how Claude builds, runs and debriefs (start here to change behaviour)
+  interviewer.md    interviewer behaviour, candidate workflow, debrief rubric
+  formats/          one file per kind of round: what the task is, how to build it, how to grade it
+  platforms/        environment constraints (e.g. hackerrank: no git history, ZIP import)
+  profiles/         timing and round shapes (default: ~45 working minutes in round 1)
+  genres.json       controlled vocabulary: difficulty, domains, bug classes, traits
+library/<name>/     shareable exercises: repo.bundle, TICKET.md, exercise.json, key.tar.gz
+tools/              install_exercise.sh, publish_exercise.py, catalog.py, export_transcript.py
+me/                 YOUR practice space, gitignored: exercises, answer keys, progress, transcripts
+```
+
+Everything outside `me/` is shareable. Everything inside `me/` stays on your machine:
+- `me/exercises/<name>/` holds the repos you work in. `main` is the handed-out state, and each
+  attempt goes on its own `attempt_N` branch.
+- `me/keys/<name>/` holds the answer keys. They're hidden in VS Code by `.vscode/settings.json`.
+- `me/progress/` holds your profile, history and `attempts.json`, which Claude uses to aim new
+  exercises at your weak spots.
+- `me/transcripts/` holds exported interview transcripts.
+
+## Genres and the catalog
+
+Each exercise carries metadata from a fixed vocabulary, so a person or an LLM can query what
+exists and build something new:
+
+- **Spoiler-free fields:** `library/<name>/exercise.json` has format, platform, round,
+  difficulty, domain, problem family and task.
+- **Spoiler fields:** bug classes and traits are kept inside each answer key (`key.json`).
+- **Vocabulary:** `genres.json` defines every allowed value. Formats and platforms are simply
+  the file names in `formats/` and `platforms/`.
+
+```sh
+python3 -I tools/catalog.py list      # what exists, what you've done
+python3 -I tools/catalog.py suggest   # unused formats, domains, bug classes (never names an exercise's bugs)
+python3 -I tools/catalog.py json      # everything public, as one JSON document
+python3 -I tools/catalog.py check     # validate metadata against the vocabulary
+```
+
+## Extending
+
+- **New kind of round:** add `formats/<id>.md` with sections for the task, what's handed out,
+  building, interviewer notes and rubric. Copy an existing format file.
+- **New platform or company shape:** add `platforms/<id>.md` or `profiles/<id>.md`.
+- **New vocabulary:** add domains, bug classes or traits to `genres.json`.
+- **Share an exercise you built:** ask Claude to publish it, or run
+  `python3 -I tools/publish_exercise.py <name>` and then `python3 -I tools/catalog.py index`.
+  Publishing bundles `main` only, strips your run data from the notes, and refuses if personal
+  paths remain.

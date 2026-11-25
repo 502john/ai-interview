@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "lrucache",
+  "title": "LRUCache drops keys it shouldn't and misses keys it has",
+  "format": "seeded-problem",
+  "platform": "local",
+  "profile": "default",
+  "round": 1,
+  "difficulty": "standard",
+  "language": "python",
+  "domain": "caching",
+  "problem_family": "LC 146 LRU Cache",
+  "task_id": "CACHE-12",
+  "minutes": 45,
+  "history_puzzle": false,
+  "added": "2026-11-14"
+}

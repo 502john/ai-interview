@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "throttle",
+  "title": "Throttled free-plan clients are never let back in",
+  "format": "seeded-problem",
+  "platform": "local",
+  "profile": "default",
+  "round": 1,
+  "difficulty": "harder",
+  "language": "python",
+  "domain": "api-gateway",
+  "problem_family": "token-bucket rate limiter",
+  "task_id": "GW-41",
+  "minutes": 45,
+  "history_puzzle": false,
+  "added": "2026-11-15"
+}

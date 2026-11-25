@@ -1,0 +1,9 @@
+{
+  "files.exclude": {
+    "me/keys": true
+  },
+  "search.exclude": {
+    "me/keys": true,
+    "library/*/key.tar.gz": true
+  }
+}

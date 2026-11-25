@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "rollmed",
+  "title": "Rolling median disagrees with a spreadsheet on some windows",
+  "format": "seeded-problem",
+  "platform": "local",
+  "profile": "default",
+  "round": 1,
+  "difficulty": "harder",
+  "language": "python",
+  "domain": "surveillance",
+  "problem_family": "LC 480 Sliding Window Median (streaming, two heaps + lazy deletion)",
+  "task_id": "SURV-58",
+  "minutes": 45,
+  "history_puzzle": false,
+  "added": "2026-11-15"
+}

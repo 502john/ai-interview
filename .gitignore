@@ -1,0 +1,6 @@
+# Your personal practice space: exercises you're working on, answer keys, progress, transcripts.
+me/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store

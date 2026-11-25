@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "alertdesk",
+  "title": "Users receive alerts they never set; an alert never fired",
+  "format": "ticket",
+  "platform": "local",
+  "profile": "default",
+  "round": 1,
+  "difficulty": "beginner",
+  "language": "python",
+  "domain": "alerts",
+  "problem_family": "watchlist alert engine",
+  "task_id": "ALR-23",
+  "minutes": 45,
+  "history_puzzle": false,
+  "added": "2026-11-13"
+}

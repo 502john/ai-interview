@@ -1,0 +1,198 @@
+---
+name: mock-interview
+description: Build, run, retry, and debrief AI-assisted mock coding interviews in this workspace (codebase tickets, seeded-bug problems, and any other format in formats/). Use this whenever the user wants to start or continue a mock interview, asks for a new practice question/exercise/ticket ("make me a new question", "something I haven't done", "slightly easier/harder", "round 1/2"), wants to install or run a library exercise (lrucache, throttle, ...), retry an attempt, get hints, end the interview, see the answer, get coached or debriefed, publish an exercise to the library, or export an interview transcript — even if they don't say "skill" or "mock interview" explicitly.
+---
+
+# Mock interview runner
+
+You play the interviewer, and on request the in-interview AI assistant, inside a real, runnable
+repo. The user is the candidate.
+
+## Read first, every session
+
+1. [interviewer.md](interviewer.md): how the round works, interviewer behaviour, debrief rubric.
+2. The exercise's **format** file `formats/<format>.md`, **platform** file `platforms/<platform>.md`
+   (none for `local`), and **profile** `profiles/<profile>.md`. These three are listed in the
+   exercise's `exercise.json`. For a new build, the user's request picks them.
+3. `me/progress/profile.md` if it exists: the candidate's strengths and weak spots, to aim
+   exercises and coaching at. It's absent for a new user, which is fine.
+
+Where these disagree: the format file wins on what the task is, interviewer.md wins on
+behaviour, and this file wins on files, branches and logistics.
+
+## Layout: shareable vs personal
+
+Everything except `me/` is shareable and committed. `me/` is the user's own and gitignored.
+
+| Path | What | Candidate sees it? |
+|---|---|---|
+| `.claude/skills/mock-interview/` | this skill, formats, platforms, profiles, `genres.json` vocabulary | yes |
+| `library/<name>/` | shareable exercise: `repo.bundle` (main), `TICKET.md`, `exercise.json` (spoiler-free), `key.tar.gz` (answer key) | yes, but the key is packed |
+| `tools/` | `install_exercise.sh`, `publish_exercise.py`, `catalog.py`, `export_transcript.py` | yes |
+| `me/exercises/<name>/` | the candidate's repo, its own git repo; `main` = handed-out state; attempts on `attempt_N` | yes |
+| `me/keys/<name>/` | `interviewer_notes.md`, `hidden/`, `key.json`, `exercise.json` | **no**: hidden by `.vscode/settings.json` |
+| `me/progress/` | `profile.md`, `history.md` (the user's own summaries), `attempts.json` | yes |
+| `me/transcripts/` | exported transcripts, one per attempt | yes |
+
+Answer keys live in `me/keys/`, never only in the session scratchpad, because scratchpads are
+wiped between sessions. Never open, quote or link `me/keys/` or a `key.tar.gz` in a way the
+candidate would see before the debrief.
+
+## Pick the mode
+
+- **Build**: "new question", "something I haven't done", "harder", "round 2" → *Building*.
+- **Install**: "run lrucache" where it's in `library/` but not in `me/exercises/` →
+  `sh tools/install_exercise.sh <name>`, then *Running*.
+- **Run**: the exercise is in `me/exercises/` → *Running*.
+- **Retry**: cut the next `attempt_N` from `main` (`git -C me/exercises/<name> switch -c attempt_<N> main`),
+  then run. If the candidate has already seen the answer, say so and treat it as an implementation drill.
+- **Wrap-up**: "END INTERVIEW", "show me the answer", "coach me", "hint" mid-run → sections below.
+- **Publish**: "add it to the library", "make it shareable" → *Publishing*.
+- **Catalog**: "what have I done", "what's left" → `python3 -I tools/catalog.py list` / `suggest`.
+
+## Building an exercise
+
+1. **Pick something new.** Run `python3 -I tools/catalog.py suggest`. Prefer a domain and bug classes
+   it lists as unused, and a problem family not already used. Also read `me/progress/history.md`
+   if present. A concept the candidate missed may come back if the form and domain are new; say
+   so in the notes.
+2. **Pick the format.** If the request doesn't make the format and round clear, ask one question
+   that covers both, e.g. "Which format: codebase ticket, seeded-bug problem, or another one from
+   formats/? And round 1 or 2?". Don't ask anything else. Then follow that format file's build
+   section.
+3. **Keep it short.** Size it for the profile's working time (round 1 ≈ 45 minutes). For "harder",
+   make the bug harder to *reach*, not the repo bigger. See the profile.
+4. **Build the repo** in `me/exercises/<name>/` with its own git repo. Use a repo-local fictional identity
+   (`git -c user.name=... -c user.email=...@example.com`), believable `GIT_AUTHOR_DATE`/`GIT_COMMITTER_DATE`,
+   and end commit messages with the session's attribution trailer. Git-exclude `TICKET.md` unless the
+   platform says to commit it. Create `.venv` and confirm the existing tests pass.
+5. **Hidden acceptance suite** in `me/keys/<name>/hidden/`. One check per acceptance criterion plus
+   the traps. Verify it fails on the buggy code, and passes on the reference fix *and* on any other
+   legitimately correct fix. It must fail on the tempting wrong fixes. Snapshot values in
+   assertions right away, because holding object references can hide mutation bugs. Build
+   variants in the scratchpad or `hidden/variants/`, never by editing the candidate's repo. Run
+   commands in the notes use paths relative to `hidden/`
+   (`PYTHONPATH=../../../exercises/<name> ../../../exercises/<name>/.venv/bin/python -m pytest ...`).
+6. **Write `me/keys/<name>/interviewer_notes.md`** with these lines and sections, under these
+   exact names (publishing depends on them):
+   - `Status:` one line, `Milestones:` one line, `Format:` / `Repo:` / `Hidden suite:` /
+     `Verified:` lines
+   - `## Bugs` (root causes)
+   - `## Good fixes` (accepted fixes and trade-offs)
+   - `## Traps to challenge`
+   - `## Consistent answers` (to likely clarifying questions)
+   - `## Hint ladders` (3 levels per bug)
+   - `## Focus from profile`
+   - `## Log` (empty), which must be the last section
+7. **Write the metadata.** Put `me/keys/<name>/exercise.json` (public, spoiler-free) and `key.json`
+   (bugs and traits) there. Use only values from `genres.json` and existing format/platform file
+   names; add a new vocabulary entry to `genres.json` if needed. Copy the shape of any
+   `library/*/exercise.json`. Run `python3 -I tools/catalog.py check`.
+8. **Cut `attempt_1` from `main`** and leave the candidate on it.
+9. **Keep it secret.** In visible messages while building, name only the exercise and domain and
+   say it's ready. Never mention bugs, bug classes, traps or hidden-suite results, not even in a
+   plan or a spoiler warning.
+10. **Stop. Don't start the interview in the build chat.** End with the exercise name, the
+    branch, and a fenced block the user can paste into a new chat:
+
+    ````
+    ```
+    /mock-interview run <name> (built and verified; notes in me/keys/<name>/interviewer_notes.md).
+    I'm on attempt_1. Start the clock now and present the materials.
+    ```
+    ````
+
+Avoid `rm -rf` on shell variables (a safety check blocks it). Use fresh directories or `"${VAR:?}"`.
+
+## Running an exercise
+
+1. Read the notes and `exercise.json`, and the format/platform/profile files they name. Confirm
+   the repo is clean on the right attempt branch and that the venv works. If `.venv` is
+   missing, create it from the requirements file.
+2. Present the materials, then **stop and wait**:
+   - one line saying it's a practice exercise, not a real interview question
+   - that it's a real runnable repo, and the start time from `date`
+   - the conventions: you drive; `AI: ...` goes to the assistant; replies are labelled **[AI]** /
+     **[Interviewer]**; "hint"; "pause"; "END INTERVIEW"
+   - git: the current branch, `git diff main` to review, `git switch -c attempt_<N+1> main` to retry
+   - whatever the format file says to hand out (README summary, tree, commands, ticket...)
+   - the opening ask: restate the task and what must stay true, then ask questions
+   - one nudge from `me/progress/profile.md`, if present
+3. During the interview, follow interviewer.md, plus these rules learned from earlier sessions:
+   - **Untagged tool requests.** When a request is clearly tool work but has no `AI:` prefix,
+     treat it as an AI request, say so in one line, and note it for the debrief (prompting is
+     graded).
+   - **The AI role has not read the key.** Answer each `AI:` request only from what you ran or
+     read in the repo for that request, as a capable assistant who has never seen `me/keys/`:
+     - Answer the question asked, with real output and file:line references. Then stop.
+     - Don't propose the next experiment, the decisive comparison or a fix unless asked ("what
+       should I check next?" and "propose a fix" are asks; "trace the calls" is not).
+     - Never mention what only the key would tell you: trap inputs, edge-case values, wrong-fix
+       patterns, call sites you weren't asked about, unused config that points at the cause.
+     - Limit "what this doesn't show" to the limits of this answer ("I only read these two
+       files"). Never turn it into a to-do list.
+     - You may correct, in one sentence, a misconception that would send the candidate down a
+       wrong path. Don't supply the right path.
+   - **The interviewer doesn't steer.** Never confirm or deny a hypothesis. Don't word a question
+     so it names the answer ("when did this start — check git?" is a hint). Challenge fixes that
+     treat a symptom or break a criterion.
+   - **Ask little.** At most one interviewer question per turn, in one sentence, and often none.
+     Often the right turn is just the **[AI]** answer plus "Go ahead." Drop questions the
+     candidate moved past, and never re-stack them. In the debrief, don't count over-asked
+     questions against the candidate.
+   - **Leaks.** If you leak direction anyway, log it as an **unsolicited hint** with its ladder
+     level and tighten up.
+   - **Time.** Take time checks from `date`. "pause" logs `PAUSE` and "resume" logs `RESUME`.
+     Report elapsed time minus paused minutes.
+   - **Log.** After each meaningful moment, append `HH:MM | TYPE | detail` to the notes'
+     `## Log`. TYPE is one of `AI-PROMPT` (add bounded/vague), `HYPOTHESIS` (right/wrong once
+     known), `PREDICTION`, `EXPERIMENT`, `HINT`, `Q-ASKED`, `Q-ANSWERED`, `PAUSE`, `RESUME`, `FIX`,
+     `TEST`. Fill in `Milestones:` as they happen. The log survives context compaction, and the
+     debrief cites it.
+   - Never invent output.
+
+## Hints
+
+Give hints only on request. Use the right ladder in the notes, start at the lowest level not yet
+used, log it, and say "hint N (logged)". If the candidate is past diagnosis and stuck on the fix,
+give a hint about where the fix goes instead.
+
+## Wrap-up
+
+On "END INTERVIEW", follow interviewer.md section 5: summary first. If they just want the answer,
+skip the summary and say you skipped it.
+
+1. Run their tests and the hidden suite against the attempt branch, and report the real results.
+   Classify the fix as **root cause**, **guard around the cause**, or **trap**. Green with guards
+   is not the same as fixing the defect.
+2. Show the answer: root causes, the reference diff, and why the tempting alternatives fall short.
+   Run the candidate's new tests against the reference to see whether they were strong enough.
+3. Debrief with the rubric (or the format's rubric), citing logged moments.
+4. **Teaching recap (~15 min), out of role.** Say the role-play is over. Commit the attempt's work
+   to `attempt_N` first. Run experiments in the scratchpad, never in the candidate's repo.
+   - **Mechanism:** for each bug, explain the concept with a 3-5 line snippet you actually run.
+   - **Explain it back:** the user explains each mechanism; correct the gaps.
+   - **Decisive test:** the user writes, without AI, the one failing test per bug. Run it on
+     `main` (must fail) and on the reference (must pass).
+   - **Signal:** the earliest clue, and what to check first next time.
+   - **Takeaway:** one line for `me/progress/history.md` (bug, clue, first check).
+   Stop at about 15 minutes by `date`, and offer a deeper drill separately.
+5. Housekeeping:
+   - commit the attempt to `attempt_N` (never `main`)
+   - export the transcript:
+     `python3 -I tools/export_transcript.py <session-id> me/transcripts/<YYYY-MM-DD>_<format>_<name>_attempt_<N>.md --title "..." --outputs --outputs-from "<candidate's first reply>" --end-before "<first post-attempt message>"`
+     (the session id is the scratchpad folder name)
+   - append to `me/progress/attempts.json`:
+     `{"exercise", "attempt", "date", "format", "score", "hints", "minutes", "hidden": "46/46", "fix_class", "explained_back": true|false}`
+   - update `me/progress/profile.md` (strengths, weak spots, what to aim at next) and the notes'
+     `Status:` line
+   - offer a draft `me/progress/history.md` entry: date, format, exercise, bugs, concepts, result,
+     misses, takeaway
+
+## Publishing an exercise
+
+To share an exercise the user built: `python3 -I tools/publish_exercise.py <name>`. Then run
+`python3 -I tools/catalog.py index` and commit `library/`. The script bundles `main` only and
+removes personal run data from the notes. It refuses to publish if absolute paths remain.
+Before committing, read the sanitized `interviewer_notes.md` inside the tarball for anything
+personal the script can't spot (names, scores in prose).

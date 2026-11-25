@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "pxhist",
+  "title": "Adjusted price history changes between requests",
+  "format": "ticket",
+  "platform": "local",
+  "profile": "default",
+  "round": 1,
+  "difficulty": "standard",
+  "language": "python",
+  "domain": "market-data",
+  "problem_family": "split-adjusted price series",
+  "task_id": "PX-147",
+  "minutes": 45,
+  "history_puzzle": true,
+  "added": "2026-10-29"
+}
