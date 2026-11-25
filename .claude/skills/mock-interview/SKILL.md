@@ -92,23 +92,22 @@ candidate would see before the debrief.
 9. **Keep it secret.** In visible messages while building, name only the exercise and domain and
    say it's ready. Never mention bugs, bug classes, traps or hidden-suite results, not even in a
    plan or a spoiler warning.
-10. **Stop. Don't start the interview in the build chat.** End with the exercise name, the
-    branch, and a fenced block the user can paste into a new chat:
-
-    ````
-    ```
-    /mock-interview run <name> (built and verified; notes in me/keys/<name>/interviewer_notes.md).
-    I'm on attempt_1. Start the clock now and present the materials.
-    ```
-    ````
+10. **Stop. Don't start the interview in the build chat.** A fresh chat keeps the key-heavy build
+    context out of the interview and gives the transcript export a session with only the attempt
+    in it. End with one line: "Ready. In a new chat in this folder, type `/mock-interview run <name>`."
+    Everything else is found from the name (see *Running*), so don't hand over a longer prompt.
 
 Avoid `rm -rf` on shell variables (a safety check blocks it). Use fresh directories or `"${VAR:?}"`.
 
 ## Running an exercise
 
-1. Read the notes and `exercise.json`, and the format/platform/profile files they name. Confirm
-   the repo is clean on the right attempt branch and that the venv works. If `.venv` is
-   missing, create it from the requirements file.
+1. The name is all you need. Read `me/keys/<name>/interviewer_notes.md` and `exercise.json`, and
+   the format/platform/profile files they name. If one of those files isn't on the current branch,
+   find it on another local branch (`git branch --contains "$(git log --all --format=%H -1 -- <path>)"`) and read it with
+   `git show <branch>:<path>`. The attempt is the current branch of `me/exercises/<name>`.
+   Confirm the repo is clean and that the venv works. If `.venv` is missing, create it from the
+   requirements file. Starting the clock and presenting the materials is the default: don't
+   wait to be told.
 2. Present the materials, then **stop and wait**:
    - one line saying it's a practice exercise, not a real interview question
    - that it's a real runnable repo, and the start time from `date`
