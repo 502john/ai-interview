@@ -17,9 +17,10 @@ criteria and out-of-scope list.
   still bounded.
 - **Beginner:** a single commit and no history puzzle. Few-line bugs, with reproduction commands
   in the ticket.
-- **History as part of the puzzle** (optional, trait `history-regression`): a correct baseline
-  commit on `main`, then a realistic later commit that introduces the regression (a cache, a
-  format migration, a refactor).
+- **History as part of the puzzle** (off by default, trait `history-regression`): real rounds
+  rarely hinge on git history, so build a single commit unless the user asks for a history
+  puzzle. When asked: a correct baseline commit on `main`, then a realistic later commit that
+  introduces the regression (a cache, a format migration, a refactor).
 - **Existing tests pass on the buggy code** but don't exercise the failing case. That makes the
   candidate write the decisive test.
 - **Ticket style:** a reporter, symptoms in user language, and numbered acceptance criteria. At
