@@ -77,7 +77,13 @@ candidate would see before the debrief.
    variants in the scratchpad or `hidden/variants/`, never by editing the candidate's repo. Run
    commands in the notes use paths relative to `hidden/`
    (`PYTHONPATH=../../../exercises/<name> ../../../exercises/<name>/.venv/bin/python -m pytest ...`).
-6. **Write `me/keys/<name>/interviewer_notes.md`** with these lines and sections, under these
+6. **Check every example against the code.** Run each example the candidate will see (the
+   ticket's repro and expected output, README and docstring examples, worked examples in
+   `PROBLEM.md`) against the starter repo and against the reference fix. Fix any example that
+   disagrees with the contract by accident, in the example or in the code. Keep the deliberate
+   defects: on the starter an example may show the bug, but on the reference it must match the
+   contract. Then rerun the existing tests and the hidden suite.
+7. **Write `me/keys/<name>/interviewer_notes.md`** with these lines and sections, under these
    exact names (publishing depends on them):
    - `Status:` one line, `Milestones:` one line, `Format:` / `Repo:` / `Hidden suite:` /
      `Verified:` lines
@@ -88,17 +94,17 @@ candidate would see before the debrief.
    - `## Hint ladders` (3 levels per bug)
    - `## Focus from profile`
    - `## Log` (empty), which must be the last section
-7. **Write the metadata.** Put `me/keys/<name>/exercise.json` (public, spoiler-free) and `key.json`
+8. **Write the metadata.** Put `me/keys/<name>/exercise.json` (public, spoiler-free) and `key.json`
    (bugs and traits) there. Use only values from `genres.json` and existing task/platform file
    names; add a new vocabulary entry to `genres.json` if needed. Copy the shape of any
    `library/*/exercise.json`: `name` is the short id, `long_name` says what it is in a few words
    ("LRU cache"), `title` is the ticket's symptom, `version` starts at 1. Run
    `python3 -I tools/catalog.py check`.
-8. **Cut `attempt_1` from `main`** and leave the candidate on it.
-9. **Keep it secret.** In visible messages while building, name only the exercise and domain and
+9. **Cut `attempt_1` from `main`** and leave the candidate on it.
+10. **Keep it secret.** In visible messages while building, name only the exercise and domain and
    say it's ready. Never mention bugs, bug classes, traps or hidden-suite results, not even in a
    plan or a spoiler warning.
-10. **Stop. Don't start the interview in the build chat.** A fresh chat keeps the key-heavy build
+11. **Stop. Don't start the interview in the build chat.** A fresh chat keeps the key-heavy build
     context out of the interview and gives the transcript export a session with only the attempt
     in it. End with one line: "Ready. In a new chat in this folder, type `/mock-interview run <name>`."
     Everything else is found from the name (see *Running*), so don't hand over a longer prompt.

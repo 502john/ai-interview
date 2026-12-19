@@ -22,6 +22,8 @@ practice scores don't predict hiring outcomes.
 
 Requirements: Claude Code, Python 3.10+, git.
 
+To browse the library as a page: `python3 -I tools/catalog.py site && open _site/index.html`.
+
 ## Layout
 
 ```
@@ -33,7 +35,8 @@ Requirements: Claude Code, Python 3.10+, git.
   profiles/         timing and round shapes (default: ~45 working minutes for a small exercise)
   genres.json       controlled vocabulary: rounds, sizes, difficulty, domains, bug classes, traits
 library/<name>/     shareable exercises: repo.bundle, TICKET.md or tickets/, exercise.json, key.tar.gz
-site/               the library page, built by `catalog.py site`
+site/               the library page (shelf.html), its notes (content/) and colour palettes
+.github/            CI: runs tools/verify.sh on every pull request
 tools/              install_exercise.sh, publish_exercise.py, catalog.py, export_transcript.py, verify.sh
 me/                 YOUR practice space, gitignored: exercises, answer keys, progress, transcripts
 ```
@@ -62,7 +65,7 @@ exists and build something new:
 ```sh
 python3 -I tools/catalog.py list      # what exists, what you've done
 python3 -I tools/catalog.py suggest   # unused tasks, domains, bug classes (never names an exercise's bugs)
-python3 -I tools/catalog.py json      # everything public, as one JSON document
+python3 -I tools/catalog.py json      # published exercises as one JSON document (--include-private adds yours)
 python3 -I tools/catalog.py check     # validate metadata and your session log against the vocabulary
 python3 -I tools/catalog.py site      # build the library page into _site/index.html
 sh tools/verify.sh                    # everything CI checks: metadata, index, page, clean install of every exercise
@@ -77,4 +80,5 @@ sh tools/verify.sh                    # everything CI checks: metadata, index, p
 - **Share an exercise you built:** ask Claude to publish it, or run
   `python3 -I tools/publish_exercise.py <name>` and then `python3 -I tools/catalog.py index`.
   Publishing bundles `main` only, strips your run data from the notes, and refuses if personal
-  paths remain.
+  paths or details remain anywhere in the repo's history. Run `sh tools/verify.sh` before
+  committing; CI runs it too, and fails if an already-published file is edited in place.
