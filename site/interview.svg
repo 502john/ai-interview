@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="coder" viewBox="0 0 116 136" aria-hidden="true" shape-rendering="crispEdges">
+  <style>
+    .coder:root { color-scheme:light dark }
+    .coder {
+      --outline:light-dark(#003838,#123d45);
+      --paper:light-dark(#ffebcb,#ffe2ba);
+      --furniture:light-dark(#60bdb1,#77cabc);
+      --sweater:light-dark(#ff5131,#ff845e);
+      --jeans:light-dark(#4977a6,#709bd0);
+    }
+  </style>
+
+  <!-- One continuous outline keeps the hair and furniture legible on dark backgrounds. -->
+  <path class="silhouette" fill="#003838" style="fill:var(--outline)" fill-rule="evenodd" d="
+    M78 4 H86 V12 H94 V21 H90 V25 H98 V29 H94 V33 H98 V41 H90
+    V49 H86 V53 H82 V57 H78 V61 H82 V69 H86 V73 H96 V95 H93
+    V113 H92 V132 H82 V122 H74 V132 H65 V113 H62 V132 H37 V125 H40 V122 H29 V132
+    H18 V100 H16 V90 H20 V67 H28 V70 H32 V76 H36 V85 H40 V81
+    H43 V78 H55 V73 H58 V65 H52 V63 H48 V57 H46 V53 H42 V41
+    H38 V33 H34 V25 H38 V21 H46 V13 H50 V8 H58 V13 H54 V17 H62
+    V13 H66 V8 H74 V13 H78 V17 H82 V9 H78 Z
+    M29 102 H40 V114 H29 Z M74 113 H82 V117 H74 Z"/>
+
+  <!-- Fringe, square glasses, ear and chin. -->
+  <g fill="#ffebcb" style="fill:var(--paper)">
+    <path d="M54 33 H59 V37 H66 V41 H57 V44 H53 V41 H50 V37 H54 Z M66 41 H70 V45 H66 Z"/>
+    <path fill-rule="evenodd" d="M46 44 H53 V52 H46 Z M48 47 H50 V50 H48 Z
+      M58 44 H65 V52 H58 Z M60 47 H62 V50 H60 Z"/>
+    <path d="M74 45 H78 V53 H74 V61 H66 V65 H62 V61 H50 V55 H53 V53 H58 V55 H67 V49 H74 Z"/>
+    <path d="M43 82 H50 V89 H43 Z"/>
+  </g>
+
+  <!-- Sweater and cuffed jeans. -->
+  <path fill="#ff5131" style="fill:var(--sweater)" d="M68 63 H78 V69 H82 V100 H64 V92 H68 V89 H49 V82 H59 V74 H62 V68 H68 Z"/>
+  <path fill="#4977a6" style="fill:var(--jeans)" d="M54 99 H64 V105 H60 V124 H51 V103 H54 Z"/>
+  <path fill="#98badb" style="fill:color-mix(in srgb, var(--jeans), var(--paper))" d="M51 120 H60 V124 H51 Z"/>
+
+  <!-- Laptop, desk, chair and shoes. -->
+  <path fill="#60bdb1" style="fill:var(--furniture)" d="M23 71 H28 V76 H32 V85 H40 V89 H23 Z
+    M22 100 H26 V116 H44 V100 H48 V124 H44 V120 H26 V129 H22 Z
+    M86 77 H92 V94 H90 V110 H64 V105 H86 Z"/>
+  <path fill="#ffebcb" style="fill:var(--paper)" d="M20 92 H61 V97 H20 Z M67 113 H71 V129 H67 Z
+    M85 113 H89 V129 H85 Z
+    M40 126 H46 V130 H40 Z M50 126 H56 V130 H50 Z"/>
+</svg>
