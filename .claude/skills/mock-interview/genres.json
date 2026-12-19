@@ -1,11 +1,27 @@
 {
-  "schema": 1,
-  "about": "Controlled vocabulary for exercise metadata. Formats and platforms are not listed here: they are the files in formats/*.md and platforms/*.md (the file name is the id). Add new values here when an exercise needs one; keep ids kebab-case.",
+  "schema": 2,
+  "about": "Controlled vocabulary for exercise metadata and session records. Tasks and platforms are not listed here: they are the files in tasks/*.md and platforms/*.md (the file name is the id). Add new values here when an exercise needs one; keep ids kebab-case.",
+  "rounds": {
+    "existing-code": "you work in code you didn't write: find bugs, explain it, or get it ready to ship",
+    "new-code": "you design and build from requirements",
+    "system-design": "you design a system on a whiteboard"
+  },
+  "sizes": {
+    "small": "about 45 minutes: one file (a classic algorithm) or a contained codebase with one ticket",
+    "large": "a bigger codebase with real boundaries and distractors, usually several tickets"
+  },
   "difficulty": {
-    "beginner": "few-line bugs, reproduction commands in the ticket, single commit",
-    "easier": "one root cause, direct symptom, few moving parts",
-    "standard": "2-3 bugs, at least one not shown by the ticket repro",
-    "harder": "bug is hard to reach: indirect symptom, masking, data-dependent, or found only from an acceptance-criterion clue"
+    "intro": "few-line bugs, reproduction commands in the ticket, single commit",
+    "easy": "one root cause, direct symptom, few moving parts",
+    "medium": "2-3 bugs, at least one not shown by the ticket repro",
+    "hard": "bug is hard to reach: indirect symptom, masking, data-dependent, or found only from an acceptance-criterion clue"
+  },
+  "fix": {
+    "root-cause": "the defective line or state transition was fixed",
+    "guard": "a check around the symptom; tests may pass but the defect remains",
+    "partial": "some bugs or tickets fixed, others not",
+    "revealed": "the answer was shown before a fix",
+    "none": "no fix was made"
   },
   "domains": {
     "market-data": "prices, bars, corporate actions",
@@ -59,7 +75,7 @@
     "complexity-regression": "correct output, but an operation is slower than the spec allows"
   },
   "traits": {
-    "history-regression": "a later commit introduced the bug; git history is part of the puzzle",
+    "history-regression": "a later commit introduced the bug (fxblotter, pxhist only; no longer built)",
     "not-in-repro": "at least one bug is not shown by the ticket's reproduction",
     "masking": "fixing one bug exposes or changes another",
     "multi-site": "the same mistake appears at more than one call site",

@@ -1,4 +1,4 @@
-# Format: walkthrough
+# Task: explain
 
 **The task:** a working-looking solution to a classic design problem, with **no ticket at the
 start**. Phase 1: the candidate walks the interviewer through how it works, using a concrete
@@ -6,8 +6,8 @@ example, until the interviewer is convinced they understand why each data struct
 Phase 2: the interviewer reports a symptom and the candidate finds and fixes the bugs.
 
 **Use when:** the user asks for a "walkthrough", "explain the code first", or "no ticket". Any
-`seeded-problem` exercise in the library can also be run this way (see *Running an existing
-exercise*).
+small `bug-hunt` exercise in the library can also be run this way (see *Running an existing
+exercise*). Exercises built for it have `"tasks": ["explain", "bug-hunt"]`.
 
 **Why it exists:** some interviewers start by checking that the candidate understands the code
 before any bug hunting. A candidate who expects every round to begin with a ticket gets thrown.
@@ -45,24 +45,24 @@ How the interviewer behaves:
   right by one. If they notice something odd on their own, let them note it and come back to it.
 
 ## Phase 2: bugs
-Run it like `seeded-problem`: reproduce, name the mechanism, make a narrow fix, and add one
+Run it like a small `bug-hunt`: reproduce, name the mechanism, make a narrow fix, and add one
 failing test per criterion. A strong candidate ties each bug back to an invariant they stated in
 phase 1 ("this breaks 'the head is most recent'").
 
 ## Building
-- Build exactly as `formats/seeded-problem.md`, but keep `TICKET.md` in the key
+- Build exactly as a small `bug-hunt` (`tasks/bug-hunt.md`), but keep `TICKET.md` in the key
   (`me/keys/<name>/TICKET.md`), not in the repo.
 - Add a `## Walkthrough` section to the notes:
   - the explanation points a convincing walkthrough hits, per structure
   - 3-4 "why" probes and 2 "what if" probes
   - a good small example
   - common misconceptions to challenge
-- Set `"format": "walkthrough"` in `exercise.json`.
+- Set `"tasks": ["explain", "bug-hunt"]` and `"size": "small"` in `exercise.json`.
 
 ## Running an existing exercise
-Run any `seeded-problem` library exercise as a walkthrough: hold the ticket back, and at run
-start write a `## Walkthrough` section into its notes from the module docstring and README. The
-exercise's own format stays `seeded-problem`. Log `format: walkthrough` in the attempt.
+Run any small `bug-hunt` library exercise this way: hold the ticket back, and at run start write
+a `## Walkthrough` section into its notes from the module docstring and README. The exercise's own
+tasks stay as they are. Record `"tasks": ["explain", "bug-hunt"]` in the session.
 
 ## Rubric (replaces the default)
 ```text

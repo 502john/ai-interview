@@ -5,18 +5,18 @@ that differs, and say which profile you're using when building.
 
 ## Shape
 - **Language:** Python unless the candidate asks for another.
-- **Slot:** 1 hour. In **round 1 expect about 45 working minutes**, because introductions and
-  wrap-up use the rest. Later rounds may have closer to the full hour.
-- **Rounds:** round 1 uses a smaller, contained codebase. Round 2 uses a larger one with real
+- **Slot:** 1 hour. For a **small** exercise expect **about 45 working minutes**, because
+  introductions and wrap-up use the rest. Large ones may have closer to the full hour.
+- **Size:** a first round usually uses a small, contained codebase; a later round a large one with real
   service boundaries and distractors, but the investigation is still bounded.
 - **Starting point:** usually existing code, though not always with a ticket. Expect any of the
-  formats in `formats/`.
+  tasks in `tasks/`.
 - **AI:** a full coding agent is usually available. Both the prompts and how the candidate
   verifies the output are judged.
 - **Tests:** the candidate is expected to write and run their own.
 - **Tickets:** there may be several. Finishing all of them is not the goal.
 
-## Practice timeline (45 working minutes, round 1)
+## Practice timeline (45 working minutes, small)
 
 | Minutes | Focus | Output |
 |---|---|---|

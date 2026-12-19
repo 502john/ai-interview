@@ -1,17 +1,21 @@
 {
-  "schema": 1,
+  "schema": 2,
   "name": "throttle",
+  "long_name": "Token-bucket rate limiter",
   "title": "Throttled free-plan clients are never let back in",
-  "format": "seeded-problem",
+  "round": "existing-code",
+  "tasks": [
+    "bug-hunt"
+  ],
+  "size": "small",
+  "difficulty": "hard",
   "platform": "local",
   "profile": "default",
-  "round": 1,
-  "difficulty": "harder",
   "language": "python",
   "domain": "api-gateway",
   "problem_family": "token-bucket rate limiter",
   "task_id": "GW-41",
   "minutes": 45,
-  "history_puzzle": false,
+  "version": 1,
   "added": "2026-11-15"
 }

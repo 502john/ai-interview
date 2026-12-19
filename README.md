@@ -14,7 +14,7 @@ practice scores don't predict hiring outcomes.
 2. Pick one:
    - **Use a library exercise:** say "run lrucache" (see [library/README.md](library/README.md)).
      Claude installs it into `me/` and starts the clock.
-   - **Build a new one:** say "make me a new round 1 question I haven't done". Claude checks the
+   - **Build a new one:** say "make me a new small bug hunt I haven't done". Claude checks the
      catalog for unused genres, builds and verifies the exercise, then tells you to start a fresh chat
      and type `/mock-interview run <name>`.
 3. During the interview, prefix requests to the assistant with `AI:`. You can also say "hint",
@@ -28,12 +28,13 @@ Requirements: Claude Code, Python 3.10+, git.
 .claude/skills/mock-interview/
   SKILL.md          how Claude builds, runs and debriefs (start here to change behaviour)
   interviewer.md    interviewer behaviour, candidate workflow, debrief rubric
-  formats/          one file per problem type: ticket, seeded-problem, walkthrough, spec-first
+  tasks/            one file per task: bug-hunt, spec-driven, productionize, explain
   platforms/        environment constraints (e.g. hackerrank: no git history, ZIP import)
-  profiles/         timing and round shapes (default: ~45 working minutes in round 1)
-  genres.json       controlled vocabulary: difficulty, domains, bug classes, traits
-library/<name>/     shareable exercises: repo.bundle, TICKET.md, exercise.json, key.tar.gz
-tools/              install_exercise.sh, publish_exercise.py, catalog.py, export_transcript.py
+  profiles/         timing and round shapes (default: ~45 working minutes for a small exercise)
+  genres.json       controlled vocabulary: rounds, sizes, difficulty, domains, bug classes, traits
+library/<name>/     shareable exercises: repo.bundle, TICKET.md or tickets/, exercise.json, key.tar.gz
+site/               the library page, built by `catalog.py site`
+tools/              install_exercise.sh, publish_exercise.py, catalog.py, export_transcript.py, verify.sh
 me/                 YOUR practice space, gitignored: exercises, answer keys, progress, transcripts
 ```
 
@@ -41,8 +42,9 @@ Everything outside `me/` is shareable. Everything inside `me/` stays on your mac
 - `me/exercises/<name>/` holds the repos you work in. `main` is the handed-out state, and each
   attempt goes on its own `attempt_N` branch.
 - `me/keys/<name>/` holds the answer keys. They're hidden in VS Code by `.vscode/settings.json`.
-- `me/progress/` holds your profile, history and `attempts.json`, which Claude uses to aim new
-  exercises at your weak spots.
+- `me/progress/` holds your profile and history, which Claude uses to aim new exercises at your
+  weak spots, and `sessions.jsonl`: one line per session with the date, exercise, score and score
+  breakdown. Only numbers and ids, so you can publish it as a score timeline if you want.
 - `me/transcripts/` holds exported interview transcripts.
 
 ## Genres and the catalog
@@ -50,23 +52,26 @@ Everything outside `me/` is shareable. Everything inside `me/` stays on your mac
 Each exercise carries metadata from a fixed vocabulary, so a person or an LLM can query what
 exists and build something new:
 
-- **Spoiler-free fields:** `library/<name>/exercise.json` has format, platform, round,
-  difficulty, domain, problem family and task.
+- **Spoiler-free fields:** `library/<name>/exercise.json` has a short `name` and a `long_name`,
+  the round (`existing-code`, `new-code`, `system-design`), its tasks (one or more), size
+  (`small`, `large`), difficulty (`intro` to `hard`), domain, problem family, ticket and `version`.
 - **Spoiler fields:** bug classes and traits are kept inside each answer key (`key.json`).
-- **Vocabulary:** `genres.json` defines every allowed value. Formats and platforms are simply
-  the file names in `formats/` and `platforms/`.
+- **Vocabulary:** `genres.json` defines every allowed value. Tasks and platforms are simply
+  the file names in `tasks/` and `platforms/`.
 
 ```sh
 python3 -I tools/catalog.py list      # what exists, what you've done
-python3 -I tools/catalog.py suggest   # unused formats, domains, bug classes (never names an exercise's bugs)
+python3 -I tools/catalog.py suggest   # unused tasks, domains, bug classes (never names an exercise's bugs)
 python3 -I tools/catalog.py json      # everything public, as one JSON document
-python3 -I tools/catalog.py check     # validate metadata against the vocabulary
+python3 -I tools/catalog.py check     # validate metadata and your session log against the vocabulary
+python3 -I tools/catalog.py site      # build the library page into _site/index.html
+sh tools/verify.sh                    # everything CI checks: metadata, index, page, clean install of every exercise
 ```
 
 ## Extending
 
-- **New problem type** (e.g. a lesson from a real round): add `formats/<id>.md` with sections for the task, what's handed out,
-  building, interviewer notes and rubric. Copy an existing format file.
+- **New task** (e.g. a lesson from a real round): add `tasks/<id>.md` with sections for the task, what's handed out,
+  building, interviewer notes and rubric. Copy an existing task file.
 - **New platform or company shape:** add `platforms/<id>.md` or `profiles/<id>.md`.
 - **New vocabulary:** add domains, bug classes or traits to `genres.json`.
 - **Share an exercise you built:** ask Claude to publish it, or run

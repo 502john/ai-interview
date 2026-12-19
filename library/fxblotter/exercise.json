@@ -1,17 +1,21 @@
 {
-  "schema": 1,
+  "schema": 2,
   "name": "fxblotter",
+  "long_name": "FX end-of-day summary",
   "title": "EOD summary disagrees with the PB statement",
-  "format": "ticket",
+  "round": "existing-code",
+  "tasks": [
+    "bug-hunt"
+  ],
+  "size": "small",
+  "difficulty": "easy",
   "platform": "local",
   "profile": "default",
-  "round": 1,
-  "difficulty": "easier",
   "language": "python",
   "domain": "fx",
   "problem_family": "end-of-day trade summary",
   "task_id": "BLT-64",
   "minutes": 45,
-  "history_puzzle": true,
+  "version": 1,
   "added": "2026-10-30"
 }

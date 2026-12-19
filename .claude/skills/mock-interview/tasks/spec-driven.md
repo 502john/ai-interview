@@ -1,13 +1,15 @@
-# Format: spec-first (one problem, two parts)
+# Task: spec-driven
 
-**The task:** design a spec from deliberately ambiguous requirements, then build on that same
-problem and make it production-ready. It's one problem in one round. Part 1 starts from a loose
+**The task:** turn deliberately ambiguous requirements into a spec. It starts from a loose
 product requirement and an almost empty file, and its artifact is the **spec**: a concrete
-example, the data model, the operations, pseudocode and complexity. Part 2 builds directly on
-part 1: the candidate gets code for their design and has to make it launch-ready, with tests.
+example, the data model, the operations, pseudocode and complexity.
 
-**Use when:** the user asks for "spec first", "design", "data modeling", "empty file",
-"ambiguous requirements", "productionize" or "production ready".
+**Usually paired with `productionize`** (`"tasks": ["spec-driven", "productionize"]`): one problem
+in one round, where part 2 hands over code for the candidate's design and they make it
+launch-ready (see `productionize.md`). Alone, the whole round is the spec.
+
+**Use when:** the user asks for "spec first", "spec-driven", "design", "data modeling", "empty
+file" or "ambiguous requirements".
 
 **Why it exists:** some rounds hand over no code to debug. The candidate has to turn vague
 requirements into a data model and leave an artifact that shows they understand the problem.
@@ -27,7 +29,7 @@ narrate all of it. Then they show the design survives contact with production co
 - The opening ask: "Here is the requirement. Leave me a spec I could hand to another engineer,
   then we'll build it."
 
-## Part 1: the spec (about 20-25 of 45 minutes)
+## Part 1: the spec (about 20-25 of 45 minutes, or the whole round alone)
 What a strong `SPEC.md` contains, roughly in this order:
 1. **Restated problem**, plus the clarifications asked and the answers (or stated assumptions).
 2. **Worked examples:** at least two concrete input sequences with expected outputs, one of them
@@ -50,32 +52,6 @@ How the interviewer behaves:
 - Push back on a model that makes the hot path slow ("this is read 1000x more than it's
   written").
 
-## Part 2: build on it and productionize (about 20 minutes)
-Hand over the part 2 handout from the key: commit `me/keys/<name>/part2/` onto the attempt
-branch as one commit under the fictional identity. It's a working implementation of the spec,
-with passing tests that are awkward in some way, plus a short ticket that states a concern, not a
-fix ("the expiry tests are slow and can't hit the edge", "we want to ship it; is it ready?").
-Where it differs from the candidate's own spec, they say so and decide what matters.
-
-What a strong candidate does:
-1. **Assesses before changing.** Lists the gaps (hidden dependencies, error handling, unbounded
-   growth, complexity, observability), ranks them by risk, and says which one the ticket is
-   really about.
-2. **Fixes the ticket's gap at its cause.** For example, if the code reads the clock inside the
-   logic, make the time source injectable with a sensible default, so existing callers keep
-   working.
-3. **Writes the tests the change enables.** Deterministic tests across the interesting
-   boundaries, with no sleeps, each one shown failing before the fix where that applies.
-4. **Keeps behaviour and the API the same** unless they argue otherwise.
-5. **Names the rest:** what they'd fix next and what each gap risks.
-
-How the interviewer behaves:
-- Ask "Is this production-ready? Convince me." and let the candidate lead.
-- Tie questions back to their own spec ("what does your spec say happens exactly at the edge?").
-- Challenge over-reach (rewriting the module, adding a framework, fixing everything at once) and
-  fake fixes (monkeypatching the clock in tests instead of fixing the dependency is a workaround,
-  acceptable only if named as one).
-
 ## Building
 - **The problem:** a data-intensive read/write design. Examples: counters and rankings,
   time-windowed aggregates, leaderboards, deduplication, rate statistics, inventory
@@ -86,22 +62,20 @@ How the interviewer behaves:
   a strong candidate should ask about.
 - **Reference spec** in the key (`reference_spec.md`), with the model, operations, pseudocode
   and complexity. Add 1-2 acceptable alternative models and their trade-offs.
-- **Part 2 handout** (`me/keys/<name>/part2/`): a working implementation of the reference spec
-  with 2-3 production gaps from `bug_classes` (`hidden-dependency` such as a clock read
-  internally, `unbounded-growth`, `swallowed-exception`, `non-atomic-update`,
-  `complexity-regression`). The ticket points at one of them. Include tests that pass.
-- **Hidden suite:** checks the part 2 behaviour on deterministic inputs, including checks that
-  need the dependency to be controllable. Accept any reasonable injection API and say in the
-  notes which shapes are accepted. Grade the part 1 spec by hand against the checklist above, and
-  record that checklist in the notes.
-- Set `"format": "spec-first"` and `"task_id"` to the problem's id.
+- **Part 2**, when paired with `productionize`: build its handout from the reference spec (see
+  `productionize.md`).
+- **Grading:** grade the spec by hand against the checklist above, and record that checklist in
+  the notes.
+- Set `"round": "new-code"`, `"tasks": ["spec-driven", "productionize"]` (or just
+  `["spec-driven"]`), and `"task_id"` to the problem's id.
 
-## Rubric (replaces the default)
+## Rubric (replaces the default, also when paired with productionize)
 ```text
 Problem understanding & examples .. 20   (clarified the ambiguities, generated examples early)
 Data model & API .................. 25   (structures justified, read/write paths, signatures)
 Algorithm & complexity ............ 15   (pseudocode checked against examples, trade-offs)
-Production readiness & testing .... 20   (part 2: assessed, fixed at the cause, enabling tests)
+Production readiness & testing .... 20   (part 2: assessed, fixed at the cause, enabling tests;
+                                          alone: worked examples written as tests)
 AI prompting & verification ....... 10
 Communication & artifact .......... 10   (the doc stands on its own; residual risk named)
 ```

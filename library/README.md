@@ -5,14 +5,14 @@ classes and traps live in each exercise's `key.tar.gz`.
 
 Install one with `sh tools/install_exercise.sh <name>`, or ask Claude to run it.
 
-| Exercise | Format | Platform | Round | Difficulty | Domain | Problem family | Task |
+| Exercise | Name | Round | Tasks | Size | Difficulty | Domain | Ticket |
 |---|---|---|---|---|---|---|---|
-| `lrucache` | seeded-problem | local | 1 | standard | caching | LC 146 LRU Cache | CACHE-12: LRUCache drops keys it shouldn't and misses keys it has |
-| `rollmed` | seeded-problem | local | 1 | harder | surveillance | LC 480 Sliding Window Median (streaming, two heaps + lazy deletion) | SURV-58: Rolling median disagrees with a spreadsheet on some windows |
-| `throttle` | seeded-problem | local | 1 | harder | api-gateway | token-bucket rate limiter | GW-41: Throttled free-plan clients are never let back in |
-| `timemap` | seeded-problem | local | 1 | standard | key-value-store | LC 981 Time Based Key-Value Store | TM-9: TimeMap.get returns stale or phantom values |
-| `underground` | seeded-problem | local | 1 | standard | transit | LC 1396 Design Underground System | TRN-31: Route averages drift, and riders get stuck checked in |
-| `alertdesk` | ticket | local | 1 | beginner | alerts | watchlist alert engine | ALR-23: Users receive alerts they never set; an alert never fired |
-| `blockalloc-hr` | ticket | hackerrank | 1 | standard | trading | pro-rata allocation (largest remainder) | ALC-212: Partial fills allocate shares we never bought |
-| `fxblotter` | ticket | local | 1 | easier | fx | end-of-day trade summary | BLT-64: EOD summary disagrees with the PB statement |
-| `pxhist` | ticket | local | 1 | standard | market-data | split-adjusted price series | PX-147: Adjusted price history changes between requests |
+| `alertdesk` | Watchlist alerts | existing-code | bug-hunt | small | intro | alerts | ALR-23: Users receive alerts they never set; an alert never fired |
+| `fxblotter` | FX end-of-day summary | existing-code | bug-hunt | small | easy | fx | BLT-64: EOD summary disagrees with the PB statement |
+| `blockalloc` | Block trade allocation | existing-code | bug-hunt | small | medium | trading | ALC-212: Partial fills allocate shares we never bought |
+| `lrucache` | LRU cache | existing-code | bug-hunt | small | medium | caching | CACHE-12: LRUCache drops keys it shouldn't and misses keys it has |
+| `pxhist` | Split-adjusted price history | existing-code | bug-hunt | small | medium | market-data | PX-147: Adjusted price history changes between requests |
+| `timemap` | Time-based key-value store | existing-code | bug-hunt | small | medium | key-value-store | TM-9: TimeMap.get returns stale or phantom values |
+| `underground` | Underground travel times | existing-code | bug-hunt | small | medium | transit | TRN-31: Route averages drift, and riders get stuck checked in |
+| `rollmed` | Rolling median | existing-code | bug-hunt | small | hard | surveillance | SURV-58: Rolling median disagrees with a spreadsheet on some windows |
+| `throttle` | Token-bucket rate limiter | existing-code | bug-hunt | small | hard | api-gateway | GW-41: Throttled free-plan clients are never let back in |

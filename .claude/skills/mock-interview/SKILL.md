@@ -1,6 +1,6 @@
 ---
 name: mock-interview
-description: Build, run, retry, and debrief AI-assisted mock coding interviews in this workspace (problem types in formats/: codebase tickets, seeded-bug problems, walkthrough-first, spec-first design, and any added later). Use this whenever the user wants to start or continue a mock interview, asks for a new practice question/exercise/ticket ("make me a new question", "something I haven't done", "slightly easier/harder", "round 1/2"), wants to install or run a library exercise (lrucache, throttle, ...), retry an attempt, get hints, end the interview, see the answer, get coached or debriefed, publish an exercise to the library, or export an interview transcript — even if they don't say "skill" or "mock interview" explicitly.
+description: Build, run, retry, and debrief AI-assisted mock coding interviews in this workspace (tasks in tasks/: bug-hunt, spec-driven, productionize, explain, and any added later). Use this whenever the user wants to start or continue a mock interview, asks for a new practice question/exercise/ticket ("make me a new question", "something I haven't done", "slightly easier/harder", "small/large", "round 1/2"), wants to install or run a library exercise (lrucache, throttle, ...), retry an attempt, get hints, end the interview, see the answer, get coached or debriefed, publish an exercise to the library, or export an interview transcript — even if they don't say "skill" or "mock interview" explicitly.
 ---
 
 # Mock interview runner
@@ -11,13 +11,14 @@ repo. The user is the candidate.
 ## Read first, every session
 
 1. [interviewer.md](interviewer.md): how the round works, interviewer behaviour, debrief rubric.
-2. The exercise's **format** (problem type) file `formats/<format>.md`, **platform** file `platforms/<platform>.md`
-   (none for `local`), and **profile** `profiles/<profile>.md`. These three are listed in the
-   exercise's `exercise.json`. For a new build, the user's request picks them.
+2. The exercise's **task** files `tasks/<task>.md` (one per entry in `tasks`), **platform** file
+   `platforms/<platform>.md` (none for `local`), and **profile** `profiles/<profile>.md`. All are
+   listed in the exercise's `exercise.json`. For a new build, the user's request picks them.
+   The rubric is the first task file's that defines one, otherwise interviewer.md's.
 3. `me/progress/profile.md` if it exists: the candidate's strengths and weak spots, to aim
    exercises and coaching at. It's absent for a new user, which is fine.
 
-Where these disagree: the format file wins on what the task is, interviewer.md wins on
+Where these disagree: the task files win on what the task is, interviewer.md wins on
 behaviour, and this file wins on files, branches and logistics.
 
 ## Layout: shareable vs personal
@@ -26,12 +27,12 @@ Everything except `me/` is shareable and committed. `me/` is the user's own and 
 
 | Path | What | Candidate sees it? |
 |---|---|---|
-| `.claude/skills/mock-interview/` | this skill, formats, platforms, profiles, `genres.json` vocabulary | yes |
-| `library/<name>/` | shareable exercise: `repo.bundle` (main), `TICKET.md`, `exercise.json` (spoiler-free), `key.tar.gz` (answer key) | yes, but the key is packed |
+| `.claude/skills/mock-interview/` | this skill, tasks, platforms, profiles, `genres.json` vocabulary | yes |
+| `library/<name>/` | shareable exercise: `repo.bundle` (main), `TICKET.md` or `tickets/`, `exercise.json` (spoiler-free), `key.tar.gz` (answer key) | yes, but the key is packed |
 | `tools/` | `install_exercise.sh`, `publish_exercise.py`, `catalog.py`, `export_transcript.py` | yes |
 | `me/exercises/<name>/` | the candidate's repo, its own git repo; `main` = handed-out state; attempts on `attempt_N` | yes |
 | `me/keys/<name>/` | `interviewer_notes.md`, `hidden/`, `key.json`, `exercise.json` | **no**: hidden by `.vscode/settings.json` |
-| `me/progress/` | `profile.md`, `history.md` (the user's own summaries), `attempts.json` | yes |
+| `me/progress/` | `profile.md`, `history.md` (the user's own summaries), `sessions.jsonl` (one line per session) | yes |
 | `me/transcripts/` | exported transcripts, one per attempt | yes |
 
 Answer keys live in `me/keys/`, never only in the session scratchpad, because scratchpads are
@@ -40,12 +41,14 @@ candidate would see before the debrief.
 
 ## Pick the mode
 
-- **Build**: "new question", "something I haven't done", "harder", "round 2" → *Building*.
+- **Build**: "new question", "something I haven't done", "harder", "large", "round 2" → *Building*.
 - **Install**: "run lrucache" where it's in `library/` but not in `me/exercises/` →
   `sh tools/install_exercise.sh <name>`, then *Running*.
 - **Run**: the exercise is in `me/exercises/` → *Running*.
 - **Retry**: cut the next `attempt_N` from `main` (`git -C me/exercises/<name> switch -c attempt_<N> main`),
-  then run. If the candidate has already seen the answer, say so and treat it as an implementation drill.
+  then run. If the candidate has already seen the answer, say so and treat it as an implementation
+  drill (`"drill": true` in its session line). For an `explain` exercise, remove `TICKET.md` from
+  the repo before phase 1: git-excluded files survive the branch switch.
 - **Wrap-up**: "END INTERVIEW", "show me the answer", "coach me", "hint" mid-run → sections below.
 - **Publish**: "add it to the library", "make it shareable" → *Publishing*.
 - **Catalog**: "what have I done", "what's left" → `python3 -I tools/catalog.py list` / `suggest`.
@@ -56,15 +59,16 @@ candidate would see before the debrief.
    it lists as unused, and a problem family not already used. Also read `me/progress/history.md`
    if present. A concept the candidate missed may come back if the form and domain are new; say
    so in the notes.
-2. **Pick the format.** If the request doesn't make the format and round clear, ask one question
-   that covers both, e.g. "Which problem type: codebase ticket, seeded-bug problem, walkthrough
-   first, or spec-first design? And round 1 or 2?" (list whatever is in formats/). Don't ask anything else. Then follow that format file's build
-   section.
-3. **Keep it short.** Size it for the profile's working time (round 1 ≈ 45 minutes). For "harder",
+2. **Pick the tasks and size.** If the request doesn't make them clear, ask one question that
+   covers both, e.g. "Bug hunt, spec-driven, productionize or explain-then-debug? Small or large?"
+   (list whatever is in tasks/). "Round 1" means small and "round 2" means large. Don't ask
+   anything else. Then follow each task file's build section.
+3. **Keep it short.** Size it for the profile's working time (small ≈ 45 minutes). For "harder",
    make the bug harder to *reach*, not the repo bigger. See the profile.
 4. **Build the repo** in `me/exercises/<name>/` with its own git repo. Use a repo-local fictional identity
    (`git -c user.name=... -c user.email=...@example.com`), believable `GIT_AUTHOR_DATE`/`GIT_COMMITTER_DATE`,
-   and end commit messages with the session's attribution trailer. Git-exclude `TICKET.md` unless the
+   and end commit messages with the session's attribution trailer. Git-exclude the hand-out (`TICKET.md`, or
+   `tickets/` for a multi-ticket round: one file per ticket, see `tasks/bug-hunt.md`) unless the
    platform says to commit it. Create `.venv` and confirm the existing tests pass.
 5. **Hidden acceptance suite** in `me/keys/<name>/hidden/`. One check per acceptance criterion plus
    the traps. Verify it fails on the buggy code, and passes on the reference fix *and* on any other
@@ -85,9 +89,11 @@ candidate would see before the debrief.
    - `## Focus from profile`
    - `## Log` (empty), which must be the last section
 7. **Write the metadata.** Put `me/keys/<name>/exercise.json` (public, spoiler-free) and `key.json`
-   (bugs and traits) there. Use only values from `genres.json` and existing format/platform file
+   (bugs and traits) there. Use only values from `genres.json` and existing task/platform file
    names; add a new vocabulary entry to `genres.json` if needed. Copy the shape of any
-   `library/*/exercise.json`. Run `python3 -I tools/catalog.py check`.
+   `library/*/exercise.json`: `name` is the short id, `long_name` says what it is in a few words
+   ("LRU cache"), `title` is the ticket's symptom, `version` starts at 1. Run
+   `python3 -I tools/catalog.py check`.
 8. **Cut `attempt_1` from `main`** and leave the candidate on it.
 9. **Keep it secret.** In visible messages while building, name only the exercise and domain and
    say it's ready. Never mention bugs, bug classes, traps or hidden-suite results, not even in a
@@ -102,7 +108,7 @@ Avoid `rm -rf` on shell variables (a safety check blocks it). Use fresh director
 ## Running an exercise
 
 1. The name is all you need. Read `me/keys/<name>/interviewer_notes.md` and `exercise.json`, and
-   the format/platform/profile files they name. If one of those files isn't on the current branch,
+   the task/platform/profile files they name. If one of those files isn't on the current branch,
    find it on another local branch (`git branch --contains "$(git log --all --format=%H -1 -- <path>)"`) and read it with
    `git show <branch>:<path>`. The attempt is the current branch of `me/exercises/<name>`.
    Confirm the repo is clean and that the venv works. If `.venv` is missing, create it from the
@@ -114,7 +120,7 @@ Avoid `rm -rf` on shell variables (a safety check blocks it). Use fresh director
    - the conventions: you drive; `AI: ...` goes to the assistant; replies are labelled **[AI]** /
      **[Interviewer]**; "hint"; "pause"; "END INTERVIEW"
    - git: the current branch, `git diff main` to review, `git switch -c attempt_<N+1> main` to retry
-   - whatever the format file says to hand out (README summary, tree, commands, ticket...)
+   - whatever the task files say to hand out (README summary, tree, commands, ticket...)
    - the opening ask: restate the task and what must stay true, then ask questions
    - one nudge from `me/progress/profile.md`, if present
 3. During the interview, follow interviewer.md, plus these rules learned from earlier sessions:
@@ -166,7 +172,7 @@ skip the summary and say you skipped it.
    is not the same as fixing the defect.
 2. Show the answer: root causes, the reference diff, and why the tempting alternatives fall short.
    Run the candidate's new tests against the reference to see whether they were strong enough.
-3. Debrief with the rubric (or the format's rubric), citing logged moments.
+3. Debrief with the rubric (or the task's rubric), citing logged moments.
 4. **Teaching recap (~15 min), out of role.** Say the role-play is over. Commit the attempt's work
    to `attempt_N` first. Run experiments in the scratchpad, never in the candidate's repo.
    - **Mechanism:** for each bug, explain the concept with a 3-5 line snippet you actually run.
@@ -176,16 +182,19 @@ skip the summary and say you skipped it.
    - **Signal:** the earliest clue, and what to check first next time.
    - **Takeaway:** one line for `me/progress/history.md` (bug, clue, first check).
    Stop at about 15 minutes by `date`, and offer a deeper drill separately.
-5. Housekeeping:
+5. Housekeeping, for every attempt, without asking:
    - commit the attempt to `attempt_N` (never `main`)
    - export the transcript:
-     `python3 -I tools/export_transcript.py <session-id> me/transcripts/<YYYY-MM-DD>_<format>_<name>_attempt_<N>.md --title "..." --outputs --outputs-from "<candidate's first reply>" --end-before "<first post-attempt message>"`
+     `python3 -I tools/export_transcript.py <session-id> me/transcripts/<YYYY-MM-DD>_<name>_attempt_<N>.md --title "..." --outputs --outputs-from "<candidate's first reply>" --end-before "<first post-attempt message>"`
      (the session id is the scratchpad folder name)
-   - append to `me/progress/attempts.json`:
-     `{"exercise", "attempt", "date", "format", "score", "hints", "minutes", "hidden": "46/46", "fix_class", "explained_back": true|false}`
+   - append **one line** to `me/progress/sessions.jsonl`, keys in this order, values from the
+     vocabularies in `genres.json` (`fix`: root-cause, guard, partial, revealed, none):
+     `{"schema": 1, "at": "<YYYY-MM-DDTHH:MM> of the interview's start, from date", "exercise", "version", "attempt", "drill": true|false, "tasks", "size", "difficulty", "score", "rubric": {"<category exactly as named in the rubric used>": points, ...}, "minutes", "hints", "hidden": "46/46", "fix", "explained_back": true|false|null, "transcript": "<file name>"}`
+     Only shareable facts go in this line, never prose; it's the input for a score timeline.
+     `rubric` must add up to `score`. Run `python3 -I tools/catalog.py check`.
    - update `me/progress/profile.md` (strengths, weak spots, what to aim at next) and the notes'
      `Status:` line
-   - offer a draft `me/progress/history.md` entry: date, format, exercise, bugs, concepts, result,
+   - add a `me/progress/history.md` entry: date, tasks, exercise, bugs, concepts, result,
      misses, takeaway
 
 ## Publishing an exercise

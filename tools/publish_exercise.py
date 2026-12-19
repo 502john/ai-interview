@@ -6,6 +6,7 @@ Reads   me/exercises/<name>/  (git repo; only `main` is published, never attempt
         me/keys/<name>/       (interviewer_notes.md, hidden/, exercise.json, key.json)
 Writes  library/<name>/repo.bundle   git bundle of main
         library/<name>/TICKET.md     if the ticket is git-excluded rather than committed
+        library/<name>/tickets/      likewise, for multi-ticket rounds (one file per ticket)
         library/<name>/exercise.json public, spoiler-free metadata
         library/<name>/key.tar.gz    answer key with personal run data removed
 
@@ -49,7 +50,7 @@ def sanitize_notes(text: str, meta: dict) -> str:
     out: list[str] = []
     lines = text.splitlines()
     if lines and lines[0].startswith("# "):
-        lines[0] = f"# PRIVATE answer key: {meta['task_id']} ({meta['name']}), {meta['format']}, {meta['difficulty']}"
+        lines[0] = f"# PRIVATE answer key: {meta['task_id']} ({meta['name']}), {'+'.join(meta['tasks'])}, {meta['size']}, {meta['difficulty']}"
     i, in_header, section = 0, True, None
     while i < len(lines):
         line = lines[i]
@@ -136,18 +137,26 @@ def main() -> int:
     meta = json.loads((key / "exercise.json").read_text())
     problems: list[str] = [f"exercise.json: {leak}" for leak in leaks(json.dumps(meta), ids)]
 
-    # Everything that goes into the bundle: every file on main, plus authors and messages of every commit.
+    # Everything that goes into the bundle: every commit's authors, messages and content, and every file on main.
     problems += [f"repo commits: {leak}" for leak in leaks(git(repo, "log", "main", "--format=%an%n%ae%n%cn%n%ce%n%B"), ids)]
+    # The bundle carries every commit, so content deleted before main is still published. Scan all of it.
+    history = subprocess.run(["git", "-C", str(repo), "log", "-p", "main", "--format="], check=True, capture_output=True).stdout
+    problems += [f"repo history: {leak}" for leak in leaks(history.decode(errors="replace"), ids)]
     for path in git(repo, "ls-tree", "-r", "--name-only", "main").splitlines():
         try:
             text = subprocess.run(["git", "-C", str(repo), "show", f"main:{path}"], check=True, capture_output=True).stdout.decode()
         except UnicodeDecodeError:
             continue
         problems += [f"repo {path}: {leak}" for leak in leaks(text, ids)]
-    tracked = git(repo, "ls-files", "TICKET.md").strip()
-    ticket = (repo / "TICKET.md").read_text() if not tracked and (repo / "TICKET.md").exists() else None
-    if ticket is not None:
-        problems += [f"TICKET.md: {leak}" for leak in leaks(ticket, ids)]
+    # Hand-outs kept out of git: TICKET.md (one ticket) or tickets/ (one file per ticket).
+    tracked = set(git(repo, "ls-files", "TICKET.md", "tickets").splitlines())
+    handouts: dict[str, str] = {}
+    candidates = [repo / "TICKET.md"] + sorted((repo / "tickets").rglob("*") if (repo / "tickets").is_dir() else [])
+    for path in candidates:
+        rel = path.relative_to(repo).as_posix()
+        if path.is_file() and rel not in tracked:
+            handouts[rel] = path.read_text()
+            problems += [f"{rel}: {leak}" for leak in leaks(handouts[rel], ids)]
 
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
@@ -173,8 +182,9 @@ def main() -> int:
 
     lib.mkdir(parents=True, exist_ok=True)
     git(repo, "bundle", "create", str(lib / "repo.bundle"), "main")
-    if ticket is not None:
-        (lib / "TICKET.md").write_text(ticket)
+    for rel, text in handouts.items():
+        (lib / rel).parent.mkdir(parents=True, exist_ok=True)
+        (lib / rel).write_text(text)
     (lib / "key.tar.gz").write_bytes(buf.getvalue())
     (lib / "exercise.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"published library/{name}")

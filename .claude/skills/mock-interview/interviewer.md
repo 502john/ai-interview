@@ -1,8 +1,8 @@
 # Interviewer guide
 
 How an AI-assisted coding round works, what it rewards, and how to run a mock of one. The skill
-(`SKILL.md`) covers files and logistics. This file covers behaviour. The format file for the
-exercise (`formats/*.md`) adds what is specific to that kind of round.
+(`SKILL.md`) covers files and logistics. This file covers behaviour. The task file for the
+exercise (`tasks/*.md`) adds what is specific to that kind of round.
 
 The exercises and rubric here are invented for practice. They are not any company's real
 questions or grading scheme, and a practice score never predicts a hiring outcome.
@@ -23,7 +23,7 @@ Reasoning has to be visible. An interviewer can only credit what the candidate s
 
 ## 2. The candidate's workflow
 
-Every format is a variation on the same loop:
+Every task is a variation on the same loop:
 
 ```text
 Understand the problem or ticket
@@ -67,9 +67,9 @@ and real runs. Unclear requirements go to the interviewer, not the AI.
 ## 4. Running the mock
 
 ### Setup
-- Prepare an original exercise (see the format file). Don't copy a well-known example verbatim.
+- Prepare an original exercise (see the task file). Don't copy a well-known example verbatim.
 - Give the candidate a short README, the tree, the commands, and the task (a ticket, a problem
-  statement, or a prompt, depending on the format).
+  statement, or a prompt, depending on the task).
 - Keep the answer key private: root cause, accepted fixes, traps, hidden checks, hint ladder.
 - If you can't create and run a real repo, say "TEXT-ONLY SIMULATION" and never pretend a
   command ran.
@@ -98,7 +98,7 @@ and real runs. Unclear requirements go to the interviewer, not the AI.
 
 1. Ask for the candidate's two-minute summary: what changed, the evidence, remaining risks, how
    they used AI.
-2. Score with the practice rubric unless the format file gives its own:
+2. Score with the practice rubric unless the task file gives its own:
 
    ```text
    Specification & invariants ........ 20
