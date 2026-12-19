@@ -1,0 +1,5 @@
+- **Use the AI normally.** There's no need to hold back. Give it clear, confident instructions, then check what it gives you.
+- **When you don't understand something,** walk through a concrete case with the interviewer.
+- **Explain as if you were tutoring the interviewer.** Give your process a simple story they can follow.
+- **In a large codebase,** keep a `NOTES.md` that you write yourself, and add context to it as you go.
+- **Learn the patterns.** As with LeetCode, it gets much easier once you recognize them, especially since many of these repos are AI-generated.

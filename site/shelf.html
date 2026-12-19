@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview practice</title>
+<meta name="description" content="Mock AI-assisted coding interviews you run with Claude Code. Pick an exercise from the shelf, read its ticket, and start it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Page source. `python3 -I tools/catalog.py site` fills in the data and writes _site/index.html. -->
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#000);--ink:light-dark(#020617,#fafafa);
+  --mute:light-dark(#64748b,#a3a3a3);--line:light-dark(#e2e8f0,#262626);
+  --soft:light-dark(#f8fafc,#0d0d0d);
+  --accent:var(--ink);--on-accent:var(--bg);
+  --edge:color-mix(in oklch,var(--ink) 80%,transparent);
+  --drop:0 3px 0 0 color-mix(in oklch,var(--ink) 50%,transparent);
+  --serif:ui-serif,Georgia,Cambria,"Times New Roman",serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --rail:300px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+code{font:.9em var(--mono)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---- The library: a fixed rail on the left that scrolls on its own ---- */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:20;background:var(--bg);border-right:1px dotted var(--line)}
+.case{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:28px 20px 40px 24px}
+.case::-webkit-scrollbar{display:none}
+.fade{position:absolute;left:0;right:0;height:40px;pointer-events:none;opacity:0;transition:opacity .2s}
+.fade.top{top:0;background:linear-gradient(var(--bg),transparent)}
+.fade.bot{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.fade.on{opacity:1}
+.case-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.case-head a{font:700 17px var(--serif);text-decoration:none}
+.case-head span{font-size:13px;color:var(--mute)}
+.shelf{margin-top:30px}
+.shelf-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px;font-size:13px;color:var(--mute);transition:color .2s}
+.shelf.on .shelf-label{color:var(--ink)}
+.shelf-label b{font-weight:500}
+.row{display:flex;align-items:flex-end;gap:7px;height:164px;padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row.empty{height:auto;padding:8px;font:italic 14px var(--serif);color:var(--mute)}
+.plank{height:8px;border:1.5px solid var(--edge);border-radius:2px;box-shadow:var(--drop)}
+.plank+.row{margin-top:18px}
+.book{flex:none;width:34px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;
+  padding:14px 0 11px;border:1.5px solid var(--edge);border-bottom:0;border-radius:3px 3px 0 0;
+  background:var(--bg);text-decoration:none;transition:transform .2s ease}
+.book::before{content:"";position:absolute;inset:7px 0 auto;border-top:1.5px solid var(--edge)}
+.book.s{height:108px}.book.m{height:128px}.book.l{height:150px}
+.book:hover{transform:translateY(-6px)}
+.book[aria-current=page]{transform:translateY(-12px);background:var(--accent);color:var(--on-accent)}
+.book[aria-current=page]::before{border-color:var(--on-accent)}
+.spine{writing-mode:vertical-rl;transform:rotate(180deg);font:italic 14px/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%}
+.pips{display:flex;flex-direction:column;gap:3px;flex:none}
+.pips i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.legend{margin:32px 0 0;font-size:13px;color:var(--mute)}
+
+/* ---- The reading desk on the right ---- */
+.desk{margin-left:var(--rail);min-height:100vh}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;gap:12px;
+  padding:10px max(4vw,16px);border-bottom:1px dotted var(--line)}
+.bar .home{font:700 16px var(--serif);text-decoration:none;margin-right:auto}
+.icon{display:inline-grid;place-items:center;min-width:40px;min-height:40px;border-radius:6px;text-decoration:none}
+.icon:hover{background:var(--soft)}
+.icon[aria-disabled=true],.icon:disabled{opacity:.3;pointer-events:none}
+.count{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gh{font-size:14px;color:var(--mute)}
+.shelf-btn{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:-8px;border-radius:6px;color:var(--mute)}
+.shelf-btn:hover{background:var(--soft);color:var(--ink)}
+.shelf-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+/* Colour picker: mode plus one of Sanzo Wada's palettes */
+.swatch{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:6px}
+.swatch:hover{background:var(--soft)}
+.swatch i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--edge);background:linear-gradient(135deg,var(--accent) 50%,var(--bg) 50%)}
+.theme{position:fixed;top:56px;right:max(4vw,16px);z-index:30;width:min(340px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 80px));
+  display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--bg);border:1.5px solid var(--edge);border-radius:10px;box-shadow:var(--drop)}
+.theme[hidden]{display:none}
+.seg{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--edge);border-radius:8px;overflow:hidden}
+.seg button{min-height:38px;font-size:14px}
+.seg button+button{border-left:1.5px solid var(--edge)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.theme-head{flex:none;display:flex;justify-content:space-between;align-items:center}
+.theme-head b{font:700 15px var(--serif)}
+.theme-head button{font-size:14px;color:var(--mute);text-decoration:underline dotted;text-underline-offset:4px;min-height:32px}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px;overflow-y:auto;padding:3px;min-height:0}
+.pals button{height:28px;border-radius:5px;border:1.5px solid var(--line)}
+.pals button:hover{border-color:var(--edge)}
+.pals button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.pals .none{font-size:12px;grid-column:span 2;background:var(--bg)}
+.credit{flex:none;margin:0;font-size:12px;color:var(--mute)}
+/* Collapsed library on wide screens: the page takes the full width */
+@media(min-width:641px){.collapsed .rail{display:none}.collapsed .desk{margin-left:0}}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,20px) 96px}
+
+/* Home */
+.lead{font:700 clamp(30px,4.6vw,44px)/1.1 var(--serif);margin:0}
+.intro{font-size:18px;margin:20px 0 0}
+article h2{font:700 20px/1.25 var(--serif);margin:120px 0 20px}
+.sub{color:var(--mute);margin:-8px 0 28px;max-width:62ch}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:12px}
+ol.steps li{padding-left:6px}
+ol.steps li::marker{font:600 15px var(--serif)}
+.kinds{margin:0;display:grid;gap:0}
+.kinds div{padding:18px 0;border-top:1px dotted var(--line)}
+.kinds div:first-child{border-top:0;padding-top:0}
+.kinds dt{font:700 17px var(--serif);display:flex;justify-content:space-between;gap:12px}
+.kinds dt span{font:400 14px Geist,system-ui,sans-serif;color:var(--mute)}
+.kinds dd{margin:4px 0 0;color:var(--mute)}
+.need{margin-top:120px;padding-top:18px;border-top:1px dotted var(--line);color:var(--mute);font-size:15px}
+
+/* Process diagram: stages across, who-does-what down */
+article.wide{max-width:960px}
+.scroll{overflow-x:auto;margin-inline:-4px;padding:4px 4px 10px}
+.lanes{display:grid;grid-template-columns:92px repeat(var(--n),minmax(0,1fr));gap:14px 16px;min-width:780px}
+.stage{font:700 15px/1.2 var(--serif);display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:10px;margin-bottom:2px;border-bottom:1.5px solid var(--edge)}
+.stage span{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--edge);border-radius:50%;font:600 12px Geist,system-ui,sans-serif;flex:none}
+.who{font-size:14px;font-weight:600;padding-top:12px}
+.cell{font-size:13px;line-height:1.5;overflow-wrap:break-word;border:1.5px solid var(--edge);border-radius:6px;padding:11px 12px;box-shadow:var(--drop)}
+.cell.blank{border:0;box-shadow:none}
+/* Suggested time: one slide per round shape, swiped sideways */
+.tl-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tl-head .h3{margin:72px 0 16px}
+.tl-nav{display:flex;align-items:center;gap:2px;margin-top:56px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:24px}
+.tl-track::-webkit-scrollbar{display:none}
+.tl-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.tl-title{margin:0 0 14px;font:700 16px var(--serif)}
+.tl-title span{font:400 14px Geist,system-ui,sans-serif;color:var(--mute);margin-left:6px}
+.tl-row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.6em;gap:14px;align-items:center;font-size:14px;padding:5px 0}
+.tl-bar{height:12px;border-bottom:1px dotted var(--line)}
+.tl-bar i{display:block;height:10px;min-width:4px;border:1.5px solid var(--edge);border-radius:2px;background:var(--accent)}
+.tl-row b{font-weight:400;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.tl-note{margin:16px 0 0;color:var(--mute);font-size:14px;max-width:62ch}
+.h3{font:700 17px var(--serif);margin:64px 0 16px}
+.rubric{display:grid;gap:8px;max-width:640px}
+.rb{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.2em;align-items:center;gap:12px;font-size:14px}
+.rb i{display:block;height:10px;border:1.5px solid var(--edge);border-radius:2px;background:var(--accent)}
+.rb b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.slot{border:1.5px dashed var(--line);border-radius:8px;padding:28px 24px;color:var(--mute);font:italic 16px var(--serif)}
+.slot code{font-style:normal}
+
+/* Finder: search, filters, plain list */
+.finder{display:grid;gap:12px;margin-bottom:28px}
+#q{font:16px Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--edge);border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+#q::placeholder{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px}
+.chip:hover{border-color:var(--edge)}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.group{margin-top:28px}
+.group-h{display:flex;justify-content:space-between;align-items:baseline}
+.group-h h3{font:700 18px var(--serif);margin:0}
+.group-h span{color:var(--mute);font-size:14px}
+.group-p{margin:2px 0 10px;color:var(--mute);font-size:15px;max-width:64ch}
+ol.list{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.list li{counter-increment:n;border-top:1px dotted var(--line)}
+ol.list a{display:grid;grid-template-columns:2.2em minmax(7em,10em) minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 4px;text-decoration:none}
+ol.list a::before{content:counter(n,decimal-leading-zero);color:var(--mute);font:13px var(--mono)}
+ol.list a:hover{background:var(--soft)}
+ol.list a:hover b{text-decoration:underline dotted;text-underline-offset:4px}
+ol.list b{font:italic 400 16px var(--serif)}
+ol.list .t{font-size:15px}
+ol.list .d{font-size:13px;color:var(--mute)}
+@media(max-width:560px){ol.list a{grid-template-columns:2.2em minmax(0,1fr)}ol.list .t,ol.list .d{grid-column:2}}
+
+/* Exercise page */
+.kicker{margin:0;font:italic 16px var(--serif);color:var(--mute)}
+.title{font:700 clamp(28px,4.2vw,38px)/1.15 var(--serif);margin:6px 0 0}
+.symptom{margin:10px 0 0;font:italic 19px/1.45 var(--serif)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px 24px;margin:28px 0 0;padding:18px 0;border-block:1px dotted var(--line)}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-size:15px}
+.run{display:flex;gap:10px;align-items:center;margin-top:22px}
+.run code{flex:1;font:14px var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:11px 12px;overflow-x:auto;white-space:nowrap}
+.btn{font-size:14px;font-weight:500;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--edge);background:var(--bg)}
+.btn:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.md{margin-top:40px}
+.md.note{margin-top:0}
+/* The ticket: a separate sheet handed to the candidate, not page text */
+.doc{margin-top:44px;border:1.5px solid var(--edge);border-radius:8px;box-shadow:var(--drop);background:var(--soft)}
+.doc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 24px;border-bottom:1.5px dashed var(--edge)}
+.doc-head b{font:700 15px var(--serif)}
+.doc-head span{font:13px var(--mono);color:var(--mute)}
+.doc .md{margin:0;padding:24px 24px 8px}
+.doc .md pre{background:var(--bg)}
+@media(max-width:560px){.doc-head,.doc .md{padding-inline:16px}}
+.md h4{font:700 19px var(--serif);margin:34px 0 10px}
+.md p,.md ol,.md ul{margin:0 0 16px}
+.md li{margin-bottom:6px}
+.md a{text-decoration:underline dotted;text-underline-offset:4px}
+.md blockquote{margin:0 0 22px;padding-left:18px;border-left:1.5px solid var(--edge);font:italic 17px/1.65 var(--serif)}
+.md pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:16px;font:13px/1.55 var(--mono);margin:0 0 22px;overflow-x:auto}
+.md pre code{font:inherit}
+.none{color:var(--mute);font:italic 16px var(--serif)}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:18px;border-top:1px dotted var(--line)}
+.pager a{text-decoration:none;display:grid;gap:2px}
+.pager a:hover b{text-decoration:underline dotted;text-underline-offset:4px}
+.pager small{color:var(--mute);font-size:13px}
+.pager b{font:italic 400 17px var(--serif)}
+.pager .next{text-align:right;margin-left:auto}
+
+/* Narrow: the library becomes a drawer, never stacked above the page */
+.scrim{display:none}
+@media(max-width:1000px){:root{--rail:272px}.case{padding-inline:18px 16px}}
+@media(max-width:640px){
+  .rail{width:min(86vw,320px);transform:translateX(-100%);transition:transform .24s;box-shadow:0 0 40px #0003}
+  .rail.open{transform:none}
+  .scrim.open{display:block;position:fixed;inset:0;z-index:15;background:#0004}
+  .desk{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.book,.rail,.fade{transition:none}}
+</style>
+</head>
+<body>
+<aside class="rail" id="rail" aria-label="Exercise library">
+  <div class="case" id="case"></div>
+  <div class="fade top" id="fade-top"></div><div class="fade bot" id="fade-bot"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="theme" id="theme" role="dialog" aria-label="Colours" hidden></div>
+<div class="desk">
+  <header class="bar" id="bar"></header>
+  <main id="page"></main>
+</div>
+<script id="data" type="application/json">/*DATA*/null</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const LEVELS = D.difficulty;  // intro, easy, medium, hard
+  const lvl = d => Math.max(0, LEVELS.indexOf(d));
+  const REPO = 'https://github.com/502john/ai-interview';
+
+  // Plain-English names. Rounds come from genres.json, tasks from the files in tasks/.
+  const ROUNDS = {
+    'existing-code': ['Existing code', 'Work in code you didn’t write: find the bugs, explain it, or get it ready to ship.'],
+    'new-code':      ['New code', 'Turn a vague requirement into a spec, then build it.'],
+    'system-design': ['System design', 'Design a system on a whiteboard.'],
+  };
+  const TASKS = {'bug-hunt': 'Bug hunt', 'spec-driven': 'Spec-driven', 'productionize': 'Productionize', 'explain': 'Explain, then debug'};
+  const order = Object.keys(D.rounds);
+  const kind = id => ROUNDS[id] || [id, D.rounds[id] || ''];
+  const task = id => TASKS[id] || id;
+  const sizes = Object.keys(D.sizes);
+
+  const ex = D.exercises.slice().sort((a, b) =>
+    order.indexOf(a.round) - order.indexOf(b.round) || sizes.indexOf(a.size) - sizes.indexOf(b.size)
+    || lvl(a.difficulty) - lvl(b.difficulty) || a.name.localeCompare(b.name));
+  const byName = Object.fromEntries(ex.map(e => [e.name, e]));
+  const onShelf = id => ex.filter(e => e.round === id);
+
+  // Tiny markdown for tickets: headings, quotes, fences, lists, paragraphs.
+  const inline = s => esc(s)
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  function md(src) {
+    const out = [], lines = src.replace(/\r/g, '').split('\n');
+    let i = 0, list = null, para = [], quote = [];
+    const flush = () => {
+      if (para.length) out.push(`<p>${inline(para.join(' '))}</p>`), para = [];
+      if (quote.length) out.push(`<blockquote>${inline(quote.join(' '))}</blockquote>`), quote = [];
+      if (list) out.push(`<${list.tag}>${list.items.map(x => `<li>${inline(x)}</li>`).join('')}</${list.tag}>`), list = null;
+    };
+    while (i < lines.length) {
+      const l = lines[i];
+      if (l.startsWith('```')) {
+        flush(); const buf = [];
+        while (++i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i]);
+        out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); i++; continue;
+      }
+      let m;
+      if ((m = l.match(/^(#{1,6})\s+(.*)/))) { flush(); if (m[1].length > 1) out.push(`<h4>${inline(m[2])}</h4>`); }
+      else if ((m = l.match(/^>\s?(.*)/))) { if (para.length || list) flush(); quote.push(m[1]); }
+      else if ((m = l.match(/^(\d+\.|[-*])\s+(.*)/))) {
+        const tag = /\d/.test(m[1]) ? 'ol' : 'ul';
+        if (para.length || quote.length || (list && list.tag !== tag)) flush();
+        list ??= {tag, items: []}; list.items.push(m[2]);
+      }
+      else if (/^\s+\S/.test(l) && list) list.items[list.items.length - 1] += ' ' + l.trim();
+      else if (!l.trim()) flush();
+      else { if (list || quote.length) flush(); para.push(l.trim()); }
+      i++;
+    }
+    flush(); return out.join('');
+  }
+
+  // ---- Library rail ----
+  // A full shelf wraps onto another row, like a real bookcase. 34px books, 7px gaps, 8px row padding.
+  const perRow = Math.max(1, Math.floor(($('case').clientWidth - 44 - 16 + 7) / 41));
+  const rows = list => Array.from({length: Math.ceil(list.length / perRow)}, (_, i) => list.slice(i * perRow, (i + 1) * perRow));
+  $('case').innerHTML = `
+    <div class="case-head"><a href="#">Library</a><span>${ex.length} exercises</span></div>
+    ${order.map(id => {
+      const list = onShelf(id);
+      return `<section class="shelf" data-kind="${esc(id)}">
+        <p class="shelf-label"><b>${esc(kind(id)[0])}</b><span>${list.length}</span></p>
+        ${list.length ? rows(list).map(r => `<div class="row">${r.map(e => `<a class="book l" href="#${esc(e.name)}"
+            title="${esc(e.name)}" aria-label="${esc(e.long_name)}, ${esc(e.difficulty)}">
+            <span class="spine">${esc(e.name)}</span>
+            <span class="pips" aria-hidden="true">${'<i></i>'.repeat(lvl(e.difficulty) + 1)}</span></a>`).join('')}</div>
+            <div class="plank"></div>`).join('')
+          : '<div class="row empty">Nothing here yet</div><div class="plank"></div>'}
+      </section>`;
+    }).join('')}
+    <p class="legend">Dots show difficulty: one for intro, four for hard.</p>`;
+  const books = [...document.querySelectorAll('.book')];
+
+  // Pick the shortest book (S, M, L) whose spine fits the name; past L the name is cut with an ellipsis.
+  {
+    const ctx = document.createElement('canvas').getContext('2d');
+    const SIZES = [['s', 108], ['m', 128], ['l', 150]];
+    books.forEach(b => {
+      const sp = b.querySelector('.spine'), pips = b.querySelector('.pips');
+      ctx.font = getComputedStyle(sp).font;
+      const need = ctx.measureText(sp.textContent).width + pips.offsetHeight + 9 + 25 + 6;
+      b.classList.replace('l', (SIZES.find(([, h]) => h >= need) || SIZES[2])[0]);
+    });
+  }
+  const shelves = [...document.querySelectorAll('.shelf')];
+
+  const fades = () => {
+    const c = $('case');
+    $('fade-top').classList.toggle('on', c.scrollTop > 4);
+    $('fade-bot').classList.toggle('on', c.scrollTop + c.clientHeight < c.scrollHeight - 4);
+  };
+  $('case').addEventListener('scroll', fades);
+  const fadeWatch = new ResizeObserver(fades); fadeWatch.observe($('case'));
+
+  const drawer = open => { $('rail').classList.toggle('open', open); $('scrim').classList.toggle('open', open); };
+  // The Library button collapses the rail on wide screens (remembered) and opens the drawer on phones.
+  // ---- Colours: Auto/Light/Dark plus a palette; remembered in this browser ----
+  const T = D.themes, root = document.documentElement;
+  const theme = (() => { try { return JSON.parse(localStorage.getItem('theme')) || {} } catch { return {} } })();
+  const ROLE = ['--bg', '--ink', '--accent', '--on-accent'];
+  function applyTheme() {
+    if (theme.mode === 'light' || theme.mode === 'dark') root.dataset.theme = theme.mode; else delete root.dataset.theme;
+    const pal = T && T.palettes.find(x => x[0] === theme.palette);
+    ROLE.forEach((v, i) => pal ? root.style.setProperty(v, `light-dark(${pal[2][i]}, ${pal[3][i]})`) : root.style.removeProperty(v));
+    // Derived tones follow the palette's own text and background.
+    [['--mute', 72], ['--line', 22], ['--soft', 6]].forEach(([v, n]) =>
+      pal ? root.style.setProperty(v, `color-mix(in srgb, var(--ink) ${n}%, var(--bg))`) : root.style.removeProperty(v));
+    try { localStorage.setItem('theme', JSON.stringify(theme)) } catch {}
+  }
+  applyTheme();
+  if (T) {
+    const stripes = cs => `linear-gradient(90deg,${cs.map((c, i) => `${c} ${i / cs.length * 100}% ${(i + 1) / cs.length * 100}%`).join(',')})`;
+    const label = p => `No. ${p[0]}: ${p[1].map(c => T.names[c] || c).join(', ')}`;
+    $('theme').innerHTML = `
+      <div class="seg" role="group" aria-label="Mode">${['auto', 'light', 'dark'].map(m =>
+        `<button type="button" data-mode="${m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div>
+      <div class="theme-head"><b>Colours</b><button type="button" id="shuffle">Shuffle</button></div>
+      <div class="pals" id="pals">
+        <button type="button" class="none" data-p="">Default</button>
+        ${T.palettes.map(p => `<button type="button" data-p="${esc(p[0])}" title="${esc(label(p))}" aria-label="${esc(label(p))}"
+          style="background:${stripes(p[1])}"></button>`).join('')}
+      </div>
+      <p class="credit">Palettes from ${esc(T.credits)}</p>`;
+    const mark = () => {
+      $('theme').querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === (theme.mode || 'auto')));
+      $('pals').querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === (theme.palette || '')));
+    };
+    $('theme').addEventListener('click', ev => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      if (b.dataset.mode) theme.mode = b.dataset.mode;
+      else if ('p' in b.dataset) theme.palette = b.dataset.p || null;
+      else if (b.id === 'shuffle') theme.palette = T.palettes[Math.floor(Math.random() * T.palettes.length)][0];
+      applyTheme(); mark();
+    });
+    const openTheme = open => {
+      $('theme').hidden = !open;
+      const btn = $('theme-btn'); if (btn) btn.setAttribute('aria-expanded', open);
+      if (open) { mark(); $('pals').querySelector('[aria-pressed=true]')?.scrollIntoView({block: 'nearest'}); }
+    };
+    document.addEventListener('click', ev => {
+      if (ev.target.closest('#theme-btn')) openTheme($('theme').hidden);
+      else if (!ev.target.closest('#theme')) openTheme(false);
+    });
+    addEventListener('keydown', ev => { if (ev.key === 'Escape') openTheme(false); });
+  }
+
+  const narrow = matchMedia('(max-width: 640px)');
+  const store = {get: () => { try { return localStorage.getItem('library') } catch { return null } },
+                 set: v => { try { localStorage.setItem('library', v) } catch {} }};
+  document.body.classList.toggle('collapsed', store.get() === 'closed');
+  const libraryOpen = () => narrow.matches ? $('rail').classList.contains('open') : !document.body.classList.contains('collapsed');
+  function toggleLibrary() {
+    if (narrow.matches) drawer(!$('rail').classList.contains('open'));
+    else {
+      const closed = document.body.classList.toggle('collapsed');
+      store.set(closed ? 'closed' : 'open');
+    }
+    $('open-shelf').setAttribute('aria-expanded', libraryOpen());
+  }
+  $('scrim').addEventListener('click', () => drawer(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
+
+  // ---- Pages ----
+  // The loop every round follows: who does what at each stage (from interviewer.md).
+  const STAGES = ['Understand', 'Clarify', 'Investigate', 'Fix', 'Prove', 'Debrief'];
+  // Suggested time per round shape: [stage, start, end] in minutes. Sources: profiles/default.md
+  // (small), tasks/bug-hunt.md (several tickets), tasks/spec-driven.md (spec, then productionize).
+  const TIMELINES = [
+    {title: 'Small, one ticket', total: 45, rows: [['Understand', 0, 3], ['Clarify', 3, 6], ['Investigate', 6, 24],
+      ['Fix', 24, 36], ['Prove', 36, 42], ['Sum up', 42, 45]],
+     note: 'Have a hypothesis by minute 24. For a 60-minute slot, stretch every stage by the same amount.'},
+    {title: 'Large, several tickets', total: 60, rows: [['Read all, pick two', 0, 5], ['Ticket 1', 5, 30],
+      ['Ticket 2', 30, 55], ['Sum up', 55, 60]],
+     note: 'You won’t finish every ticket. Say why you picked yours, give each a hard stop, and close ticket 1 by the halfway mark.'},
+    {title: 'Spec, then productionize', total: 45, rows: [['Clarify, examples', 0, 8], ['Data model, operations', 8, 16],
+      ['Pseudocode, complexity', 16, 23], ['Assess the code', 23, 28], ['Fix, tests', 28, 42], ['Sum up', 42, 45]],
+     note: 'Have a data model by minute 10. Part 2 starts when the spec is done, even if it isn’t perfect.'},
+  ];
+  const LANES = [
+    ['You', ['Read the ticket and say it back in your own words', 'Ask about gaps, or state an assumption you will test',
+             'Reproduce the bug, then trace only the code it touches', 'Change the line that causes it, not the symptom',
+             'Write one test per requirement that fails without your fix', 'Sum up what changed, your evidence, and the risks left']],
+    ['Interviewer', ['Starts the clock and waits', 'Answers what you ask, and nothing more', 'Stays quiet and never confirms a guess',
+             'Pushes back on rewrites and guards', 'Asks which requirement each test covers', 'Scores you and asks three follow-ups']],
+    ['AI assistant', ['', 'Lists ambiguities, if you ask', 'Maps the code paths you point it at',
+             'Writes the change you describe. You review every line', 'Drafts tests. You check what each one proves', '']],
+  ];
+  const RUBRIC = [['Specification and invariants', 20], ['Navigation and diagnosis', 20], ['Solution judgment and scope', 20],
+    ['AI prompting and verification', 15], ['Testing and proof', 15], ['Communication and ownership', 10]];
+
+  const note = (key, hint) => D.notes && D.notes[key]
+    ? `<div class="md note">${md(D.notes[key])}</div>`
+    : `<div class="slot">${hint}</div>`;
+
+  function home() {
+    return `<article class="wide">
+      <h1 class="lead">Mock interviews for the AI-assisted coding round</h1>
+      <p class="intro">Explore practice exercises with Claude Code as your AI interviewer.</p>
+
+      <h2 id="how">How a round runs</h2>
+      <p class="sub">About 45 minutes. Three parties, one loop. Type <code>AI:</code> to talk to the assistant, anything else goes to the interviewer.</p>
+      <div class="scroll"><div class="lanes" style="--n:${STAGES.length}">
+        <div class="corner"></div>
+        ${STAGES.map((st, i) => `<div class="stage"><span>${i + 1}</span>${st}</div>`).join('')}
+        ${LANES.map(([who, cells]) => `<div class="who">${who}</div>` +
+          cells.map(c => `<div class="cell${c ? '' : ' blank'}">${esc(c)}</div>`).join('')).join('')}
+      </div></div>
+
+      <div class="tl">
+        <div class="tl-head">
+          <h3 class="h3">Suggested time</h3>
+          <div class="tl-nav">
+            <button type="button" class="icon" id="tl-prev" aria-label="Previous timeline">‹</button>
+            <span id="tl-count">1 / ${TIMELINES.length}</span>
+            <button type="button" class="icon" id="tl-next" aria-label="Next timeline">›</button>
+          </div>
+        </div>
+        <div class="tl-track" id="tl-track" tabindex="0" aria-label="Timelines, swipe or use the arrow keys">
+          ${TIMELINES.map(t => `<section class="tl-slide">
+            <p class="tl-title">${esc(t.title)} <span>${t.total} min</span></p>
+            ${t.rows.map(([name, a, b]) => `<div class="tl-row"><span>${esc(name)}</span>
+              <div class="tl-bar"><i style="margin-left:${a / t.total * 100}%;width:${(b - a) / t.total * 100}%"></i></div>
+              <b>${a}–${b}</b></div>`).join('')}
+            <p class="tl-note">${esc(t.note)}</p>
+          </section>`).join('')}
+        </div>
+      </div>
+
+      <h3 class="h3">What the score is made of</h3>
+      <div class="rubric">${RUBRIC.map(([k, v]) =>
+        `<div class="rb"><span>${k}</span><i style="width:${v * 4}%"></i><b>${v}</b></div>`).join('')}</div>
+
+      <h2 id="advice">Advice</h2>
+      ${note('advice', 'Room for your own advice. Write it in <code>site/content/advice.md</code>.')}
+
+      <h2 id="assistant">How the AI assistant behaves</h2>
+      ${note('assistant', 'Room for the assistant’s rules. Write them in <code>site/content/assistant.md</code>.')}
+
+      <h2 id="all">All exercises</h2>
+      <div class="finder">
+        <input id="q" type="search" placeholder="Search by name, topic or task" aria-label="Search exercises" autocomplete="off">
+        <div class="chips" role="group" aria-label="Filter">
+          <button type="button" class="chip" aria-pressed="true" data-f="">All</button>
+          ${chips().map(([f, label]) =>
+            `<button type="button" class="chip" aria-pressed="false" data-f="${esc(f)}">${esc(label)}</button>`).join('')}
+        </div>
+      </div>
+      <div id="results"></div>
+
+      <p class="need">Needs Claude Code, Python 3.10+ and git. Clone <a href="${REPO}">the repo</a>, open it in Claude Code, and paste an exercise’s command.</p>
+    </article>`;
+  }
+
+  // Only filters that split the list: a value every exercise shares would change nothing.
+  const MATCH = {task: (e, v) => e.tasks.includes(v), size: (e, v) => e.size === v, difficulty: (e, v) => e.difficulty === v};
+  const cap = w => w[0].toUpperCase() + w.slice(1);
+  function chips() {
+    const options = [
+      ...[...new Set(ex.flatMap(e => e.tasks))].map(t => [`task:${t}`, task(t)]),
+      ...sizes.map(z => [`size:${z}`, cap(z)]),
+      ...LEVELS.map(d => [`difficulty:${d}`, cap(d)]),
+    ];
+    return options.filter(([f]) => {
+      const [k, v] = f.split(':'), n = ex.filter(e => MATCH[k](e, v)).length;
+      return n > 0 && n < ex.length;
+    });
+  }
+  const filter = {q: '', f: ''};
+  function results() {
+    const words = filter.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const [fk, fv] = filter.f.split(':');
+    const hit = e => (!filter.f || MATCH[fk](e, fv)) && words.every(w =>
+      [e.name, e.long_name, e.title, e.domain, e.problem_family, e.task_id, e.size, ...e.tasks.map(task)]
+        .join(' ').toLowerCase().includes(w));
+    const groups = order.map(id => [id, onShelf(id).filter(hit)]).filter(([, l]) => l.length);
+    $('results').innerHTML = groups.length ? groups.map(([id, list]) => `<section class="group">
+        <div class="group-h"><h3>${esc(kind(id)[0])}</h3><span>${list.length}</span></div>
+        <p class="group-p">${esc(kind(id)[1])}</p>
+        <ol class="list">${list.map(e => `<li><a href="#${esc(e.name)}">
+          <b>${esc(e.name)}</b><span class="t">${esc(e.long_name)}</span>
+          <span class="d">${esc(e.size)} · ${esc(e.difficulty)}</span></a></li>`).join('')}</ol>
+      </section>`).join('')
+      : `<p class="none">Nothing matches “${esc(filter.q)}”.</p>`;
+  }
+
+  function exercise(e) {
+    const i = ex.indexOf(e), prev = ex[i - 1], next = ex[i + 1];
+    const facts = [['Ticket', e.task_id], ['Difficulty', e.difficulty], ['Size', e.size], ['Time', `${e.minutes} min`],
+      ['Domain', e.domain], ['Built on', e.problem_family],
+      ['Platform', e.platform === 'local' ? 'Your machine' : e.platform], ['Version', e.version]];
+    const link = (x, cls, label) => x ? `<a class="${cls}" href="#${esc(x.name)}"><small>${label}</small><b>${esc(x.name)}</b></a>` : '';
+    return `<article>
+      <p class="kicker">${esc(kind(e.round)[0])} · ${esc(e.tasks.map(task).join(', '))}</p>
+      <h1 class="title">${esc(e.long_name)}</h1>
+      <p class="symptom">${esc(e.title)}</p>
+      <dl class="facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      <div class="run"><code id="cmd">/mock-interview run ${esc(e.name)}</code><button class="btn" type="button" id="copy">Copy</button></div>
+      <section class="doc" aria-label="Ticket ${esc(e.task_id)}">
+        <header class="doc-head"><b>Ticket</b><span>${esc(e.task_id)}</span></header>
+        <div class="md">${e.ticket ? md(e.ticket)
+          : `<p class="none">${e.platform === 'hackerrank'
+              ? 'The ticket is inside the repo, ready to import into HackerRank.'
+              : 'This one starts without a ticket.'}</p>`}</div>
+      </section>
+      <nav class="pager" aria-label="More exercises">${link(prev, 'prev', 'Previous')}${link(next, 'next', 'Next')}</nav>
+    </article>`;
+  }
+
+  function topbar(e) {
+    const i = e ? ex.indexOf(e) : -1, prev = ex[i - 1], next = ex[i + 1];
+    const arrow = (x, ch, label) => `<a class="icon" href="${x ? '#' + esc(x.name) : '#'}" aria-label="${label}"${x ? '' : ' aria-disabled="true"'}>${ch}</a>`;
+    return `<button class="shelf-btn" type="button" id="open-shelf" aria-controls="rail" aria-label="Library" title="Library">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M7.5 3.5v13"/></svg></button>
+      <a class="home" href="#">Interview practice</a>
+      ${e ? `${arrow(prev, '‹', 'Previous exercise')}<span class="count">${i + 1} / ${ex.length}</span>${arrow(next, '›', 'Next exercise')}`
+          : `<a class="gh" href="${REPO}">GitHub</a>`}
+      ${D.themes ? `<button class="swatch" type="button" id="theme-btn" aria-label="Colours" aria-controls="theme" aria-expanded="false" title="Colours"><i></i></button>` : ''}`;
+  }
+
+  function route() {
+    const e = byName[decodeURIComponent(location.hash.slice(1))];
+    $('bar').innerHTML = topbar(e);
+    $('page').innerHTML = e ? exercise(e) : home();
+    document.title = e ? `${e.name} · Interview practice` : 'Interview practice';
+    books.forEach(b => b.getAttribute('href') === '#' + (e && e.name) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    shelves.forEach(s => s.classList.toggle('on', !!e && s.dataset.kind === e.round));
+    $('open-shelf').onclick = toggleLibrary;
+    $('open-shelf').setAttribute('aria-expanded', narrow.matches ? false : libraryOpen());
+    const copy = $('copy');
+    if (copy) copy.onclick = async () => {
+      try { await navigator.clipboard.writeText($('cmd').textContent); copy.textContent = 'Copied'; }
+      catch { getSelection().selectAllChildren($('cmd')); copy.textContent = 'Press ⌘C'; }
+    };
+    if ($('results')) {
+      $('q').value = filter.q;
+      $('q').addEventListener('input', ev => { filter.q = ev.target.value; results(); });
+      document.querySelectorAll('.chip').forEach(c => {
+        c.setAttribute('aria-pressed', c.dataset.f === filter.f);
+        c.addEventListener('click', () => {
+          filter.f = c.dataset.f;
+          document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+          results();
+        });
+      });
+      results();
+    }
+    const track = $('tl-track');
+    if (track) {
+      const slides = track.children.length;
+      const at = () => Math.round(track.scrollLeft / track.clientWidth);
+      const go = i => track.scrollTo({left: Math.max(0, Math.min(slides - 1, i)) * track.clientWidth,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      const sync = () => { const i = at(); $('tl-count').textContent = `${i + 1} / ${slides}`;
+        $('tl-prev').disabled = i === 0; $('tl-next').disabled = i === slides - 1; };
+      $('tl-prev').onclick = () => go(at() - 1);
+      $('tl-next').onclick = () => go(at() + 1);
+      track.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(at() + (e.key === 'ArrowRight' ? 1 : -1)); } };
+      track.onscroll = sync;
+      sync();
+    }
+    const cur = books.find(b => b.hasAttribute('aria-current'));
+    if (cur) cur.scrollIntoView({block: 'nearest', inline: 'center'});
+    drawer(false);
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
