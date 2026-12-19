@@ -103,6 +103,12 @@ article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,20px)
 .intro{font-size:18px;margin:20px 0 0}
 article h2{font:700 20px/1.25 var(--serif);margin:120px 0 20px}
 .sub{color:var(--mute);margin:-8px 0 28px;max-width:62ch}
+.cmds{margin:0 0 40px;max-width:720px}
+.cmds div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px dotted var(--line)}
+.cmds div:last-child{border-bottom:1px dotted var(--line)}
+.cmds dt code{font-size:14px;white-space:nowrap}
+.cmds dd{margin:0;font-size:15px}
+@media(max-width:560px){.cmds div{grid-template-columns:minmax(0,1fr);gap:2px}}
 ol.steps{margin:0;padding-left:1.3em;display:grid;gap:12px}
 ol.steps li{padding-left:6px}
 ol.steps li::marker{font:600 15px var(--serif)}
@@ -441,7 +447,14 @@ ol.list .d{font-size:13px;color:var(--mute)}
       <p class="intro">Explore practice exercises with Claude Code as your AI interviewer.</p>
 
       <h2 id="how">How a round runs</h2>
-      <p class="sub">About 45 minutes. Three parties, one loop. Type <code>AI:</code> to talk to the assistant, anything else goes to the interviewer.</p>
+      <p class="sub">A text-based simulation, about 45 minutes. One Claude session plays two roles, your interviewer and your AI assistant, and labels every reply <b>[Interviewer]</b> or <b>[AI]</b>.</p>
+      <dl class="cmds">
+        <div><dt><code>AI: …</code></dt><dd>Use the AI assistant, as you would your coding agent in the real round. Tool requests without it still go to the AI and are noted, since prompting is graded.</dd></div>
+        <div><dt><code>Interviewer: …</code></dt><dd>Talk to Claude acting as your interviewer: ask questions, explain your thinking. A plain message goes here too.</dd></div>
+        <div><dt><code>hint</code></dt><dd>Get the next hint. Hints are logged and count in the debrief.</dd></div>
+        <div><dt><code>pause</code> · <code>resume</code></dt><dd>Stop and restart the clock.</dd></div>
+        <div><dt><code>END INTERVIEW</code></dt><dd>Stop, get your score, see the answer, then a short lesson.</dd></div>
+      </dl>
       <div class="scroll"><div class="lanes" style="--n:${STAGES.length}">
         <div class="corner"></div>
         ${STAGES.map((st, i) => `<div class="stage"><span>${i + 1}</span>${st}</div>`).join('')}

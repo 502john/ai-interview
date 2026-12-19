@@ -123,8 +123,9 @@ Avoid `rm -rf` on shell variables (a safety check blocks it). Use fresh director
 2. Present the materials, then **stop and wait**:
    - one line saying it's a practice exercise, not a real interview question
    - that it's a real runnable repo, and the start time from `date`
-   - the conventions: you drive; `AI: ...` goes to the assistant; replies are labelled **[AI]** /
-     **[Interviewer]**; "hint"; "pause"; "END INTERVIEW"
+   - the conventions: you drive; `AI: ...` goes to the assistant; `Interviewer: ...` or a plain
+     message goes to the interviewer; replies are labelled **[AI]** / **[Interviewer]**; "hint";
+     "pause"; "END INTERVIEW"
    - git: the current branch, `git diff main` to review, `git switch -c attempt_<N+1> main` to retry
    - whatever the task files say to hand out (README summary, tree, commands, ticket...)
    - the opening ask: restate the task and what must stay true, then ask questions
