@@ -1,0 +1,6769 @@
+{
+  "source": "https://github.com/mattdesl/dictionary-of-colour-combinations",
+  "credits": "Sanzo Wada, A Dictionary of Color Combinations. Digital data by Dain M. Blodorn Kim and Matt DesLauriers.",
+  "license": "The MIT License (MIT) Copyright (c) 2020 Matt DesLauriers\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+  "usage": "Look up palettes by combination ID. colors holds original dataset HEX values from dark to light. light and dark are suggested UI roles. They may mix in white or black to set background brightness and maintain 4.5 to 1 contrast for text and accent against background and onAccent against accent. Use opaque colors.",
+  "names": {
+    "#0093a5": "Cerulian Blue",
+    "#d96629": "English Red",
+    "#12354e": "Dark Tyrian Blue",
+    "#f99d1b": "Yellow Orange",
+    "#bb7125": "Raw Sienna",
+    "#ffefae": "Pale Lemon Yellow",
+    "#59256a": "Red Violet",
+    "#c5a56e": "Isabella Color",
+    "#064f6e": "Vandar Poel's Blue",
+    "#437742": "Cossack Green",
+    "#051230": "Deep Indigo",
+    "#f48067": "Grenadine Pink",
+    "#f37420": "Orange",
+    "#b4cdc2": "Glaucous Green",
+    "#c27544": "Cinnamon Rufous",
+    "#b5b1d8": "Grayish Lavender - A",
+    "#642d5e": "Violet Red",
+    "#80719e": "Dull Blue Violet",
+    "#8b835b": "Dark Citrine",
+    "#a2b0ad": "Mineral Gray",
+    "#ebd3a2": "Ivory Buff",
+    "#099197": "Green Blue",
+    "#8c4c62": "Veronia Purple",
+    "#f27291": "Spinel Red",
+    "#fbe6a0": "Naples Yellow",
+    "#00978d": "Benzol Green",
+    "#82241f": "Vandyke Red",
+    "#a7d4e4": "Pale King's Blue",
+    "#da525d": "Eugenia Red | B",
+    "#00b49b": "Sea Green",
+    "#4e1d4c": "Dusky Madder Violet",
+    "#d1b0a7": "Fawn",
+    "#653514": "Mars Brown Tobacco",
+    "#87c540": "Night Green",
+    "#ca92a8": "Laelia Pink",
+    "#78cdd0": "Calamine BLue",
+    "#1c4286": "Deep Lyons Blue",
+    "#fff200": "Yellow",
+    "#9a72aa": "Light Mauve",
+    "#fdc57e": "Cinnamon Buff",
+    "#644b1e": "Sepia",
+    "#c55347": "Etruscan Red",
+    "#bce4e5": "Nile Blue",
+    "#71502f": "Pale Raw Umber",
+    "#f3a257": "Golden Yellow",
+    "#34454c": "Slate Color",
+    "#f8b6ba": "Corinthian Pink",
+    "#762c19": "Madder Brown",
+    "#84875e": "Krongbergs Green",
+    "#97acc8": "Salvia Blue",
+    "#ab2439": "Pompeian Red",
+    "#dd4027": "Red Orange",
+    "#d8a37b": "Ochraceous Salmon",
+    "#f37f94": "Eosine Pink",
+    "#b6bfc1": "Neutral Gray",
+    "#a62c37": "Carmine Red",
+    "#b59392": "Light Brown Drab",
+    "#c19f2c": "Sulphine Yellow",
+    "#b5decc": "Turquoise Green",
+    "#a84222": "Brick Red",
+    "#1a7444": "Diamine Green",
+    "#005b8d": "Helvetia Blue",
+    "#cc1236": "Carmine",
+    "#c56127": "Vinaceous Tawny",
+    "#b2b73e": "Citron Yellow",
+    "#4f4086": "Violet",
+    "#e2b540": "Yellow Ocher",
+    "#a36aa5": "Aconite Violet",
+    "#5a82b3": "Olympic Blue",
+    "#00908a": "Light Porcelain Green",
+    "#fdd4bd": "Seashell Pink",
+    "#f8ed43": "Lemon Yellow",
+    "#111314": "Black",
+    "#c0a9b3": "Grayish Lavender - B",
+    "#b73f74": "Rosolanc Purple",
+    "#006eb8": "Blue",
+    "#f5ecc2": "Sulpher Yellow",
+    "#a5c8d1": "Light Glaucous Blue",
+    "#d46d7a": "Old Rose",
+    "#ffffff": "White",
+    "#7a4456": "Taupe Brown",
+    "#793327": "Hay's Russet",
+    "#b09f36": "Citrine",
+    "#501345": "Cotinga Purple",
+    "#c7d14f": "Light Green Yellow",
+    "#6d4145": "Vistoris Lake",
+    "#66629c": "Dark Soft Violet",
+    "#6b7140": "Olive Green",
+    "#d6b43e": "Olive Ocher",
+    "#a1a39a": "Warm Gray",
+    "#555832": "Lincoln Green",
+    "#8fa071": "Rainette Green",
+    "#40456a": "Violet Blue",
+    "#62c6bf": "Venice Green",
+    "#eeb480": "Pinkish Cinnamon",
+    "#c1c494": "Olive Buff",
+    "#112f2c": "Deep Slate Green",
+    "#007190": "Antwarp Blue",
+    "#c16b27": "Orange Rufous",
+    "#f58e84": "Coral Red",
+    "#004f46": "Dusky Green",
+    "#1e0e3f": "Dull Violet Black",
+    "#837e31": "Olive",
+    "#96874d": "Buffy Citrine",
+    "#e0b3b6": "Cameo Pink",
+    "#719470": "Chromium Green",
+    "#848061": "Light Grayish Olive",
+    "#ffdd00": "Apricot Yellow",
+    "#42533e": "Blackish Olive",
+    "#4b3317": "Vandyke Brown",
+    "#7c4226": "Brown",
+    "#afd472": "Yellow Green",
+    "#fcb315": "Orange Yellow",
+    "#f15a30": "Peach Red",
+    "#6450a1": "Blue Violet",
+    "#fdbf68": "Cream Yellow",
+    "#802626": "Pale Burnt Lake",
+    "#a6a159": "Olive Yellow",
+    "#648f7b": "Pistachio Green",
+    "#bc892b": "Khaki",
+    "#00939b": "Peacock Blue",
+    "#cb2f43": "Scarlet",
+    "#009465": "Dull Viridian Green",
+    "#a94151": "Hydrangea Red",
+    "#b984af": "Lilac",
+    "#635a3a": "Deep Grayish Olive",
+    "#eb5324": "Jasper Red",
+    "#96d1aa": "Cobalt Green",
+    "#7d133a": "Pansy Purple",
+    "#547076": "Dark Medici Blue",
+    "#c2ae93": "Ecru",
+    "#f9c1ce": "Hermosa Pink",
+    "#70727c": "Deep Violet / Plumbeous",
+    "#253122": "Deep Slate Olive",
+    "#ae5224": "Burnt Sienna",
+    "#489b6e": "Green",
+    "#ab544d": "Ochre Red",
+    "#806e4b": "Light Brownish Olive",
+    "#eea78c": "Vinaceous Cinnamon",
+    "#a36752": "Sudan Brown",
+    "#f68c50": "Apricot Orange",
+    "#986f2d": "Orange Citrine",
+    "#bf5892": "Eupatorium Purple",
+    "#b71f57": "Pomegranite Purple",
+    "#704357": "Dark Slate Purple",
+    "#84565b": "Purple Drab",
+    "#cab356": "Pyrite Yellow",
+    "#f6917e": "Fresh Color",
+    "#6d7e77": "Andover Green",
+    "#819238": "Oil Green",
+    "#a72144": "Red",
+    "#e31f26": "Spectrum Red",
+    "#b7c2a9": "Dark Greenish Glaucous",
+    "#c59f6b": "Maple",
+    "#e2625e": "Eugenia Red | A",
+    "#709390": "Artemesia Green",
+    "#c53c69": "Indian Lake",
+    "#fcc79b": "Light Pinkish Cinnamon",
+    "#713b4c": "Violet Carmine"
+  },
+  "palettes": {
+    "1": {
+      "colors": [
+        "#0093a5",
+        "#d96629"
+      ],
+      "light": {
+        "background": "#f7e0d4",
+        "text": "#00717f",
+        "accent": "#00717f",
+        "onAccent": "#f7e0d4"
+      },
+      "dark": {
+        "background": "#001d21",
+        "text": "#d96629",
+        "accent": "#0093a5",
+        "onAccent": "#001d21"
+      }
+    },
+    "2": {
+      "colors": [
+        "#12354e",
+        "#f99d1b"
+      ],
+      "light": {
+        "background": "#feebd1",
+        "text": "#12354e",
+        "accent": "#12354e",
+        "onAccent": "#feebd1"
+      },
+      "dark": {
+        "background": "#12354e",
+        "text": "#f99d1b",
+        "accent": "#f99d1b",
+        "onAccent": "#12354e"
+      }
+    },
+    "3": {
+      "colors": [
+        "#bb7125",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#9b5e1f",
+        "accent": "#9b5e1f",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#251707",
+        "text": "#ffefae",
+        "accent": "#bb7125",
+        "onAccent": "#251707"
+      }
+    },
+    "4": {
+      "colors": [
+        "#59256a",
+        "#c5a56e"
+      ],
+      "light": {
+        "background": "#f3ede2",
+        "text": "#59256a",
+        "accent": "#59256a",
+        "onAccent": "#f3ede2"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#c5a56e",
+        "accent": "#c5a56e",
+        "onAccent": "#59256a"
+      }
+    },
+    "5": {
+      "colors": [
+        "#064f6e",
+        "#437742"
+      ],
+      "light": {
+        "background": "#d9e4d9",
+        "text": "#064f6e",
+        "accent": "#064f6e",
+        "onAccent": "#d9e4d9"
+      },
+      "dark": {
+        "background": "#064f6e",
+        "text": "#a7bfa6",
+        "accent": "#a7bfa6",
+        "onAccent": "#064f6e"
+      }
+    },
+    "6": {
+      "colors": [
+        "#051230",
+        "#f48067"
+      ],
+      "light": {
+        "background": "#fde6e1",
+        "text": "#051230",
+        "accent": "#051230",
+        "onAccent": "#fde6e1"
+      },
+      "dark": {
+        "background": "#051230",
+        "text": "#f48067",
+        "accent": "#f48067",
+        "onAccent": "#051230"
+      }
+    },
+    "7": {
+      "colors": [
+        "#f37420",
+        "#b4cdc2"
+      ],
+      "light": {
+        "background": "#b4cdc2",
+        "text": "#864012",
+        "accent": "#864012",
+        "onAccent": "#b4cdc2"
+      },
+      "dark": {
+        "background": "#311706",
+        "text": "#b4cdc2",
+        "accent": "#f37420",
+        "onAccent": "#311706"
+      }
+    },
+    "8": {
+      "colors": [
+        "#c27544",
+        "#b5b1d8"
+      ],
+      "light": {
+        "background": "#f0eff7",
+        "text": "#9b5e36",
+        "accent": "#9b5e36",
+        "onAccent": "#f0eff7"
+      },
+      "dark": {
+        "background": "#27170e",
+        "text": "#b5b1d8",
+        "accent": "#c27544",
+        "onAccent": "#27170e"
+      }
+    },
+    "9": {
+      "colors": [
+        "#642d5e",
+        "#80719e"
+      ],
+      "light": {
+        "background": "#e6e3ec",
+        "text": "#642d5e",
+        "accent": "#642d5e",
+        "onAccent": "#e6e3ec"
+      },
+      "dark": {
+        "background": "#642d5e",
+        "text": "#b3aac5",
+        "accent": "#b3aac5",
+        "onAccent": "#642d5e"
+      }
+    },
+    "10": {
+      "colors": [
+        "#8b835b",
+        "#c27544"
+      ],
+      "light": {
+        "background": "#f3e3da",
+        "text": "#6e6748",
+        "accent": "#6e6748",
+        "onAccent": "#f3e3da"
+      },
+      "dark": {
+        "background": "#1c1a12",
+        "text": "#c27544",
+        "accent": "#8b835b",
+        "onAccent": "#1c1a12"
+      }
+    },
+    "11": {
+      "colors": [
+        "#a2b0ad",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#565d5c",
+        "accent": "#565d5c",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#202323",
+        "text": "#ebd3a2",
+        "accent": "#a2b0ad",
+        "onAccent": "#202323"
+      }
+    },
+    "12": {
+      "colors": [
+        "#099197",
+        "#c5a56e"
+      ],
+      "light": {
+        "background": "#f3ede2",
+        "text": "#07787d",
+        "accent": "#07787d",
+        "onAccent": "#f3ede2"
+      },
+      "dark": {
+        "background": "#021d1e",
+        "text": "#c5a56e",
+        "accent": "#099197",
+        "onAccent": "#021d1e"
+      }
+    },
+    "13": {
+      "colors": [
+        "#8c4c62",
+        "#bb7125"
+      ],
+      "light": {
+        "background": "#f1e3d3",
+        "text": "#8c4c62",
+        "accent": "#8c4c62",
+        "onAccent": "#f1e3d3"
+      },
+      "dark": {
+        "background": "#8c4c62",
+        "text": "#ecd7c2",
+        "accent": "#ecd7c2",
+        "onAccent": "#8c4c62"
+      }
+    },
+    "14": {
+      "colors": [
+        "#f27291",
+        "#fbe6a0"
+      ],
+      "light": {
+        "background": "#fbe6a0",
+        "text": "#a24c61",
+        "accent": "#a24c61",
+        "onAccent": "#fbe6a0"
+      },
+      "dark": {
+        "background": "#30171d",
+        "text": "#fbe6a0",
+        "accent": "#f27291",
+        "onAccent": "#30171d"
+      }
+    },
+    "15": {
+      "colors": [
+        "#00978d",
+        "#b5b1d8"
+      ],
+      "light": {
+        "background": "#f0eff7",
+        "text": "#007a72",
+        "accent": "#007a72",
+        "onAccent": "#f0eff7"
+      },
+      "dark": {
+        "background": "#001e1c",
+        "text": "#b5b1d8",
+        "accent": "#00978d",
+        "onAccent": "#001e1c"
+      }
+    },
+    "16": {
+      "colors": [
+        "#82241f",
+        "#a7d4e4"
+      ],
+      "light": {
+        "background": "#a7d4e4",
+        "text": "#82241f",
+        "accent": "#82241f",
+        "onAccent": "#a7d4e4"
+      },
+      "dark": {
+        "background": "#82241f",
+        "text": "#a7d4e4",
+        "accent": "#a7d4e4",
+        "onAccent": "#82241f"
+      }
+    },
+    "17": {
+      "colors": [
+        "#da525d",
+        "#00b49b"
+      ],
+      "light": {
+        "background": "#ccf0eb",
+        "text": "#b3434c",
+        "accent": "#b3434c",
+        "onAccent": "#ccf0eb"
+      },
+      "dark": {
+        "background": "#2c1013",
+        "text": "#00b49b",
+        "accent": "#00b49b",
+        "onAccent": "#2c1013"
+      }
+    },
+    "18": {
+      "colors": [
+        "#4e1d4c",
+        "#d1b0a7"
+      ],
+      "light": {
+        "background": "#f6efed",
+        "text": "#4e1d4c",
+        "accent": "#4e1d4c",
+        "onAccent": "#f6efed"
+      },
+      "dark": {
+        "background": "#4e1d4c",
+        "text": "#d1b0a7",
+        "accent": "#d1b0a7",
+        "onAccent": "#4e1d4c"
+      }
+    },
+    "19": {
+      "colors": [
+        "#653514",
+        "#87c540"
+      ],
+      "light": {
+        "background": "#e7f3d9",
+        "text": "#653514",
+        "accent": "#653514",
+        "onAccent": "#e7f3d9"
+      },
+      "dark": {
+        "background": "#653514",
+        "text": "#87c540",
+        "accent": "#87c540",
+        "onAccent": "#653514"
+      }
+    },
+    "20": {
+      "colors": [
+        "#ca92a8",
+        "#78cdd0"
+      ],
+      "light": {
+        "background": "#78cdd0",
+        "text": "#614651",
+        "accent": "#614651",
+        "onAccent": "#78cdd0"
+      },
+      "dark": {
+        "background": "#281d22",
+        "text": "#78cdd0",
+        "accent": "#ca92a8",
+        "onAccent": "#281d22"
+      }
+    },
+    "21": {
+      "colors": [
+        "#00b49b",
+        "#f48067"
+      ],
+      "light": {
+        "background": "#fde6e1",
+        "text": "#007766",
+        "accent": "#007766",
+        "onAccent": "#fde6e1"
+      },
+      "dark": {
+        "background": "#00241f",
+        "text": "#f48067",
+        "accent": "#00b49b",
+        "onAccent": "#00241f"
+      }
+    },
+    "22": {
+      "colors": [
+        "#1c4286",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#1c4286",
+        "accent": "#1c4286",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#fff200",
+        "accent": "#fff200",
+        "onAccent": "#1c4286"
+      }
+    },
+    "23": {
+      "colors": [
+        "#9a72aa",
+        "#fdc57e"
+      ],
+      "light": {
+        "background": "#fdc57e",
+        "text": "#6a4f75",
+        "accent": "#6a4f75",
+        "onAccent": "#fdc57e"
+      },
+      "dark": {
+        "background": "#1f1722",
+        "text": "#fdc57e",
+        "accent": "#fdc57e",
+        "onAccent": "#1f1722"
+      }
+    },
+    "24": {
+      "colors": [
+        "#644b1e",
+        "#8c4c62"
+      ],
+      "light": {
+        "background": "#e8dbe0",
+        "text": "#644b1e",
+        "accent": "#8c4c62",
+        "onAccent": "#e8dbe0"
+      },
+      "dark": {
+        "background": "#644b1e",
+        "text": "#d3bbc3",
+        "accent": "#d3bbc3",
+        "onAccent": "#644b1e"
+      }
+    },
+    "25": {
+      "colors": [
+        "#c55347",
+        "#bce4e5"
+      ],
+      "light": {
+        "background": "#bce4e5",
+        "text": "#a0433a",
+        "accent": "#a0433a",
+        "onAccent": "#bce4e5"
+      },
+      "dark": {
+        "background": "#27110e",
+        "text": "#bce4e5",
+        "accent": "#bce4e5",
+        "onAccent": "#27110e"
+      }
+    },
+    "26": {
+      "colors": [
+        "#71502f",
+        "#f3a257"
+      ],
+      "light": {
+        "background": "#fdecdd",
+        "text": "#71502f",
+        "accent": "#71502f",
+        "onAccent": "#fdecdd"
+      },
+      "dark": {
+        "background": "#71502f",
+        "text": "#f7c290",
+        "accent": "#f7c290",
+        "onAccent": "#71502f"
+      }
+    },
+    "27": {
+      "colors": [
+        "#34454c",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#34454c",
+        "accent": "#34454c",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#f8b6ba",
+        "accent": "#f8b6ba",
+        "onAccent": "#34454c"
+      }
+    },
+    "28": {
+      "colors": [
+        "#051230",
+        "#762c19"
+      ],
+      "light": {
+        "background": "#e4d5d1",
+        "text": "#051230",
+        "accent": "#762c19",
+        "onAccent": "#e4d5d1"
+      },
+      "dark": {
+        "background": "#051230",
+        "text": "#a37265",
+        "accent": "#a37265",
+        "onAccent": "#051230"
+      }
+    },
+    "29": {
+      "colors": [
+        "#84875e",
+        "#97acc8"
+      ],
+      "light": {
+        "background": "#eaeef4",
+        "text": "#6b6d4c",
+        "accent": "#6b6d4c",
+        "onAccent": "#eaeef4"
+      },
+      "dark": {
+        "background": "#1a1b13",
+        "text": "#97acc8",
+        "accent": "#84875e",
+        "onAccent": "#1a1b13"
+      }
+    },
+    "30": {
+      "colors": [
+        "#ab2439",
+        "#a2b0ad"
+      ],
+      "light": {
+        "background": "#ecefef",
+        "text": "#ab2439",
+        "accent": "#ab2439",
+        "onAccent": "#ecefef"
+      },
+      "dark": {
+        "background": "#ab2439",
+        "text": "#cbd3d1",
+        "accent": "#cbd3d1",
+        "onAccent": "#ab2439"
+      }
+    },
+    "31": {
+      "colors": [
+        "#dd4027",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#c53923",
+        "accent": "#c53923",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#2c0d08",
+        "text": "#ffefae",
+        "accent": "#ffefae",
+        "onAccent": "#2c0d08"
+      }
+    },
+    "32": {
+      "colors": [
+        "#d8a37b",
+        "#87c540"
+      ],
+      "light": {
+        "background": "#e7f3d9",
+        "text": "#86654c",
+        "accent": "#86654c",
+        "onAccent": "#e7f3d9"
+      },
+      "dark": {
+        "background": "#2b2119",
+        "text": "#87c540",
+        "accent": "#d8a37b",
+        "onAccent": "#2b2119"
+      }
+    },
+    "33": {
+      "colors": [
+        "#34454c",
+        "#bb7125"
+      ],
+      "light": {
+        "background": "#f1e3d3",
+        "text": "#34454c",
+        "accent": "#34454c",
+        "onAccent": "#f1e3d3"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#d4a676",
+        "accent": "#d4a676",
+        "onAccent": "#34454c"
+      }
+    },
+    "34": {
+      "colors": [
+        "#f37f94",
+        "#b6bfc1"
+      ],
+      "light": {
+        "background": "#b6bfc1",
+        "text": "#723c46",
+        "accent": "#723c46",
+        "onAccent": "#b6bfc1"
+      },
+      "dark": {
+        "background": "#31191e",
+        "text": "#b6bfc1",
+        "accent": "#f37f94",
+        "onAccent": "#31191e"
+      }
+    },
+    "35": {
+      "colors": [
+        "#a62c37",
+        "#b59392"
+      ],
+      "light": {
+        "background": "#f0e9e9",
+        "text": "#a62c37",
+        "accent": "#a62c37",
+        "onAccent": "#f0e9e9"
+      },
+      "dark": {
+        "background": "#a62c37",
+        "text": "#ddcdcd",
+        "accent": "#ddcdcd",
+        "onAccent": "#a62c37"
+      }
+    },
+    "36": {
+      "colors": [
+        "#c19f2c",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#6e5b19",
+        "accent": "#6e5b19",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#272009",
+        "text": "#b5decc",
+        "accent": "#c19f2c",
+        "onAccent": "#272009"
+      }
+    },
+    "37": {
+      "colors": [
+        "#59256a",
+        "#a84222"
+      ],
+      "light": {
+        "background": "#eed9d3",
+        "text": "#59256a",
+        "accent": "#59256a",
+        "onAccent": "#eed9d3"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#d09988",
+        "accent": "#d09988",
+        "onAccent": "#59256a"
+      }
+    },
+    "38": {
+      "colors": [
+        "#1c4286",
+        "#1a7444"
+      ],
+      "light": {
+        "background": "#d1e3da",
+        "text": "#1c4286",
+        "accent": "#1c4286",
+        "onAccent": "#d1e3da"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#8fbba3",
+        "accent": "#8fbba3",
+        "onAccent": "#1c4286"
+      }
+    },
+    "39": {
+      "colors": [
+        "#005b8d",
+        "#cc1236"
+      ],
+      "light": {
+        "background": "#f5d0d7",
+        "text": "#005b8d",
+        "accent": "#005b8d",
+        "onAccent": "#f5d0d7"
+      },
+      "dark": {
+        "background": "#005b8d",
+        "text": "#f1bfc9",
+        "accent": "#f1bfc9",
+        "onAccent": "#005b8d"
+      }
+    },
+    "40": {
+      "colors": [
+        "#c56127",
+        "#b2b73e"
+      ],
+      "light": {
+        "background": "#f0f1d8",
+        "text": "#ab5422",
+        "accent": "#ab5422",
+        "onAccent": "#f0f1d8"
+      },
+      "dark": {
+        "background": "#271308",
+        "text": "#b2b73e",
+        "accent": "#b2b73e",
+        "onAccent": "#271308"
+      }
+    },
+    "41": {
+      "colors": [
+        "#8b835b",
+        "#78cdd0"
+      ],
+      "light": {
+        "background": "#78cdd0",
+        "text": "#534f37",
+        "accent": "#534f37",
+        "onAccent": "#78cdd0"
+      },
+      "dark": {
+        "background": "#1c1a12",
+        "text": "#78cdd0",
+        "accent": "#8b835b",
+        "onAccent": "#1c1a12"
+      }
+    },
+    "42": {
+      "colors": [
+        "#4f4086",
+        "#e2b540"
+      ],
+      "light": {
+        "background": "#f9f0d9",
+        "text": "#4f4086",
+        "accent": "#4f4086",
+        "onAccent": "#f9f0d9"
+      },
+      "dark": {
+        "background": "#4f4086",
+        "text": "#e2b540",
+        "accent": "#e2b540",
+        "onAccent": "#4f4086"
+      }
+    },
+    "43": {
+      "colors": [
+        "#a36aa5",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#6c466d",
+        "accent": "#6c466d",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#211521",
+        "text": "#f8b6ba",
+        "accent": "#f8b6ba",
+        "onAccent": "#211521"
+      }
+    },
+    "44": {
+      "colors": [
+        "#5a82b3",
+        "#00908a"
+      ],
+      "light": {
+        "background": "#cce9e8",
+        "text": "#47678d",
+        "accent": "#47678d",
+        "onAccent": "#cce9e8"
+      },
+      "dark": {
+        "background": "#121a24",
+        "text": "#03918b",
+        "accent": "#03918b",
+        "onAccent": "#121a24"
+      }
+    },
+    "45": {
+      "colors": [
+        "#fdd4bd",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#776459",
+        "accent": "#776459",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#332a26",
+        "text": "#f8ed43",
+        "accent": "#fdd4bd",
+        "onAccent": "#332a26"
+      }
+    },
+    "46": {
+      "colors": [
+        "#111314",
+        "#f37420"
+      ],
+      "light": {
+        "background": "#fde3d2",
+        "text": "#111314",
+        "accent": "#111314",
+        "onAccent": "#fde3d2"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#f37420",
+        "accent": "#f37420",
+        "onAccent": "#111314"
+      }
+    },
+    "47": {
+      "colors": [
+        "#c55347",
+        "#c0a9b3"
+      ],
+      "light": {
+        "background": "#f2eef0",
+        "text": "#b34c41",
+        "accent": "#b34c41",
+        "onAccent": "#f2eef0"
+      },
+      "dark": {
+        "background": "#27110e",
+        "text": "#c0a9b3",
+        "accent": "#c0a9b3",
+        "onAccent": "#27110e"
+      }
+    },
+    "48": {
+      "colors": [
+        "#005b8d",
+        "#b73f74"
+      ],
+      "light": {
+        "background": "#f1d9e3",
+        "text": "#005b8d",
+        "accent": "#005b8d",
+        "onAccent": "#f1d9e3"
+      },
+      "dark": {
+        "background": "#005b8d",
+        "text": "#e8c2d3",
+        "accent": "#e8c2d3",
+        "onAccent": "#005b8d"
+      }
+    },
+    "49": {
+      "colors": [
+        "#006eb8",
+        "#a7d4e4"
+      ],
+      "light": {
+        "background": "#a7d4e4",
+        "text": "#005a97",
+        "accent": "#005a97",
+        "onAccent": "#a7d4e4"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#a7d4e4",
+        "accent": "#a7d4e4",
+        "onAccent": "#001625"
+      }
+    },
+    "50": {
+      "colors": [
+        "#4e1d4c",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#4e1d4c",
+        "accent": "#4e1d4c",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#4e1d4c",
+        "text": "#ebd3a2",
+        "accent": "#ebd3a2",
+        "onAccent": "#4e1d4c"
+      }
+    },
+    "51": {
+      "colors": [
+        "#a62c37",
+        "#006eb8"
+      ],
+      "light": {
+        "background": "#cce2f1",
+        "text": "#a62c37",
+        "accent": "#a62c37",
+        "onAccent": "#cce2f1"
+      },
+      "dark": {
+        "background": "#a62c37",
+        "text": "#b5d5ea",
+        "accent": "#b5d5ea",
+        "onAccent": "#a62c37"
+      }
+    },
+    "52": {
+      "colors": [
+        "#111314",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#111314",
+        "accent": "#111314",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#f5ecc2",
+        "accent": "#f5ecc2",
+        "onAccent": "#111314"
+      }
+    },
+    "53": {
+      "colors": [
+        "#4e1d4c",
+        "#f99d1b"
+      ],
+      "light": {
+        "background": "#feebd1",
+        "text": "#4e1d4c",
+        "accent": "#4e1d4c",
+        "onAccent": "#feebd1"
+      },
+      "dark": {
+        "background": "#4e1d4c",
+        "text": "#f99d1b",
+        "accent": "#f99d1b",
+        "onAccent": "#4e1d4c"
+      }
+    },
+    "54": {
+      "colors": [
+        "#00978d",
+        "#a5c8d1"
+      ],
+      "light": {
+        "background": "#a5c8d1",
+        "text": "#005953",
+        "accent": "#005953",
+        "onAccent": "#a5c8d1"
+      },
+      "dark": {
+        "background": "#001e1c",
+        "text": "#a5c8d1",
+        "accent": "#00978d",
+        "onAccent": "#001e1c"
+      }
+    },
+    "55": {
+      "colors": [
+        "#d46d7a",
+        "#ffffff"
+      ],
+      "light": {
+        "background": "#ffffff",
+        "text": "#b25c66",
+        "accent": "#b25c66",
+        "onAccent": "#ffffff"
+      },
+      "dark": {
+        "background": "#2a1618",
+        "text": "#ffffff",
+        "accent": "#d46d7a",
+        "onAccent": "#2a1618"
+      }
+    },
+    "56": {
+      "colors": [
+        "#4f4086",
+        "#c0a9b3"
+      ],
+      "light": {
+        "background": "#f2eef0",
+        "text": "#4f4086",
+        "accent": "#4f4086",
+        "onAccent": "#f2eef0"
+      },
+      "dark": {
+        "background": "#4f4086",
+        "text": "#c9b6be",
+        "accent": "#c9b6be",
+        "onAccent": "#4f4086"
+      }
+    },
+    "57": {
+      "colors": [
+        "#34454c",
+        "#7a4456"
+      ],
+      "light": {
+        "background": "#e4dadd",
+        "text": "#34454c",
+        "accent": "#7a4456",
+        "onAccent": "#e4dadd"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#c2a9b1",
+        "accent": "#c2a9b1",
+        "onAccent": "#34454c"
+      }
+    },
+    "58": {
+      "colors": [
+        "#793327",
+        "#00b49b"
+      ],
+      "light": {
+        "background": "#ccf0eb",
+        "text": "#793327",
+        "accent": "#793327",
+        "onAccent": "#ccf0eb"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#4acab8",
+        "accent": "#4acab8",
+        "onAccent": "#793327"
+      }
+    },
+    "59": {
+      "colors": [
+        "#b09f36",
+        "#f37f94"
+      ],
+      "light": {
+        "background": "#fde5ea",
+        "text": "#766b24",
+        "accent": "#766b24",
+        "onAccent": "#fde5ea"
+      },
+      "dark": {
+        "background": "#23200b",
+        "text": "#f37f94",
+        "accent": "#b09f36",
+        "onAccent": "#23200b"
+      }
+    },
+    "60": {
+      "colors": [
+        "#12354e",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#12354e",
+        "accent": "#12354e",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#12354e",
+        "text": "#ffefae",
+        "accent": "#ffefae",
+        "onAccent": "#12354e"
+      }
+    },
+    "61": {
+      "colors": [
+        "#501345",
+        "#c7d14f"
+      ],
+      "light": {
+        "background": "#c7d14f",
+        "text": "#501345",
+        "accent": "#501345",
+        "onAccent": "#c7d14f"
+      },
+      "dark": {
+        "background": "#501345",
+        "text": "#c7d14f",
+        "accent": "#c7d14f",
+        "onAccent": "#501345"
+      }
+    },
+    "62": {
+      "colors": [
+        "#111314",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#111314",
+        "accent": "#111314",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#fff200",
+        "accent": "#fff200",
+        "onAccent": "#111314"
+      }
+    },
+    "63": {
+      "colors": [
+        "#6d4145",
+        "#0093a5"
+      ],
+      "light": {
+        "background": "#cce9ed",
+        "text": "#6d4145",
+        "accent": "#6d4145",
+        "onAccent": "#cce9ed"
+      },
+      "dark": {
+        "background": "#6d4145",
+        "text": "#82cad3",
+        "accent": "#82cad3",
+        "onAccent": "#6d4145"
+      }
+    },
+    "64": {
+      "colors": [
+        "#66629c",
+        "#a36aa5"
+      ],
+      "light": {
+        "background": "#ede1ed",
+        "text": "#646099",
+        "accent": "#646099",
+        "onAccent": "#ede1ed"
+      },
+      "dark": {
+        "background": "#14141f",
+        "text": "#a46ba6",
+        "accent": "#a46ba6",
+        "onAccent": "#14141f"
+      }
+    },
+    "65": {
+      "colors": [
+        "#c19f2c",
+        "#78cdd0"
+      ],
+      "light": {
+        "background": "#78cdd0",
+        "text": "#5d4c15",
+        "accent": "#5d4c15",
+        "onAccent": "#78cdd0"
+      },
+      "dark": {
+        "background": "#272009",
+        "text": "#78cdd0",
+        "accent": "#c19f2c",
+        "onAccent": "#272009"
+      }
+    },
+    "66": {
+      "colors": [
+        "#6b7140",
+        "#d6b43e"
+      ],
+      "light": {
+        "background": "#f7f0d8",
+        "text": "#6b7140",
+        "accent": "#6b7140",
+        "onAccent": "#f7f0d8"
+      },
+      "dark": {
+        "background": "#15170d",
+        "text": "#d6b43e",
+        "accent": "#d6b43e",
+        "onAccent": "#15170d"
+      }
+    },
+    "67": {
+      "colors": [
+        "#12354e",
+        "#5a82b3"
+      ],
+      "light": {
+        "background": "#dee6f0",
+        "text": "#12354e",
+        "accent": "#12354e",
+        "onAccent": "#dee6f0"
+      },
+      "dark": {
+        "background": "#12354e",
+        "text": "#7d9cc3",
+        "accent": "#7d9cc3",
+        "onAccent": "#12354e"
+      }
+    },
+    "68": {
+      "colors": [
+        "#b59392",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#7d6565",
+        "accent": "#7d6565",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#241d1d",
+        "text": "#fff200",
+        "accent": "#b59392",
+        "onAccent": "#241d1d"
+      }
+    },
+    "69": {
+      "colors": [
+        "#111314",
+        "#a1a39a"
+      ],
+      "light": {
+        "background": "#ecedeb",
+        "text": "#111314",
+        "accent": "#111314",
+        "onAccent": "#ecedeb"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#a1a39a",
+        "accent": "#a1a39a",
+        "onAccent": "#111314"
+      }
+    },
+    "70": {
+      "colors": [
+        "#555832",
+        "#bb7125"
+      ],
+      "light": {
+        "background": "#f1e3d3",
+        "text": "#555832",
+        "accent": "#555832",
+        "onAccent": "#f1e3d3"
+      },
+      "dark": {
+        "background": "#555832",
+        "text": "#e3c5a6",
+        "accent": "#e3c5a6",
+        "onAccent": "#555832"
+      }
+    },
+    "71": {
+      "colors": [
+        "#ab2439",
+        "#d8a37b"
+      ],
+      "light": {
+        "background": "#f7ede5",
+        "text": "#ab2439",
+        "accent": "#ab2439",
+        "onAccent": "#f7ede5"
+      },
+      "dark": {
+        "background": "#ab2439",
+        "text": "#eaccb6",
+        "accent": "#eaccb6",
+        "onAccent": "#ab2439"
+      }
+    },
+    "72": {
+      "colors": [
+        "#a7d4e4",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#576e77",
+        "accent": "#576e77",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#212a2e",
+        "text": "#f5ecc2",
+        "accent": "#a7d4e4",
+        "onAccent": "#212a2e"
+      }
+    },
+    "73": {
+      "colors": [
+        "#71502f",
+        "#8fa071"
+      ],
+      "light": {
+        "background": "#e9ece3",
+        "text": "#71502f",
+        "accent": "#71502f",
+        "onAccent": "#e9ece3"
+      },
+      "dark": {
+        "background": "#71502f",
+        "text": "#c6cfb7",
+        "accent": "#c6cfb7",
+        "onAccent": "#71502f"
+      }
+    },
+    "74": {
+      "colors": [
+        "#099197",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#06676b",
+        "accent": "#06676b",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#021d1e",
+        "text": "#b5decc",
+        "accent": "#099197",
+        "onAccent": "#021d1e"
+      }
+    },
+    "75": {
+      "colors": [
+        "#40456a",
+        "#a7d4e4"
+      ],
+      "light": {
+        "background": "#a7d4e4",
+        "text": "#40456a",
+        "accent": "#40456a",
+        "onAccent": "#a7d4e4"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#a7d4e4",
+        "accent": "#a7d4e4",
+        "onAccent": "#40456a"
+      }
+    },
+    "76": {
+      "colors": [
+        "#a1a39a",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#6c6d67",
+        "accent": "#6c6d67",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#20211f",
+        "text": "#ffefae",
+        "accent": "#a1a39a",
+        "onAccent": "#20211f"
+      }
+    },
+    "77": {
+      "colors": [
+        "#064f6e",
+        "#da525d"
+      ],
+      "light": {
+        "background": "#f8dcdf",
+        "text": "#064f6e",
+        "accent": "#064f6e",
+        "onAccent": "#f8dcdf"
+      },
+      "dark": {
+        "background": "#064f6e",
+        "text": "#eca7ac",
+        "accent": "#eca7ac",
+        "onAccent": "#064f6e"
+      }
+    },
+    "78": {
+      "colors": [
+        "#62c6bf",
+        "#eeb480"
+      ],
+      "light": {
+        "background": "#eeb480",
+        "text": "#2a5552",
+        "accent": "#2a5552",
+        "onAccent": "#eeb480"
+      },
+      "dark": {
+        "background": "#142826",
+        "text": "#eeb480",
+        "accent": "#62c6bf",
+        "onAccent": "#142826"
+      }
+    },
+    "79": {
+      "colors": [
+        "#762c19",
+        "#099197"
+      ],
+      "light": {
+        "background": "#cee9ea",
+        "text": "#762c19",
+        "accent": "#762c19",
+        "onAccent": "#cee9ea"
+      },
+      "dark": {
+        "background": "#762c19",
+        "text": "#6bbdc1",
+        "accent": "#6bbdc1",
+        "onAccent": "#762c19"
+      }
+    },
+    "80": {
+      "colors": [
+        "#9a72aa",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#7e5d8b",
+        "accent": "#7e5d8b",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#1f1722",
+        "text": "#f5ecc2",
+        "accent": "#f5ecc2",
+        "onAccent": "#1f1722"
+      }
+    },
+    "81": {
+      "colors": [
+        "#a1a39a",
+        "#f3a257"
+      ],
+      "light": {
+        "background": "#fdecdd",
+        "text": "#6c6d67",
+        "accent": "#6c6d67",
+        "onAccent": "#fdecdd"
+      },
+      "dark": {
+        "background": "#20211f",
+        "text": "#f3a257",
+        "accent": "#a1a39a",
+        "onAccent": "#20211f"
+      }
+    },
+    "82": {
+      "colors": [
+        "#4e1d4c",
+        "#793327"
+      ],
+      "light": {
+        "background": "#e4d6d4",
+        "text": "#4e1d4c",
+        "accent": "#793327",
+        "onAccent": "#e4d6d4"
+      },
+      "dark": {
+        "background": "#4e1d4c",
+        "text": "#b58f88",
+        "accent": "#b58f88",
+        "onAccent": "#4e1d4c"
+      }
+    },
+    "83": {
+      "colors": [
+        "#40456a",
+        "#c1c494"
+      ],
+      "light": {
+        "background": "#c1c494",
+        "text": "#40456a",
+        "accent": "#40456a",
+        "onAccent": "#c1c494"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#c1c494",
+        "accent": "#c1c494",
+        "onAccent": "#40456a"
+      }
+    },
+    "84": {
+      "colors": [
+        "#112f2c",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#112f2c",
+        "accent": "#112f2c",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#112f2c",
+        "text": "#fdd4bd",
+        "accent": "#fdd4bd",
+        "onAccent": "#112f2c"
+      }
+    },
+    "85": {
+      "colors": [
+        "#007190",
+        "#c56127"
+      ],
+      "light": {
+        "background": "#f3dfd4",
+        "text": "#006e8c",
+        "accent": "#006e8c",
+        "onAccent": "#f3dfd4"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#c66329",
+        "accent": "#c66329",
+        "onAccent": "#00171d"
+      }
+    },
+    "86": {
+      "colors": [
+        "#bb7125",
+        "#00b49b"
+      ],
+      "light": {
+        "background": "#ccf0eb",
+        "text": "#965a1e",
+        "accent": "#965a1e",
+        "onAccent": "#ccf0eb"
+      },
+      "dark": {
+        "background": "#251707",
+        "text": "#00b49b",
+        "accent": "#bb7125",
+        "onAccent": "#251707"
+      }
+    },
+    "87": {
+      "colors": [
+        "#b2b73e",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#54561d",
+        "accent": "#54561d",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#24250c",
+        "text": "#f8b6ba",
+        "accent": "#b2b73e",
+        "onAccent": "#24250c"
+      }
+    },
+    "88": {
+      "colors": [
+        "#006eb8",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#0064a7",
+        "accent": "#0064a7",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#fdd4bd",
+        "accent": "#fdd4bd",
+        "onAccent": "#001625"
+      }
+    },
+    "89": {
+      "colors": [
+        "#40456a",
+        "#f99d1b"
+      ],
+      "light": {
+        "background": "#feebd1",
+        "text": "#40456a",
+        "accent": "#40456a",
+        "onAccent": "#feebd1"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#f9a329",
+        "accent": "#f9a329",
+        "onAccent": "#40456a"
+      }
+    },
+    "90": {
+      "colors": [
+        "#a36aa5",
+        "#f37f94"
+      ],
+      "light": {
+        "background": "#fde5ea",
+        "text": "#89598b",
+        "accent": "#89598b",
+        "onAccent": "#fde5ea"
+      },
+      "dark": {
+        "background": "#211521",
+        "text": "#f37f94",
+        "accent": "#f37f94",
+        "onAccent": "#211521"
+      }
+    },
+    "91": {
+      "colors": [
+        "#6d4145",
+        "#c16b27"
+      ],
+      "light": {
+        "background": "#f3e1d4",
+        "text": "#6d4145",
+        "accent": "#6d4145",
+        "onAccent": "#f3e1d4"
+      },
+      "dark": {
+        "background": "#6d4145",
+        "text": "#e1b695",
+        "accent": "#e1b695",
+        "onAccent": "#6d4145"
+      }
+    },
+    "92": {
+      "colors": [
+        "#00978d",
+        "#f58e84"
+      ],
+      "light": {
+        "background": "#fde8e6",
+        "text": "#00776f",
+        "accent": "#00776f",
+        "onAccent": "#fde8e6"
+      },
+      "dark": {
+        "background": "#001e1c",
+        "text": "#f58e84",
+        "accent": "#00978d",
+        "onAccent": "#001e1c"
+      }
+    },
+    "93": {
+      "colors": [
+        "#b09f36",
+        "#a5c8d1"
+      ],
+      "light": {
+        "background": "#a5c8d1",
+        "text": "#58501b",
+        "accent": "#58501b",
+        "onAccent": "#a5c8d1"
+      },
+      "dark": {
+        "background": "#23200b",
+        "text": "#a5c8d1",
+        "accent": "#b09f36",
+        "onAccent": "#23200b"
+      }
+    },
+    "94": {
+      "colors": [
+        "#004f46",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#004f46",
+        "accent": "#004f46",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#004f46",
+        "text": "#ebd3a2",
+        "accent": "#ebd3a2",
+        "onAccent": "#004f46"
+      }
+    },
+    "95": {
+      "colors": [
+        "#1e0e3f",
+        "#793327"
+      ],
+      "light": {
+        "background": "#e4d6d4",
+        "text": "#1e0e3f",
+        "accent": "#793327",
+        "onAccent": "#e4d6d4"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#a5766e",
+        "accent": "#a5766e",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "96": {
+      "colors": [
+        "#837e31",
+        "#e2b540"
+      ],
+      "light": {
+        "background": "#f9f0d9",
+        "text": "#736f2b",
+        "accent": "#736f2b",
+        "onAccent": "#f9f0d9"
+      },
+      "dark": {
+        "background": "#1a190a",
+        "text": "#e2b540",
+        "accent": "#e2b540",
+        "onAccent": "#1a190a"
+      }
+    },
+    "97": {
+      "colors": [
+        "#c55347",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#8a3a32",
+        "accent": "#8a3a32",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#27110e",
+        "text": "#f8b6ba",
+        "accent": "#f8b6ba",
+        "onAccent": "#27110e"
+      }
+    },
+    "98": {
+      "colors": [
+        "#762c19",
+        "#40456a"
+      ],
+      "light": {
+        "background": "#d9dae1",
+        "text": "#762c19",
+        "accent": "#40456a",
+        "onAccent": "#d9dae1"
+      },
+      "dark": {
+        "background": "#762c19",
+        "text": "#adafbf",
+        "accent": "#adafbf",
+        "onAccent": "#762c19"
+      }
+    },
+    "99": {
+      "colors": [
+        "#0093a5",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#007786",
+        "accent": "#007786",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#001d21",
+        "text": "#ffefae",
+        "accent": "#0093a5",
+        "onAccent": "#001d21"
+      }
+    },
+    "100": {
+      "colors": [
+        "#80719e",
+        "#96874d"
+      ],
+      "light": {
+        "background": "#eae7db",
+        "text": "#6e6188",
+        "accent": "#6e6188",
+        "onAccent": "#eae7db"
+      },
+      "dark": {
+        "background": "#1a1720",
+        "text": "#96874d",
+        "accent": "#96874d",
+        "onAccent": "#1a1720"
+      }
+    },
+    "101": {
+      "colors": [
+        "#1c4286",
+        "#e0b3b6"
+      ],
+      "light": {
+        "background": "#e0b3b6",
+        "text": "#1c4286",
+        "accent": "#1c4286",
+        "onAccent": "#e0b3b6"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#e0b3b6",
+        "accent": "#e0b3b6",
+        "onAccent": "#1c4286"
+      }
+    },
+    "102": {
+      "colors": [
+        "#c16b27",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#8b4d1c",
+        "accent": "#8b4d1c",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#271508",
+        "text": "#ebd3a2",
+        "accent": "#c16b27",
+        "onAccent": "#271508"
+      }
+    },
+    "103": {
+      "colors": [
+        "#4e1d4c",
+        "#c27544"
+      ],
+      "light": {
+        "background": "#f3e3da",
+        "text": "#4e1d4c",
+        "accent": "#4e1d4c",
+        "onAccent": "#f3e3da"
+      },
+      "dark": {
+        "background": "#4e1d4c",
+        "text": "#cb885e",
+        "accent": "#cb885e",
+        "onAccent": "#4e1d4c"
+      }
+    },
+    "104": {
+      "colors": [
+        "#a62c37",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#a62c37",
+        "accent": "#a62c37",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#a62c37",
+        "text": "#f5ecc2",
+        "accent": "#f5ecc2",
+        "onAccent": "#a62c37"
+      }
+    },
+    "105": {
+      "colors": [
+        "#719470",
+        "#e0b3b6"
+      ],
+      "light": {
+        "background": "#e0b3b6",
+        "text": "#3e513e",
+        "accent": "#3e513e",
+        "onAccent": "#e0b3b6"
+      },
+      "dark": {
+        "background": "#171e16",
+        "text": "#e0b3b6",
+        "accent": "#719470",
+        "onAccent": "#171e16"
+      }
+    },
+    "106": {
+      "colors": [
+        "#1e0e3f",
+        "#007190"
+      ],
+      "light": {
+        "background": "#cce3e9",
+        "text": "#1e0e3f",
+        "accent": "#1e0e3f",
+        "onAccent": "#cce3e9"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#308ca5",
+        "accent": "#308ca5",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "107": {
+      "colors": [
+        "#848061",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#66634b",
+        "accent": "#66634b",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#1a1a13",
+        "text": "#ffdd00",
+        "accent": "#ffdd00",
+        "onAccent": "#1a1a13"
+      }
+    },
+    "108": {
+      "colors": [
+        "#a84222",
+        "#f37f94"
+      ],
+      "light": {
+        "background": "#fde5ea",
+        "text": "#a84222",
+        "accent": "#a84222",
+        "onAccent": "#fde5ea"
+      },
+      "dark": {
+        "background": "#a84222",
+        "text": "#fbd5dc",
+        "accent": "#fbd5dc",
+        "onAccent": "#a84222"
+      }
+    },
+    "109": {
+      "colors": [
+        "#42533e",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#42533e",
+        "accent": "#42533e",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#42533e",
+        "text": "#ffefae",
+        "accent": "#ffefae",
+        "onAccent": "#42533e"
+      }
+    },
+    "110": {
+      "colors": [
+        "#4b3317",
+        "#7c4226"
+      ],
+      "light": {
+        "background": "#e5d9d4",
+        "text": "#4b3317",
+        "accent": "#7c4226",
+        "onAccent": "#e5d9d4"
+      },
+      "dark": {
+        "background": "#4b3317",
+        "text": "#ba9b8c",
+        "accent": "#ba9b8c",
+        "onAccent": "#4b3317"
+      }
+    },
+    "111": {
+      "colors": [
+        "#afd472",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#5e723e",
+        "accent": "#5e723e",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#232a17",
+        "text": "#ffefae",
+        "accent": "#afd472",
+        "onAccent": "#232a17"
+      }
+    },
+    "112": {
+      "colors": [
+        "#111314",
+        "#f48067"
+      ],
+      "light": {
+        "background": "#fde6e1",
+        "text": "#111314",
+        "accent": "#111314",
+        "onAccent": "#fde6e1"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#f48067",
+        "accent": "#f48067",
+        "onAccent": "#111314"
+      }
+    },
+    "113": {
+      "colors": [
+        "#4b3317",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#4b3317",
+        "accent": "#4b3317",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#4b3317",
+        "text": "#fdd4bd",
+        "accent": "#fdd4bd",
+        "onAccent": "#4b3317"
+      }
+    },
+    "114": {
+      "colors": [
+        "#007190",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#00566d",
+        "accent": "#00566d",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#fcb315",
+        "accent": "#fcb315",
+        "onAccent": "#00171d"
+      }
+    },
+    "115": {
+      "colors": [
+        "#f15a30",
+        "#fbe6a0"
+      ],
+      "light": {
+        "background": "#fbe6a0",
+        "text": "#b24324",
+        "accent": "#b24324",
+        "onAccent": "#fbe6a0"
+      },
+      "dark": {
+        "background": "#30120a",
+        "text": "#fbe6a0",
+        "accent": "#f15a30",
+        "onAccent": "#30120a"
+      }
+    },
+    "116": {
+      "colors": [
+        "#6450a1",
+        "#e0b3b6"
+      ],
+      "light": {
+        "background": "#e0b3b6",
+        "text": "#534286",
+        "accent": "#534286",
+        "onAccent": "#e0b3b6"
+      },
+      "dark": {
+        "background": "#6450a1",
+        "text": "#ecd0d2",
+        "accent": "#ecd0d2",
+        "onAccent": "#6450a1"
+      }
+    },
+    "117": {
+      "colors": [
+        "#111314",
+        "#cc1236"
+      ],
+      "light": {
+        "background": "#f5d0d7",
+        "text": "#111314",
+        "accent": "#111314",
+        "onAccent": "#f5d0d7"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#d84b66",
+        "accent": "#d84b66",
+        "onAccent": "#111314"
+      }
+    },
+    "118": {
+      "colors": [
+        "#4b3317",
+        "#e2b540"
+      ],
+      "light": {
+        "background": "#f9f0d9",
+        "text": "#4b3317",
+        "accent": "#4b3317",
+        "onAccent": "#f9f0d9"
+      },
+      "dark": {
+        "background": "#4b3317",
+        "text": "#e2b540",
+        "accent": "#e2b540",
+        "onAccent": "#4b3317"
+      }
+    },
+    "119": {
+      "colors": [
+        "#12354e",
+        "#a5c8d1"
+      ],
+      "light": {
+        "background": "#a5c8d1",
+        "text": "#12354e",
+        "accent": "#12354e",
+        "onAccent": "#a5c8d1"
+      },
+      "dark": {
+        "background": "#12354e",
+        "text": "#a5c8d1",
+        "accent": "#a5c8d1",
+        "onAccent": "#12354e"
+      }
+    },
+    "120": {
+      "colors": [
+        "#ab2439",
+        "#e0b3b6"
+      ],
+      "light": {
+        "background": "#e0b3b6",
+        "text": "#931f31",
+        "accent": "#931f31",
+        "onAccent": "#e0b3b6"
+      },
+      "dark": {
+        "background": "#ab2439",
+        "text": "#e9cacc",
+        "accent": "#e9cacc",
+        "onAccent": "#ab2439"
+      }
+    },
+    "121": {
+      "colors": [
+        "#7c4226",
+        "#555832",
+        "#d8a37b"
+      ],
+      "light": {
+        "background": "#f7ede5",
+        "text": "#7c4226",
+        "accent": "#555832",
+        "onAccent": "#f7ede5"
+      },
+      "dark": {
+        "background": "#7c4226",
+        "text": "#e3bda0",
+        "accent": "#c4c5b7",
+        "onAccent": "#7c4226"
+      }
+    },
+    "122": {
+      "colors": [
+        "#cc1236",
+        "#00978d",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#ab0f2d",
+        "accent": "#005f59",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#29040b",
+        "text": "#fdbf68",
+        "accent": "#00978d",
+        "onAccent": "#29040b"
+      }
+    },
+    "123": {
+      "colors": [
+        "#7a4456",
+        "#f58e84",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#7a4456",
+        "accent": "#955751",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#7a4456",
+        "text": "#f8ed43",
+        "accent": "#f9b9b3",
+        "onAccent": "#7a4456"
+      }
+    },
+    "124": {
+      "colors": [
+        "#802626",
+        "#a6a159",
+        "#e2b540"
+      ],
+      "light": {
+        "background": "#f9f0d9",
+        "text": "#802626",
+        "accent": "#736f3d",
+        "onAccent": "#f9f0d9"
+      },
+      "dark": {
+        "background": "#802626",
+        "text": "#e2b540",
+        "accent": "#bab67e",
+        "onAccent": "#802626"
+      }
+    },
+    "125": {
+      "colors": [
+        "#40456a",
+        "#0093a5",
+        "#d1b0a7"
+      ],
+      "light": {
+        "background": "#f6efed",
+        "text": "#40456a",
+        "accent": "#007987",
+        "onAccent": "#f6efed"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#d1b0a7",
+        "accent": "#70c3cd",
+        "onAccent": "#40456a"
+      }
+    },
+    "126": {
+      "colors": [
+        "#1c4286",
+        "#e2b540",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#1c4286",
+        "accent": "#715a20",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#ebd3a2",
+        "accent": "#e2b540",
+        "onAccent": "#1c4286"
+      }
+    },
+    "127": {
+      "colors": [
+        "#66629c",
+        "#648f7b",
+        "#fdc57e"
+      ],
+      "light": {
+        "background": "#fdc57e",
+        "text": "#575385",
+        "accent": "#425e51",
+        "onAccent": "#fdc57e"
+      },
+      "dark": {
+        "background": "#14141f",
+        "text": "#fdc57e",
+        "accent": "#648f7b",
+        "onAccent": "#14141f"
+      }
+    },
+    "128": {
+      "colors": [
+        "#9a72aa",
+        "#62c6bf",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#644a6e",
+        "accent": "#2d5b58",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#1f1722",
+        "text": "#f8b6ba",
+        "accent": "#62c6bf",
+        "onAccent": "#1f1722"
+      }
+    },
+    "129": {
+      "colors": [
+        "#bc892b",
+        "#97acc8",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#7e5c1d",
+        "accent": "#566272",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#261b09",
+        "text": "#ffdd00",
+        "accent": "#97acc8",
+        "onAccent": "#261b09"
+      }
+    },
+    "130": {
+      "colors": [
+        "#4f4086",
+        "#a62c37",
+        "#bb7125"
+      ],
+      "light": {
+        "background": "#f1e3d3",
+        "text": "#4f4086",
+        "accent": "#a62c37",
+        "onAccent": "#f1e3d3"
+      },
+      "dark": {
+        "background": "#4f4086",
+        "text": "#dbb48b",
+        "accent": "#ddafb3",
+        "onAccent": "#4f4086"
+      }
+    },
+    "131": {
+      "colors": [
+        "#bb7125",
+        "#00939b",
+        "#d96629"
+      ],
+      "light": {
+        "background": "#f7e0d4",
+        "text": "#92581d",
+        "accent": "#007177",
+        "onAccent": "#f7e0d4"
+      },
+      "dark": {
+        "background": "#251707",
+        "text": "#d96629",
+        "accent": "#00939b",
+        "onAccent": "#251707"
+      }
+    },
+    "132": {
+      "colors": [
+        "#b09f36",
+        "#f3a257",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#766b24",
+        "accent": "#8f6033",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#23200b",
+        "text": "#f5ecc2",
+        "accent": "#f3a257",
+        "onAccent": "#23200b"
+      }
+    },
+    "133": {
+      "colors": [
+        "#82241f",
+        "#b09f36",
+        "#00b49b"
+      ],
+      "light": {
+        "background": "#ccf0eb",
+        "text": "#82241f",
+        "accent": "#746924",
+        "onAccent": "#ccf0eb"
+      },
+      "dark": {
+        "background": "#82241f",
+        "text": "#40c7b4",
+        "accent": "#c2b564",
+        "onAccent": "#82241f"
+      }
+    },
+    "134": {
+      "colors": [
+        "#59256a",
+        "#9a72aa",
+        "#f37f94"
+      ],
+      "light": {
+        "background": "#fde5ea",
+        "text": "#59256a",
+        "accent": "#7e5d8b",
+        "onAccent": "#fde5ea"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#f38498",
+        "accent": "#b89cc4",
+        "onAccent": "#59256a"
+      }
+    },
+    "135": {
+      "colors": [
+        "#437742",
+        "#97acc8",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#427641",
+        "accent": "#5e6b7c",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#0d180d",
+        "text": "#f5ecc2",
+        "accent": "#97acc8",
+        "onAccent": "#0d180d"
+      }
+    },
+    "136": {
+      "colors": [
+        "#59256a",
+        "#cb2f43",
+        "#009465"
+      ],
+      "light": {
+        "background": "#cceae0",
+        "text": "#59256a",
+        "accent": "#bf2c3f",
+        "onAccent": "#cceae0"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#54b798",
+        "accent": "#e38f99",
+        "onAccent": "#59256a"
+      }
+    },
+    "137": {
+      "colors": [
+        "#c55347",
+        "#648f7b",
+        "#fdc57e"
+      ],
+      "light": {
+        "background": "#fdc57e",
+        "text": "#923d35",
+        "accent": "#425e51",
+        "onAccent": "#fdc57e"
+      },
+      "dark": {
+        "background": "#27110e",
+        "text": "#fdc57e",
+        "accent": "#648f7b",
+        "onAccent": "#27110e"
+      }
+    },
+    "138": {
+      "colors": [
+        "#f3a257",
+        "#62c6bf",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#8d5e32",
+        "accent": "#38716d",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#312011",
+        "text": "#f8ed43",
+        "accent": "#62c6bf",
+        "onAccent": "#312011"
+      }
+    },
+    "139": {
+      "colors": [
+        "#051230",
+        "#97acc8",
+        "#b6bfc1"
+      ],
+      "light": {
+        "background": "#b6bfc1",
+        "text": "#051230",
+        "accent": "#444d5a",
+        "onAccent": "#b6bfc1"
+      },
+      "dark": {
+        "background": "#051230",
+        "text": "#b6bfc1",
+        "accent": "#97acc8",
+        "onAccent": "#051230"
+      }
+    },
+    "140": {
+      "colors": [
+        "#34454c",
+        "#007190",
+        "#f3a257"
+      ],
+      "light": {
+        "background": "#fdecdd",
+        "text": "#34454c",
+        "accent": "#007190",
+        "onAccent": "#fdecdd"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#f3a257",
+        "accent": "#7db7c6",
+        "onAccent": "#34454c"
+      }
+    },
+    "141": {
+      "colors": [
+        "#12354e",
+        "#f37420",
+        "#afd472"
+      ],
+      "light": {
+        "background": "#afd472",
+        "text": "#12354e",
+        "accent": "#864012",
+        "onAccent": "#afd472"
+      },
+      "dark": {
+        "background": "#12354e",
+        "text": "#afd472",
+        "accent": "#f37724",
+        "onAccent": "#12354e"
+      }
+    },
+    "142": {
+      "colors": [
+        "#a94151",
+        "#c19f2c",
+        "#97acc8"
+      ],
+      "light": {
+        "background": "#eaeef4",
+        "text": "#a94151",
+        "accent": "#7f691d",
+        "onAccent": "#eaeef4"
+      },
+      "dark": {
+        "background": "#a94151",
+        "text": "#dbe2ec",
+        "accent": "#ece1be",
+        "onAccent": "#a94151"
+      }
+    },
+    "143": {
+      "colors": [
+        "#006eb8",
+        "#b984af",
+        "#a1a39a"
+      ],
+      "light": {
+        "background": "#ecedeb",
+        "text": "#006eb8",
+        "accent": "#855f7e",
+        "onAccent": "#ecedeb"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#a1a39a",
+        "accent": "#b984af",
+        "onAccent": "#001625"
+      }
+    },
+    "144": {
+      "colors": [
+        "#111314",
+        "#b73f74",
+        "#f37420"
+      ],
+      "light": {
+        "background": "#fde3d2",
+        "text": "#111314",
+        "accent": "#b03c6f",
+        "onAccent": "#fde3d2"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#f37420",
+        "accent": "#c15a87",
+        "onAccent": "#111314"
+      }
+    },
+    "145": {
+      "colors": [
+        "#1e0e3f",
+        "#7c4226",
+        "#b2b73e"
+      ],
+      "light": {
+        "background": "#f0f1d8",
+        "text": "#1e0e3f",
+        "accent": "#7c4226",
+        "onAccent": "#f0f1d8"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#b2b73e",
+        "accent": "#a27965",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "146": {
+      "colors": [
+        "#635a3a",
+        "#1a7444",
+        "#bc892b"
+      ],
+      "light": {
+        "background": "#f2e7d5",
+        "text": "#635a3a",
+        "accent": "#1a7444",
+        "onAccent": "#f2e7d5"
+      },
+      "dark": {
+        "background": "#635a3a",
+        "text": "#e4cfa8",
+        "accent": "#bfd8cb",
+        "onAccent": "#635a3a"
+      }
+    },
+    "147": {
+      "colors": [
+        "#82241f",
+        "#f27291",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#82241f",
+        "accent": "#914457",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#82241f",
+        "text": "#b5decc",
+        "accent": "#f698af",
+        "onAccent": "#82241f"
+      }
+    },
+    "148": {
+      "colors": [
+        "#0093a5",
+        "#d6b43e",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#005863",
+        "accent": "#5c4d1b",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#001d21",
+        "text": "#fcb315",
+        "accent": "#d6b43e",
+        "onAccent": "#001d21"
+      }
+    },
+    "149": {
+      "colors": [
+        "#112f2c",
+        "#f37420",
+        "#d6b43e"
+      ],
+      "light": {
+        "background": "#f7f0d8",
+        "text": "#112f2c",
+        "accent": "#ad5217",
+        "onAccent": "#f7f0d8"
+      },
+      "dark": {
+        "background": "#112f2c",
+        "text": "#d6b43e",
+        "accent": "#f37420",
+        "onAccent": "#112f2c"
+      }
+    },
+    "150": {
+      "colors": [
+        "#b2b73e",
+        "#b4cdc2",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#626522",
+        "accent": "#58645f",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#24250c",
+        "text": "#fdd4bd",
+        "accent": "#b4cdc2",
+        "onAccent": "#24250c"
+      }
+    },
+    "151": {
+      "colors": [
+        "#064f6e",
+        "#f99d1b",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#064f6e",
+        "accent": "#955e10",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#064f6e",
+        "text": "#f5ecc2",
+        "accent": "#faa732",
+        "onAccent": "#064f6e"
+      }
+    },
+    "152": {
+      "colors": [
+        "#793327",
+        "#c55347",
+        "#a5c8d1"
+      ],
+      "light": {
+        "background": "#a5c8d1",
+        "text": "#793327",
+        "accent": "#843830",
+        "onAccent": "#a5c8d1"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#a5c8d1",
+        "accent": "#e2a9a3",
+        "onAccent": "#793327"
+      }
+    },
+    "153": {
+      "colors": [
+        "#f37f94",
+        "#b2b73e",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#773e49",
+        "accent": "#50521c",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#31191e",
+        "text": "#fcb315",
+        "accent": "#b2b73e",
+        "onAccent": "#31191e"
+      }
+    },
+    "154": {
+      "colors": [
+        "#cc1236",
+        "#006eb8",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#cc1236",
+        "accent": "#006eb8",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#29040b",
+        "text": "#fff200",
+        "accent": "#2482c2",
+        "onAccent": "#29040b"
+      }
+    },
+    "155": {
+      "colors": [
+        "#051230",
+        "#eb5324",
+        "#00978d"
+      ],
+      "light": {
+        "background": "#cceae8",
+        "text": "#051230",
+        "accent": "#b33f1b",
+        "onAccent": "#cceae8"
+      },
+      "dark": {
+        "background": "#051230",
+        "text": "#00978d",
+        "accent": "#eb5324",
+        "onAccent": "#051230"
+      }
+    },
+    "156": {
+      "colors": [
+        "#4f4086",
+        "#d6b43e",
+        "#96d1aa"
+      ],
+      "light": {
+        "background": "#96d1aa",
+        "text": "#4f4086",
+        "accent": "#5e4f1b",
+        "onAccent": "#96d1aa"
+      },
+      "dark": {
+        "background": "#4f4086",
+        "text": "#96d1aa",
+        "accent": "#d8b848",
+        "onAccent": "#4f4086"
+      }
+    },
+    "157": {
+      "colors": [
+        "#7d133a",
+        "#5a82b3",
+        "#d6b43e"
+      ],
+      "light": {
+        "background": "#f7f0d8",
+        "text": "#7d133a",
+        "accent": "#4c6e98",
+        "onAccent": "#f7f0d8"
+      },
+      "dark": {
+        "background": "#7d133a",
+        "text": "#d6b43e",
+        "accent": "#94aece",
+        "onAccent": "#7d133a"
+      }
+    },
+    "158": {
+      "colors": [
+        "#c27544",
+        "#87c540",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#955a34",
+        "accent": "#4e7225",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#27170e",
+        "text": "#f8ed43",
+        "accent": "#87c540",
+        "onAccent": "#27170e"
+      }
+    },
+    "159": {
+      "colors": [
+        "#bc892b",
+        "#b5b1d8",
+        "#78cdd0"
+      ],
+      "light": {
+        "background": "#78cdd0",
+        "text": "#644917",
+        "accent": "#4e4c5d",
+        "onAccent": "#78cdd0"
+      },
+      "dark": {
+        "background": "#261b09",
+        "text": "#78cdd0",
+        "accent": "#b5b1d8",
+        "onAccent": "#261b09"
+      }
+    },
+    "160": {
+      "colors": [
+        "#71502f",
+        "#547076",
+        "#c19f2c"
+      ],
+      "light": {
+        "background": "#f3ecd5",
+        "text": "#71502f",
+        "accent": "#536f75",
+        "onAccent": "#f3ecd5"
+      },
+      "dark": {
+        "background": "#71502f",
+        "text": "#decb8d",
+        "accent": "#c5ced0",
+        "onAccent": "#71502f"
+      }
+    },
+    "161": {
+      "colors": [
+        "#7c4226",
+        "#005b8d",
+        "#eeb480"
+      ],
+      "light": {
+        "background": "#eeb480",
+        "text": "#773f24",
+        "accent": "#005380",
+        "onAccent": "#eeb480"
+      },
+      "dark": {
+        "background": "#7c4226",
+        "text": "#efba8a",
+        "accent": "#abc9d9",
+        "onAccent": "#7c4226"
+      }
+    },
+    "162": {
+      "colors": [
+        "#d46d7a",
+        "#b984af",
+        "#8fa071"
+      ],
+      "light": {
+        "background": "#e9ece3",
+        "text": "#9f525c",
+        "accent": "#835e7c",
+        "onAccent": "#e9ece3"
+      },
+      "dark": {
+        "background": "#2a1618",
+        "text": "#8fa071",
+        "accent": "#b984af",
+        "onAccent": "#2a1618"
+      }
+    },
+    "163": {
+      "colors": [
+        "#007190",
+        "#b5decc",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#006b89",
+        "accent": "#53665e",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#ffdd00",
+        "accent": "#b5decc",
+        "onAccent": "#00171d"
+      }
+    },
+    "164": {
+      "colors": [
+        "#4f4086",
+        "#dd4027",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#4f4086",
+        "accent": "#922a1a",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#4f4086",
+        "text": "#fcb315",
+        "accent": "#f0a99e",
+        "onAccent": "#4f4086"
+      }
+    },
+    "165": {
+      "colors": [
+        "#6d4145",
+        "#f27291",
+        "#e0b3b6"
+      ],
+      "light": {
+        "background": "#e0b3b6",
+        "text": "#6d4145",
+        "accent": "#793948",
+        "onAccent": "#e0b3b6"
+      },
+      "dark": {
+        "background": "#6d4145",
+        "text": "#e0b3b6",
+        "accent": "#f7a8bb",
+        "onAccent": "#6d4145"
+      }
+    },
+    "166": {
+      "colors": [
+        "#112f2c",
+        "#f48067",
+        "#fbe6a0"
+      ],
+      "light": {
+        "background": "#fbe6a0",
+        "text": "#112f2c",
+        "accent": "#9c5242",
+        "onAccent": "#fbe6a0"
+      },
+      "dark": {
+        "background": "#112f2c",
+        "text": "#fbe6a0",
+        "accent": "#f48067",
+        "onAccent": "#112f2c"
+      }
+    },
+    "167": {
+      "colors": [
+        "#064f6e",
+        "#c2ae93",
+        "#a7d4e4"
+      ],
+      "light": {
+        "background": "#a7d4e4",
+        "text": "#064f6e",
+        "accent": "#5f5548",
+        "onAccent": "#a7d4e4"
+      },
+      "dark": {
+        "background": "#064f6e",
+        "text": "#a7d4e4",
+        "accent": "#c8b69e",
+        "onAccent": "#064f6e"
+      }
+    },
+    "168": {
+      "colors": [
+        "#064f6e",
+        "#8c4c62",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#064f6e",
+        "accent": "#8c4c62",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#064f6e",
+        "text": "#f8ed43",
+        "accent": "#ceb2bb",
+        "onAccent": "#064f6e"
+      }
+    },
+    "169": {
+      "colors": [
+        "#a1a39a",
+        "#f8b6ba",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#6c6d67",
+        "accent": "#866264",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#20211f",
+        "text": "#ffefae",
+        "accent": "#f8b6ba",
+        "onAccent": "#20211f"
+      }
+    },
+    "170": {
+      "colors": [
+        "#59256a",
+        "#b73f74",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#59256a",
+        "accent": "#872f56",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#fcb315",
+        "accent": "#d692b0",
+        "onAccent": "#59256a"
+      }
+    },
+    "171": {
+      "colors": [
+        "#802626",
+        "#f99d1b",
+        "#b4cdc2"
+      ],
+      "light": {
+        "background": "#b4cdc2",
+        "text": "#802626",
+        "accent": "#754a0d",
+        "onAccent": "#b4cdc2"
+      },
+      "dark": {
+        "background": "#802626",
+        "text": "#b4cdc2",
+        "accent": "#f99f20",
+        "onAccent": "#802626"
+      }
+    },
+    "172": {
+      "colors": [
+        "#59256a",
+        "#007190",
+        "#c27544"
+      ],
+      "light": {
+        "background": "#f3e3da",
+        "text": "#59256a",
+        "accent": "#00708f",
+        "onAccent": "#f3e3da"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#d29975",
+        "accent": "#70afc1",
+        "onAccent": "#59256a"
+      }
+    },
+    "173": {
+      "colors": [
+        "#762c19",
+        "#b5decc",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#762c19",
+        "accent": "#596d64",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#762c19",
+        "text": "#f8ed43",
+        "accent": "#b5decc",
+        "onAccent": "#762c19"
+      }
+    },
+    "174": {
+      "colors": [
+        "#7a4456",
+        "#c0a9b3",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#794355",
+        "accent": "#5a4f54",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#7a4456",
+        "text": "#f8b8bc",
+        "accent": "#d4c4cb",
+        "onAccent": "#7a4456"
+      }
+    },
+    "175": {
+      "colors": [
+        "#6450a1",
+        "#eeb480",
+        "#c1c494"
+      ],
+      "light": {
+        "background": "#c1c494",
+        "text": "#554489",
+        "accent": "#624a34",
+        "onAccent": "#c1c494"
+      },
+      "dark": {
+        "background": "#6450a1",
+        "text": "#d7d9b9",
+        "accent": "#f4d0af",
+        "onAccent": "#6450a1"
+      }
+    },
+    "176": {
+      "colors": [
+        "#78cdd0",
+        "#f9c1ce",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#3c6668",
+        "accent": "#73595f",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#18292a",
+        "text": "#fdd4bd",
+        "accent": "#f9c1ce",
+        "onAccent": "#18292a"
+      }
+    },
+    "177": {
+      "colors": [
+        "#802626",
+        "#96874d",
+        "#b5b1d8"
+      ],
+      "light": {
+        "background": "#f0eff7",
+        "text": "#802626",
+        "accent": "#7a6d3e",
+        "onAccent": "#f0eff7"
+      },
+      "dark": {
+        "background": "#802626",
+        "text": "#b5b1d8",
+        "accent": "#bdb38f",
+        "onAccent": "#802626"
+      }
+    },
+    "178": {
+      "colors": [
+        "#099197",
+        "#a5c8d1",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#06676b",
+        "accent": "#4f6064",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#021d1e",
+        "text": "#ebd3a2",
+        "accent": "#a5c8d1",
+        "onAccent": "#021d1e"
+      }
+    },
+    "179": {
+      "colors": [
+        "#1c4286",
+        "#dd4027",
+        "#f3a257"
+      ],
+      "light": {
+        "background": "#fdecdd",
+        "text": "#1c4286",
+        "accent": "#c53923",
+        "onAccent": "#fdecdd"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#f3a257",
+        "accent": "#ee9e91",
+        "onAccent": "#1c4286"
+      }
+    },
+    "180": {
+      "colors": [
+        "#9a72aa",
+        "#b6bfc1",
+        "#fdc57e"
+      ],
+      "light": {
+        "background": "#fdc57e",
+        "text": "#6a4f75",
+        "accent": "#545859",
+        "onAccent": "#fdc57e"
+      },
+      "dark": {
+        "background": "#1f1722",
+        "text": "#fdc57e",
+        "accent": "#b6bfc1",
+        "onAccent": "#1f1722"
+      }
+    },
+    "181": {
+      "colors": [
+        "#501345",
+        "#4f4086",
+        "#a62c37"
+      ],
+      "light": {
+        "background": "#edd5d7",
+        "text": "#501345",
+        "accent": "#4f4086",
+        "onAccent": "#edd5d7"
+      },
+      "dark": {
+        "background": "#501345",
+        "text": "#ca8087",
+        "accent": "#978eb8",
+        "onAccent": "#501345"
+      }
+    },
+    "182": {
+      "colors": [
+        "#051230",
+        "#4b3317",
+        "#bb7125"
+      ],
+      "light": {
+        "background": "#f1e3d3",
+        "text": "#051230",
+        "accent": "#4b3317",
+        "onAccent": "#f1e3d3"
+      },
+      "dark": {
+        "background": "#051230",
+        "text": "#bb7125",
+        "accent": "#8c7c6b",
+        "onAccent": "#051230"
+      }
+    },
+    "183": {
+      "colors": [
+        "#59256a",
+        "#8c4c62",
+        "#70727c"
+      ],
+      "light": {
+        "background": "#e2e3e5",
+        "text": "#59256a",
+        "accent": "#8c4c62",
+        "onAccent": "#e2e3e5"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#a5a6ac",
+        "accent": "#c09da9",
+        "onAccent": "#59256a"
+      }
+    },
+    "184": {
+      "colors": [
+        "#848061",
+        "#f27291",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#605d47",
+        "accent": "#914457",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#1a1a13",
+        "text": "#ebd3a2",
+        "accent": "#f27291",
+        "onAccent": "#1a1a13"
+      }
+    },
+    "185": {
+      "colors": [
+        "#c55347",
+        "#b59392",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#b34c41",
+        "accent": "#7f6766",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#27110e",
+        "text": "#ffefae",
+        "accent": "#b59392",
+        "onAccent": "#27110e"
+      }
+    },
+    "186": {
+      "colors": [
+        "#793327",
+        "#006eb8",
+        "#d8a37b"
+      ],
+      "light": {
+        "background": "#f7ede5",
+        "text": "#793327",
+        "accent": "#006eb8",
+        "onAccent": "#f7ede5"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#ddae8b",
+        "accent": "#8cbedf",
+        "onAccent": "#793327"
+      }
+    },
+    "187": {
+      "colors": [
+        "#005b8d",
+        "#a36aa5",
+        "#c0a9b3"
+      ],
+      "light": {
+        "background": "#f2eef0",
+        "text": "#005b8d",
+        "accent": "#8c5b8e",
+        "onAccent": "#f2eef0"
+      },
+      "dark": {
+        "background": "#005b8d",
+        "text": "#d7c8ce",
+        "accent": "#dbc5dc",
+        "onAccent": "#005b8d"
+      }
+    },
+    "188": {
+      "colors": [
+        "#8fa071",
+        "#97acc8",
+        "#96d1aa"
+      ],
+      "light": {
+        "background": "#96d1aa",
+        "text": "#4a533b",
+        "accent": "#47515e",
+        "onAccent": "#96d1aa"
+      },
+      "dark": {
+        "background": "#1d2017",
+        "text": "#96d1aa",
+        "accent": "#97acc8",
+        "onAccent": "#1d2017"
+      }
+    },
+    "189": {
+      "colors": [
+        "#253122",
+        "#62c6bf",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#253122",
+        "accent": "#38716d",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#f8ed43",
+        "accent": "#62c6bf",
+        "onAccent": "#253122"
+      }
+    },
+    "190": {
+      "colors": [
+        "#111314",
+        "#d96629",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#111314",
+        "accent": "#96461c",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#ebd3a2",
+        "accent": "#d96629",
+        "onAccent": "#111314"
+      }
+    },
+    "191": {
+      "colors": [
+        "#006eb8",
+        "#b59392",
+        "#e2b540"
+      ],
+      "light": {
+        "background": "#f9f0d9",
+        "text": "#006eb8",
+        "accent": "#7f6766",
+        "onAccent": "#f9f0d9"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#e2b540",
+        "accent": "#b59392",
+        "onAccent": "#001625"
+      }
+    },
+    "192": {
+      "colors": [
+        "#4b3317",
+        "#70727c",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#4b3317",
+        "accent": "#53545c",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#4b3317",
+        "text": "#fdbf68",
+        "accent": "#9fa1a7",
+        "onAccent": "#4b3317"
+      }
+    },
+    "193": {
+      "colors": [
+        "#00908a",
+        "#f48067",
+        "#fbe6a0"
+      ],
+      "light": {
+        "background": "#fbe6a0",
+        "text": "#00736e",
+        "accent": "#9c5242",
+        "onAccent": "#fbe6a0"
+      },
+      "dark": {
+        "background": "#001d1c",
+        "text": "#fbe6a0",
+        "accent": "#f48067",
+        "onAccent": "#001d1c"
+      }
+    },
+    "194": {
+      "colors": [
+        "#5a82b3",
+        "#eb5324",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#446388",
+        "accent": "#a93c1a",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#121a24",
+        "text": "#fdd4bd",
+        "accent": "#eb5324",
+        "onAccent": "#121a24"
+      }
+    },
+    "195": {
+      "colors": [
+        "#f27291",
+        "#b6bfc1",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#a95066",
+        "accent": "#686d6e",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#30171d",
+        "text": "#ffefae",
+        "accent": "#b6bfc1",
+        "onAccent": "#30171d"
+      }
+    },
+    "196": {
+      "colors": [
+        "#6450a1",
+        "#b2b73e",
+        "#a7d4e4"
+      ],
+      "light": {
+        "background": "#a7d4e4",
+        "text": "#5d4a96",
+        "accent": "#575a1e",
+        "onAccent": "#a7d4e4"
+      },
+      "dark": {
+        "background": "#6450a1",
+        "text": "#b7dce9",
+        "accent": "#d8da9d",
+        "onAccent": "#6450a1"
+      }
+    },
+    "197": {
+      "colors": [
+        "#66629c",
+        "#f37f94",
+        "#b6bfc1"
+      ],
+      "light": {
+        "background": "#b6bfc1",
+        "text": "#4a4872",
+        "accent": "#723c46",
+        "onAccent": "#b6bfc1"
+      },
+      "dark": {
+        "background": "#14141f",
+        "text": "#b6bfc1",
+        "accent": "#f37f94",
+        "onAccent": "#14141f"
+      }
+    },
+    "198": {
+      "colors": [
+        "#ae5224",
+        "#489b6e",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#9d4a20",
+        "accent": "#326c4d",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#231007",
+        "text": "#ffdd00",
+        "accent": "#489b6e",
+        "onAccent": "#231007"
+      }
+    },
+    "199": {
+      "colors": [
+        "#1c4286",
+        "#ab544d",
+        "#806e4b"
+      ],
+      "light": {
+        "background": "#e6e2db",
+        "text": "#1c4286",
+        "accent": "#9d4d47",
+        "onAccent": "#e6e2db"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#bab19e",
+        "accent": "#d4a8a4",
+        "onAccent": "#1c4286"
+      }
+    },
+    "200": {
+      "colors": [
+        "#a62c37",
+        "#719470",
+        "#c1c494"
+      ],
+      "light": {
+        "background": "#c1c494",
+        "text": "#922730",
+        "accent": "#405440",
+        "onAccent": "#c1c494"
+      },
+      "dark": {
+        "background": "#a62c37",
+        "text": "#d2d4b1",
+        "accent": "#c8d5c7",
+        "onAccent": "#a62c37"
+      }
+    },
+    "201": {
+      "colors": [
+        "#837e31",
+        "#f48067",
+        "#96d1aa"
+      ],
+      "light": {
+        "background": "#96d1aa",
+        "text": "#565320",
+        "accent": "#7c4135",
+        "onAccent": "#96d1aa"
+      },
+      "dark": {
+        "background": "#1a190a",
+        "text": "#96d1aa",
+        "accent": "#f48067",
+        "onAccent": "#1a190a"
+      }
+    },
+    "202": {
+      "colors": [
+        "#34454c",
+        "#96d1aa",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#34454c",
+        "accent": "#466250",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#b5decc",
+        "accent": "#96d1aa",
+        "onAccent": "#34454c"
+      }
+    },
+    "203": {
+      "colors": [
+        "#555832",
+        "#eea78c",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#555832",
+        "accent": "#8c6353",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#555832",
+        "text": "#ffefae",
+        "accent": "#f3bfab",
+        "onAccent": "#555832"
+      }
+    },
+    "204": {
+      "colors": [
+        "#b73f74",
+        "#c27544",
+        "#a5c8d1"
+      ],
+      "light": {
+        "background": "#a5c8d1",
+        "text": "#892f57",
+        "accent": "#724528",
+        "onAccent": "#a5c8d1"
+      },
+      "dark": {
+        "background": "#250d17",
+        "text": "#a5c8d1",
+        "accent": "#c27544",
+        "onAccent": "#250d17"
+      }
+    },
+    "205": {
+      "colors": [
+        "#802626",
+        "#4f4086",
+        "#eea78c"
+      ],
+      "light": {
+        "background": "#fcede8",
+        "text": "#802626",
+        "accent": "#4f4086",
+        "onAccent": "#fcede8"
+      },
+      "dark": {
+        "background": "#802626",
+        "text": "#eea78c",
+        "accent": "#b7b1cd",
+        "onAccent": "#802626"
+      }
+    },
+    "206": {
+      "colors": [
+        "#c27544",
+        "#f3a257",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#764729",
+        "accent": "#704b28",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#27170e",
+        "text": "#f8b6ba",
+        "accent": "#f3a257",
+        "onAccent": "#27170e"
+      }
+    },
+    "207": {
+      "colors": [
+        "#111314",
+        "#a36752",
+        "#b4cdc2"
+      ],
+      "light": {
+        "background": "#b4cdc2",
+        "text": "#111314",
+        "accent": "#74493a",
+        "onAccent": "#b4cdc2"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#b4cdc2",
+        "accent": "#a86f5b",
+        "onAccent": "#111314"
+      }
+    },
+    "208": {
+      "colors": [
+        "#007190",
+        "#099197",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#007190",
+        "accent": "#07757a",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#f5ecc2",
+        "accent": "#099197",
+        "onAccent": "#00171d"
+      }
+    },
+    "209": {
+      "colors": [
+        "#97acc8",
+        "#f99d1b",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#525d6c",
+        "accent": "#81520e",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#1e2228",
+        "text": "#ebd3a2",
+        "accent": "#f99d1b",
+        "onAccent": "#1e2228"
+      }
+    },
+    "210": {
+      "colors": [
+        "#555832",
+        "#fdc57e",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#555832",
+        "accent": "#7e623f",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#555832",
+        "text": "#f8ed43",
+        "accent": "#fdc57e",
+        "onAccent": "#555832"
+      }
+    },
+    "211": {
+      "colors": [
+        "#051230",
+        "#a6a159",
+        "#f68c50"
+      ],
+      "light": {
+        "background": "#fde8dc",
+        "text": "#051230",
+        "accent": "#6f6c3c",
+        "onAccent": "#fde8dc"
+      },
+      "dark": {
+        "background": "#051230",
+        "text": "#f68c50",
+        "accent": "#a6a159",
+        "onAccent": "#051230"
+      }
+    },
+    "212": {
+      "colors": [
+        "#ab2439",
+        "#986f2d",
+        "#97acc8"
+      ],
+      "light": {
+        "background": "#eaeef4",
+        "text": "#ab2439",
+        "accent": "#8a6529",
+        "onAccent": "#eaeef4"
+      },
+      "dark": {
+        "background": "#ab2439",
+        "text": "#c7d2e1",
+        "accent": "#ddcfba",
+        "onAccent": "#ab2439"
+      }
+    },
+    "213": {
+      "colors": [
+        "#eea78c",
+        "#a7d4e4",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#7e594a",
+        "accent": "#50666d",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#30211c",
+        "text": "#ffdd00",
+        "accent": "#a7d4e4",
+        "onAccent": "#30211c"
+      }
+    },
+    "214": {
+      "colors": [
+        "#4f4086",
+        "#a36752",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#4f4086",
+        "accent": "#815141",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#4f4086",
+        "text": "#ebd3a2",
+        "accent": "#d2b5aa",
+        "onAccent": "#4f4086"
+      }
+    },
+    "215": {
+      "colors": [
+        "#006eb8",
+        "#bf5892",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#005893",
+        "accent": "#843d65",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#fdbf68",
+        "accent": "#c05b94",
+        "onAccent": "#001625"
+      }
+    },
+    "216": {
+      "colors": [
+        "#111314",
+        "#eb5324",
+        "#489b6e"
+      ],
+      "light": {
+        "background": "#daebe2",
+        "text": "#111314",
+        "accent": "#b5401c",
+        "onAccent": "#daebe2"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#489b6e",
+        "accent": "#eb5324",
+        "onAccent": "#111314"
+      }
+    },
+    "217": {
+      "colors": [
+        "#802626",
+        "#1a7444",
+        "#d8a37b"
+      ],
+      "light": {
+        "background": "#f7ede5",
+        "text": "#802626",
+        "accent": "#1a7444",
+        "onAccent": "#f7ede5"
+      },
+      "dark": {
+        "background": "#802626",
+        "text": "#dba984",
+        "accent": "#93bea7",
+        "onAccent": "#802626"
+      }
+    },
+    "218": {
+      "colors": [
+        "#005b8d",
+        "#70727c",
+        "#b5b1d8"
+      ],
+      "light": {
+        "background": "#f0eff7",
+        "text": "#005b8d",
+        "accent": "#6a6c76",
+        "onAccent": "#f0eff7"
+      },
+      "dark": {
+        "background": "#005b8d",
+        "text": "#ccc9e4",
+        "accent": "#ccccd0",
+        "onAccent": "#005b8d"
+      }
+    },
+    "219": {
+      "colors": [
+        "#004f46",
+        "#eb5324",
+        "#719470"
+      ],
+      "light": {
+        "background": "#e3eae2",
+        "text": "#004f46",
+        "accent": "#b7411c",
+        "onAccent": "#e3eae2"
+      },
+      "dark": {
+        "background": "#004f46",
+        "text": "#a3b9a2",
+        "accent": "#f49d82",
+        "onAccent": "#004f46"
+      }
+    },
+    "220": {
+      "colors": [
+        "#b71f57",
+        "#a36aa5",
+        "#d8a37b"
+      ],
+      "light": {
+        "background": "#f7ede5",
+        "text": "#b71f57",
+        "accent": "#8c5b8e",
+        "onAccent": "#f7ede5"
+      },
+      "dark": {
+        "background": "#b71f57",
+        "text": "#eed7c5",
+        "accent": "#e6d7e7",
+        "onAccent": "#b71f57"
+      }
+    },
+    "221": {
+      "colors": [
+        "#111314",
+        "#a62c37",
+        "#b6bfc1"
+      ],
+      "light": {
+        "background": "#b6bfc1",
+        "text": "#111314",
+        "accent": "#8f262f",
+        "onAccent": "#b6bfc1"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#b6bfc1",
+        "accent": "#bd636b",
+        "onAccent": "#111314"
+      }
+    },
+    "222": {
+      "colors": [
+        "#c16b27",
+        "#f99d1b",
+        "#e2b540"
+      ],
+      "light": {
+        "background": "#f9f0d9",
+        "text": "#a45b21",
+        "accent": "#9a6111",
+        "onAccent": "#f9f0d9"
+      },
+      "dark": {
+        "background": "#271508",
+        "text": "#e2b540",
+        "accent": "#f99d1b",
+        "onAccent": "#271508"
+      }
+    },
+    "223": {
+      "colors": [
+        "#b59392",
+        "#d8a37b",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#6b5756",
+        "accent": "#725641",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#241d1d",
+        "text": "#b5decc",
+        "accent": "#d8a37b",
+        "onAccent": "#241d1d"
+      }
+    },
+    "224": {
+      "colors": [
+        "#7a4456",
+        "#547076",
+        "#f27291"
+      ],
+      "light": {
+        "background": "#fce3e9",
+        "text": "#7a4456",
+        "accent": "#526e74",
+        "onAccent": "#fce3e9"
+      },
+      "dark": {
+        "background": "#7a4456",
+        "text": "#f8b7c7",
+        "accent": "#c0cacc",
+        "onAccent": "#7a4456"
+      }
+    },
+    "225": {
+      "colors": [
+        "#004f46",
+        "#704357",
+        "#cc1236"
+      ],
+      "light": {
+        "background": "#f5d0d7",
+        "text": "#004f46",
+        "accent": "#704357",
+        "onAccent": "#f5d0d7"
+      },
+      "dark": {
+        "background": "#004f46",
+        "text": "#ea9ead",
+        "accent": "#c2aeb7",
+        "onAccent": "#004f46"
+      }
+    },
+    "226": {
+      "colors": [
+        "#4f4086",
+        "#6d4145",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#4f4086",
+        "accent": "#6d4145",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#4f4086",
+        "text": "#fdbf68",
+        "accent": "#c8b7b8",
+        "onAccent": "#4f4086"
+      }
+    },
+    "227": {
+      "colors": [
+        "#0093a5",
+        "#a5c8d1",
+        "#f9c1ce"
+      ],
+      "light": {
+        "background": "#f9c1ce",
+        "text": "#00626f",
+        "accent": "#4c5c60",
+        "onAccent": "#f9c1ce"
+      },
+      "dark": {
+        "background": "#001d21",
+        "text": "#f9c1ce",
+        "accent": "#a5c8d1",
+        "onAccent": "#001d21"
+      }
+    },
+    "228": {
+      "colors": [
+        "#a62c37",
+        "#b6bfc1",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#a62c37",
+        "accent": "#686d6e",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#a62c37",
+        "text": "#ffefae",
+        "accent": "#cbd2d3",
+        "onAccent": "#a62c37"
+      }
+    },
+    "229": {
+      "colors": [
+        "#253122",
+        "#f3a257",
+        "#b6bfc1"
+      ],
+      "light": {
+        "background": "#b6bfc1",
+        "text": "#253122",
+        "accent": "#684625",
+        "onAccent": "#b6bfc1"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#b6bfc1",
+        "accent": "#f3a257",
+        "onAccent": "#253122"
+      }
+    },
+    "230": {
+      "colors": [
+        "#f48067",
+        "#96d1aa",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#8b493b",
+        "accent": "#466250",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#311a15",
+        "text": "#b5decc",
+        "accent": "#96d1aa",
+        "onAccent": "#311a15"
+      }
+    },
+    "231": {
+      "colors": [
+        "#793327",
+        "#5a82b3",
+        "#e0b3b6"
+      ],
+      "light": {
+        "background": "#e0b3b6",
+        "text": "#793327",
+        "accent": "#374f6d",
+        "onAccent": "#e0b3b6"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#e0b3b6",
+        "accent": "#a3b9d4",
+        "onAccent": "#793327"
+      }
+    },
+    "232": {
+      "colors": [
+        "#051230",
+        "#cc1236",
+        "#eeb480"
+      ],
+      "light": {
+        "background": "#eeb480",
+        "text": "#051230",
+        "accent": "#9d0e2a",
+        "onAccent": "#eeb480"
+      },
+      "dark": {
+        "background": "#051230",
+        "text": "#eeb480",
+        "accent": "#d84b66",
+        "onAccent": "#051230"
+      }
+    },
+    "233": {
+      "colors": [
+        "#40456a",
+        "#a62c37",
+        "#96874d"
+      ],
+      "light": {
+        "background": "#eae7db",
+        "text": "#40456a",
+        "accent": "#a62c37",
+        "onAccent": "#eae7db"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#bfb692",
+        "accent": "#dbabaf",
+        "onAccent": "#40456a"
+      }
+    },
+    "234": {
+      "colors": [
+        "#71502f",
+        "#a7d4e4",
+        "#fdc57e"
+      ],
+      "light": {
+        "background": "#fdc57e",
+        "text": "#71502f",
+        "accent": "#485b62",
+        "onAccent": "#fdc57e"
+      },
+      "dark": {
+        "background": "#71502f",
+        "text": "#fdc57e",
+        "accent": "#a7d4e4",
+        "onAccent": "#71502f"
+      }
+    },
+    "235": {
+      "colors": [
+        "#c0a9b3",
+        "#f99d1b",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#665a5f",
+        "accent": "#81520e",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#262224",
+        "text": "#ebd3a2",
+        "accent": "#f99d1b",
+        "onAccent": "#262224"
+      }
+    },
+    "236": {
+      "colors": [
+        "#1c4286",
+        "#84565b",
+        "#bc892b"
+      ],
+      "light": {
+        "background": "#f2e7d5",
+        "text": "#1c4286",
+        "accent": "#84565b",
+        "onAccent": "#f2e7d5"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#d0ac6b",
+        "accent": "#c3acaf",
+        "onAccent": "#1c4286"
+      }
+    },
+    "237": {
+      "colors": [
+        "#762c19",
+        "#a62c37",
+        "#97acc8"
+      ],
+      "light": {
+        "background": "#eaeef4",
+        "text": "#762c19",
+        "accent": "#a62c37",
+        "onAccent": "#eaeef4"
+      },
+      "dark": {
+        "background": "#762c19",
+        "text": "#9eb2cc",
+        "accent": "#d9a4a9",
+        "onAccent": "#762c19"
+      }
+    },
+    "238": {
+      "colors": [
+        "#501345",
+        "#a1a39a",
+        "#d8a37b"
+      ],
+      "light": {
+        "background": "#f7ede5",
+        "text": "#501345",
+        "accent": "#6c6d67",
+        "onAccent": "#f7ede5"
+      },
+      "dark": {
+        "background": "#501345",
+        "text": "#d8a37b",
+        "accent": "#a1a39a",
+        "onAccent": "#501345"
+      }
+    },
+    "239": {
+      "colors": [
+        "#b59392",
+        "#cab356",
+        "#b4cdc2"
+      ],
+      "light": {
+        "background": "#b4cdc2",
+        "text": "#624f4f",
+        "accent": "#5d5228",
+        "onAccent": "#b4cdc2"
+      },
+      "dark": {
+        "background": "#241d1d",
+        "text": "#b4cdc2",
+        "accent": "#cab356",
+        "onAccent": "#241d1d"
+      }
+    },
+    "240": {
+      "colors": [
+        "#0093a5",
+        "#f6917e",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#007786",
+        "accent": "#995a4e",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#001d21",
+        "text": "#fff200",
+        "accent": "#f6917e",
+        "onAccent": "#001d21"
+      }
+    },
+    "241": {
+      "colors": [
+        "#547076",
+        "#dd4027",
+        "#c5a56e",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#547076",
+        "accent": "#c53923",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#111618",
+        "text": "#ffefae",
+        "accent": "#c5a56e",
+        "onAccent": "#111618"
+      }
+    },
+    "242": {
+      "colors": [
+        "#111314",
+        "#1a7444",
+        "#ae5224",
+        "#f37f94"
+      ],
+      "light": {
+        "background": "#fde5ea",
+        "text": "#111314",
+        "accent": "#1a7444",
+        "onAccent": "#fde5ea"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#f37f94",
+        "accent": "#b96840",
+        "onAccent": "#111314"
+      }
+    },
+    "243": {
+      "colors": [
+        "#34454c",
+        "#6b7140",
+        "#bb7125",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#34454c",
+        "accent": "#5b6036",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#ebd3a2",
+        "accent": "#d4a676",
+        "onAccent": "#34454c"
+      }
+    },
+    "244": {
+      "colors": [
+        "#007190",
+        "#6d7e77",
+        "#c56127",
+        "#b59392"
+      ],
+      "light": {
+        "background": "#f0e9e9",
+        "text": "#007190",
+        "accent": "#5e6c66",
+        "onAccent": "#f0e9e9"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#b59392",
+        "accent": "#c66329",
+        "onAccent": "#00171d"
+      }
+    },
+    "245": {
+      "colors": [
+        "#12354e",
+        "#34454c",
+        "#a62c37",
+        "#819238"
+      ],
+      "light": {
+        "background": "#e6e9d7",
+        "text": "#12354e",
+        "accent": "#34454c",
+        "onAccent": "#e6e9d7"
+      },
+      "dark": {
+        "background": "#12354e",
+        "text": "#93a154",
+        "accent": "#cc878d",
+        "onAccent": "#12354e"
+      }
+    },
+    "246": {
+      "colors": [
+        "#a84222",
+        "#f8b6ba",
+        "#fdc57e",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#a84222",
+        "accent": "#836063",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#a84222",
+        "text": "#f5ecc2",
+        "accent": "#fed8a9",
+        "onAccent": "#a84222"
+      }
+    },
+    "247": {
+      "colors": [
+        "#1c4286",
+        "#bb7125",
+        "#00978d",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#1c4286",
+        "accent": "#8c551c",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#1c4286",
+        "text": "#ffdd00",
+        "accent": "#66c1bb",
+        "onAccent": "#1c4286"
+      }
+    },
+    "248": {
+      "colors": [
+        "#704357",
+        "#bc892b",
+        "#f37f94",
+        "#b5b1d8"
+      ],
+      "light": {
+        "background": "#f0eff7",
+        "text": "#704357",
+        "accent": "#8b6520",
+        "onAccent": "#f0eff7"
+      },
+      "dark": {
+        "background": "#704357",
+        "text": "#c3c0df",
+        "accent": "#f8b0bd",
+        "onAccent": "#704357"
+      }
+    },
+    "249": {
+      "colors": [
+        "#793327",
+        "#547076",
+        "#c2ae93",
+        "#d6b43e"
+      ],
+      "light": {
+        "background": "#f7f0d8",
+        "text": "#793327",
+        "accent": "#547076",
+        "onAccent": "#f7f0d8"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#d6b43e",
+        "accent": "#c7b49c",
+        "onAccent": "#793327"
+      }
+    },
+    "250": {
+      "colors": [
+        "#f15a30",
+        "#00b49b",
+        "#cab356",
+        "#bce4e5"
+      ],
+      "light": {
+        "background": "#bce4e5",
+        "text": "#a63e21",
+        "accent": "#006e5f",
+        "onAccent": "#bce4e5"
+      },
+      "dark": {
+        "background": "#30120a",
+        "text": "#bce4e5",
+        "accent": "#cab356",
+        "onAccent": "#30120a"
+      }
+    },
+    "251": {
+      "colors": [
+        "#34454c",
+        "#a72144",
+        "#1a7444",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#34454c",
+        "accent": "#a72144",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#fff200",
+        "accent": "#8cbaa2",
+        "onAccent": "#34454c"
+      }
+    },
+    "252": {
+      "colors": [
+        "#da525d",
+        "#bb7125",
+        "#099197",
+        "#c19f2c"
+      ],
+      "light": {
+        "background": "#f3ecd5",
+        "text": "#b5444d",
+        "accent": "#995d1e",
+        "onAccent": "#f3ecd5"
+      },
+      "dark": {
+        "background": "#2c1013",
+        "text": "#c19f2c",
+        "accent": "#099197",
+        "onAccent": "#2c1013"
+      }
+    },
+    "253": {
+      "colors": [
+        "#501345",
+        "#34454c",
+        "#f68c50",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#501345",
+        "accent": "#34454c",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#501345",
+        "text": "#f8ed43",
+        "accent": "#f68c50",
+        "onAccent": "#501345"
+      }
+    },
+    "254": {
+      "colors": [
+        "#837e31",
+        "#ca92a8",
+        "#f8b6ba",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#716c2a",
+        "accent": "#85606f",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#1a190a",
+        "text": "#f5ecc2",
+        "accent": "#f8b6ba",
+        "onAccent": "#1a190a"
+      }
+    },
+    "255": {
+      "colors": [
+        "#111314",
+        "#bb7125",
+        "#cab356",
+        "#78cdd0"
+      ],
+      "light": {
+        "background": "#78cdd0",
+        "text": "#111314",
+        "accent": "#704416",
+        "onAccent": "#78cdd0"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#78cdd0",
+        "accent": "#cab356",
+        "onAccent": "#111314"
+      }
+    },
+    "256": {
+      "colors": [
+        "#111314",
+        "#009465",
+        "#f37420",
+        "#eea78c"
+      ],
+      "light": {
+        "background": "#fcede8",
+        "text": "#111314",
+        "accent": "#007c55",
+        "onAccent": "#fcede8"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#eea78c",
+        "accent": "#f37420",
+        "onAccent": "#111314"
+      }
+    },
+    "257": {
+      "colors": [
+        "#006eb8",
+        "#e31f26",
+        "#a36aa5",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#00528a",
+        "accent": "#9d151a",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#fcb315",
+        "accent": "#a36aa5",
+        "onAccent": "#001625"
+      }
+    },
+    "258": {
+      "colors": [
+        "#802626",
+        "#007190",
+        "#837e31",
+        "#eeb480"
+      ],
+      "light": {
+        "background": "#eeb480",
+        "text": "#802626",
+        "accent": "#00556c",
+        "onAccent": "#eeb480"
+      },
+      "dark": {
+        "background": "#802626",
+        "text": "#eeb480",
+        "accent": "#b8b58a",
+        "onAccent": "#802626"
+      }
+    },
+    "259": {
+      "colors": [
+        "#005b8d",
+        "#099197",
+        "#a1a39a",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#005b8d",
+        "accent": "#077479",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#005b8d",
+        "text": "#f8ed43",
+        "accent": "#cbccc7",
+        "onAccent": "#005b8d"
+      }
+    },
+    "260": {
+      "colors": [
+        "#d46d7a",
+        "#00b49b",
+        "#eea78c",
+        "#b4cdc2"
+      ],
+      "light": {
+        "background": "#b4cdc2",
+        "text": "#7f4149",
+        "accent": "#005f52",
+        "onAccent": "#b4cdc2"
+      },
+      "dark": {
+        "background": "#2a1618",
+        "text": "#b4cdc2",
+        "accent": "#eea78c",
+        "onAccent": "#2a1618"
+      }
+    },
+    "261": {
+      "colors": [
+        "#a72144",
+        "#a1a39a",
+        "#78cdd0",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#a72144",
+        "accent": "#6c6d67",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#a72144",
+        "text": "#ffefae",
+        "accent": "#98d9db",
+        "onAccent": "#a72144"
+      }
+    },
+    "262": {
+      "colors": [
+        "#437742",
+        "#da525d",
+        "#b09f36",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#3a6639",
+        "accent": "#9d3b43",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#0d180d",
+        "text": "#ebd3a2",
+        "accent": "#b09f36",
+        "onAccent": "#0d180d"
+      }
+    },
+    "263": {
+      "colors": [
+        "#34454c",
+        "#ae5224",
+        "#eeb480",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#34454c",
+        "accent": "#94461f",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#b5decc",
+        "accent": "#eeb480",
+        "onAccent": "#34454c"
+      }
+    },
+    "264": {
+      "colors": [
+        "#dd4027",
+        "#0093a5",
+        "#b7c2a9",
+        "#f8b6ba"
+      ],
+      "light": {
+        "background": "#f8b6ba",
+        "text": "#982c1b",
+        "accent": "#005b66",
+        "onAccent": "#f8b6ba"
+      },
+      "dark": {
+        "background": "#2c0d08",
+        "text": "#f8b6ba",
+        "accent": "#b7c2a9",
+        "onAccent": "#2c0d08"
+      }
+    },
+    "265": {
+      "colors": [
+        "#1e0e3f",
+        "#d46d7a",
+        "#a6a159",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#1e0e3f",
+        "accent": "#944c55",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#ffdd00",
+        "accent": "#a6a159",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "266": {
+      "colors": [
+        "#e31f26",
+        "#00978d",
+        "#8fa071",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#b6191e",
+        "accent": "#006861",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#2d0608",
+        "text": "#ebd3a2",
+        "accent": "#8fa071",
+        "onAccent": "#2d0608"
+      }
+    },
+    "267": {
+      "colors": [
+        "#006eb8",
+        "#00978d",
+        "#f99d1b",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#005893",
+        "accent": "#005f59",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#fdbf68",
+        "accent": "#f99d1b",
+        "onAccent": "#001625"
+      }
+    },
+    "268": {
+      "colors": [
+        "#253122",
+        "#bb7125",
+        "#b59392",
+        "#bce4e5"
+      ],
+      "light": {
+        "background": "#bce4e5",
+        "text": "#253122",
+        "accent": "#8a541b",
+        "onAccent": "#bce4e5"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#bce4e5",
+        "accent": "#b59392",
+        "onAccent": "#253122"
+      }
+    },
+    "269": {
+      "colors": [
+        "#111314",
+        "#802626",
+        "#a36aa5",
+        "#bb7125"
+      ],
+      "light": {
+        "background": "#f1e3d3",
+        "text": "#111314",
+        "accent": "#802626",
+        "onAccent": "#f1e3d3"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#bb7125",
+        "accent": "#a36aa5",
+        "onAccent": "#111314"
+      }
+    },
+    "270": {
+      "colors": [
+        "#437742",
+        "#6b7140",
+        "#da525d",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#427641",
+        "accent": "#686e3e",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#0d180d",
+        "text": "#f5ecc2",
+        "accent": "#da525d",
+        "onAccent": "#0d180d"
+      }
+    },
+    "271": {
+      "colors": [
+        "#112f2c",
+        "#b71f57",
+        "#099197",
+        "#96d1aa"
+      ],
+      "light": {
+        "background": "#96d1aa",
+        "text": "#112f2c",
+        "accent": "#9c1a4a",
+        "onAccent": "#96d1aa"
+      },
+      "dark": {
+        "background": "#112f2c",
+        "text": "#96d1aa",
+        "accent": "#2ba0a6",
+        "onAccent": "#112f2c"
+      }
+    },
+    "272": {
+      "colors": [
+        "#f37420",
+        "#97acc8",
+        "#b5decc",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#ad5217",
+        "accent": "#5f6c7e",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#311706",
+        "text": "#ffefae",
+        "accent": "#b5decc",
+        "onAccent": "#311706"
+      }
+    },
+    "273": {
+      "colors": [
+        "#7d133a",
+        "#a36752",
+        "#b6bfc1",
+        "#f9c1ce"
+      ],
+      "light": {
+        "background": "#f9c1ce",
+        "text": "#7d133a",
+        "accent": "#7a4d3e",
+        "onAccent": "#f9c1ce"
+      },
+      "dark": {
+        "background": "#7d133a",
+        "text": "#f9c1ce",
+        "accent": "#b6bfc1",
+        "onAccent": "#7d133a"
+      }
+    },
+    "274": {
+      "colors": [
+        "#5a82b3",
+        "#9a72aa",
+        "#8b835b",
+        "#f15a30"
+      ],
+      "light": {
+        "background": "#fcded6",
+        "text": "#48688f",
+        "accent": "#7a5a86",
+        "onAccent": "#fcded6"
+      },
+      "dark": {
+        "background": "#121a24",
+        "text": "#f15a30",
+        "accent": "#8b835b",
+        "onAccent": "#121a24"
+      }
+    },
+    "275": {
+      "colors": [
+        "#762c19",
+        "#7a4456",
+        "#c55347",
+        "#c2ae93"
+      ],
+      "light": {
+        "background": "#f3efe9",
+        "text": "#762c19",
+        "accent": "#7a4456",
+        "onAccent": "#f3efe9"
+      },
+      "dark": {
+        "background": "#762c19",
+        "text": "#c2ae93",
+        "accent": "#e0a29c",
+        "onAccent": "#762c19"
+      }
+    },
+    "276": {
+      "colors": [
+        "#111314",
+        "#f37f94",
+        "#afd472",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#111314",
+        "accent": "#924c59",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#fdd4bd",
+        "accent": "#afd472",
+        "onAccent": "#111314"
+      }
+    },
+    "277": {
+      "colors": [
+        "#1e0e3f",
+        "#b73f74",
+        "#837e31",
+        "#f27291"
+      ],
+      "light": {
+        "background": "#fce3e9",
+        "text": "#1e0e3f",
+        "accent": "#b23d71",
+        "onAccent": "#fce3e9"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#f27291",
+        "accent": "#89843b",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "278": {
+      "colors": [
+        "#004f46",
+        "#437742",
+        "#d6b43e",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#004f46",
+        "accent": "#365f35",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#004f46",
+        "text": "#fdbf68",
+        "accent": "#d6b43e",
+        "onAccent": "#004f46"
+      }
+    },
+    "279": {
+      "colors": [
+        "#12354e",
+        "#bb7125",
+        "#c2ae93",
+        "#eea78c"
+      ],
+      "light": {
+        "background": "#fcede8",
+        "text": "#12354e",
+        "accent": "#9d5f1f",
+        "onAccent": "#fcede8"
+      },
+      "dark": {
+        "background": "#12354e",
+        "text": "#eea78c",
+        "accent": "#c2ae93",
+        "onAccent": "#12354e"
+      }
+    },
+    "280": {
+      "colors": [
+        "#7a4456",
+        "#555832",
+        "#da525d",
+        "#ca92a8"
+      ],
+      "light": {
+        "background": "#f4e9ee",
+        "text": "#7a4456",
+        "accent": "#555832",
+        "onAccent": "#f4e9ee"
+      },
+      "dark": {
+        "background": "#7a4456",
+        "text": "#e0c0cd",
+        "accent": "#f1bcc0",
+        "onAccent": "#7a4456"
+      }
+    },
+    "281": {
+      "colors": [
+        "#007190",
+        "#00978d",
+        "#96d1aa",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#007190",
+        "accent": "#007a72",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#ffefae",
+        "accent": "#96d1aa",
+        "onAccent": "#00171d"
+      }
+    },
+    "282": {
+      "colors": [
+        "#da525d",
+        "#b984af",
+        "#c59f6b",
+        "#96d1aa"
+      ],
+      "light": {
+        "background": "#96d1aa",
+        "text": "#89343b",
+        "accent": "#64475e",
+        "onAccent": "#96d1aa"
+      },
+      "dark": {
+        "background": "#2c1013",
+        "text": "#96d1aa",
+        "accent": "#c59f6b",
+        "onAccent": "#2c1013"
+      }
+    },
+    "283": {
+      "colors": [
+        "#802626",
+        "#ab544d",
+        "#719470",
+        "#62c6bf"
+      ],
+      "light": {
+        "background": "#e0f4f2",
+        "text": "#802626",
+        "accent": "#a9534c",
+        "onAccent": "#e0f4f2"
+      },
+      "dark": {
+        "background": "#802626",
+        "text": "#62c6bf",
+        "accent": "#a3b9a2",
+        "onAccent": "#802626"
+      }
+    },
+    "284": {
+      "colors": [
+        "#004f46",
+        "#e2625e",
+        "#00b49b",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#004f46",
+        "accent": "#a04643",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#004f46",
+        "text": "#ffdd00",
+        "accent": "#40c7b4",
+        "onAccent": "#004f46"
+      }
+    },
+    "285": {
+      "colors": [
+        "#ae5224",
+        "#f15a30",
+        "#b59392",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#94461f",
+        "accent": "#9f3b20",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#231007",
+        "text": "#b5decc",
+        "accent": "#b59392",
+        "onAccent": "#231007"
+      }
+    },
+    "286": {
+      "colors": [
+        "#40456a",
+        "#ae5224",
+        "#00939b",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#40456a",
+        "accent": "#7f3c1a",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#fcb315",
+        "accent": "#70c3c7",
+        "onAccent": "#40456a"
+      }
+    },
+    "287": {
+      "colors": [
+        "#f37f94",
+        "#cab356",
+        "#78cdd0",
+        "#a7d4e4"
+      ],
+      "light": {
+        "background": "#a7d4e4",
+        "text": "#81434e",
+        "accent": "#615629",
+        "onAccent": "#a7d4e4"
+      },
+      "dark": {
+        "background": "#31191e",
+        "text": "#a7d4e4",
+        "accent": "#78cdd0",
+        "onAccent": "#31191e"
+      }
+    },
+    "288": {
+      "colors": [
+        "#111314",
+        "#644b1e",
+        "#7a4456",
+        "#f99d1b"
+      ],
+      "light": {
+        "background": "#feebd1",
+        "text": "#111314",
+        "accent": "#644b1e",
+        "onAccent": "#feebd1"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#f99d1b",
+        "accent": "#9b7380",
+        "onAccent": "#111314"
+      }
+    },
+    "289": {
+      "colors": [
+        "#1e0e3f",
+        "#40456a",
+        "#c7d14f",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#1e0e3f",
+        "accent": "#40456a",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#f8ed43",
+        "accent": "#c7d14f",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "290": {
+      "colors": [
+        "#6d4145",
+        "#555832",
+        "#96d1aa",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#6d4145",
+        "accent": "#555832",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#6d4145",
+        "text": "#ffefae",
+        "accent": "#96d1aa",
+        "onAccent": "#6d4145"
+      }
+    },
+    "291": {
+      "colors": [
+        "#00b49b",
+        "#78cdd0",
+        "#96d1aa",
+        "#c7d14f"
+      ],
+      "light": {
+        "background": "#c7d14f",
+        "text": "#005f52",
+        "accent": "#355a5c",
+        "onAccent": "#c7d14f"
+      },
+      "dark": {
+        "background": "#00241f",
+        "text": "#c7d14f",
+        "accent": "#96d1aa",
+        "onAccent": "#00241f"
+      }
+    },
+    "292": {
+      "colors": [
+        "#c5a56e",
+        "#c2ae93",
+        "#eeb480",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#7e6a46",
+        "accent": "#766a5a",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#272116",
+        "text": "#ffefae",
+        "accent": "#eeb480",
+        "onAccent": "#272116"
+      }
+    },
+    "293": {
+      "colors": [
+        "#bb7125",
+        "#489b6e",
+        "#709390",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#85501a",
+        "accent": "#306649",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#251707",
+        "text": "#b5decc",
+        "accent": "#709390",
+        "onAccent": "#251707"
+      }
+    },
+    "294": {
+      "colors": [
+        "#437742",
+        "#97acc8",
+        "#fdbf68",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#427641",
+        "accent": "#5e6b7c",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#0d180d",
+        "text": "#f5ecc2",
+        "accent": "#fdbf68",
+        "onAccent": "#0d180d"
+      }
+    },
+    "295": {
+      "colors": [
+        "#1e0e3f",
+        "#006eb8",
+        "#fdbf68",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#1e0e3f",
+        "accent": "#006eb8",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#fff200",
+        "accent": "#fdbf68",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "296": {
+      "colors": [
+        "#34454c",
+        "#71502f",
+        "#d8a37b",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#34454c",
+        "accent": "#71502f",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#f5ecc2",
+        "accent": "#d8a47c",
+        "onAccent": "#34454c"
+      }
+    },
+    "297": {
+      "colors": [
+        "#40456a",
+        "#ae5224",
+        "#6b7140",
+        "#f99d1b"
+      ],
+      "light": {
+        "background": "#feebd1",
+        "text": "#40456a",
+        "accent": "#ac5124",
+        "onAccent": "#feebd1"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#f9a329",
+        "accent": "#b5b8a0",
+        "onAccent": "#40456a"
+      }
+    },
+    "298": {
+      "colors": [
+        "#111314",
+        "#bb7125",
+        "#f15a30",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#111314",
+        "accent": "#965a1e",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#f8ed43",
+        "accent": "#f15a30",
+        "onAccent": "#111314"
+      }
+    },
+    "299": {
+      "colors": [
+        "#007190",
+        "#c53c69",
+        "#819238",
+        "#eea78c"
+      ],
+      "light": {
+        "background": "#fcede8",
+        "text": "#007190",
+        "accent": "#c13b67",
+        "onAccent": "#fcede8"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#eea78c",
+        "accent": "#819238",
+        "onAccent": "#00171d"
+      }
+    },
+    "300": {
+      "colors": [
+        "#f48067",
+        "#78cdd0",
+        "#fdbf68",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#8b493b",
+        "accent": "#3a6264",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#311a15",
+        "text": "#b5decc",
+        "accent": "#fdbf68",
+        "onAccent": "#311a15"
+      }
+    },
+    "301": {
+      "colors": [
+        "#e31f26",
+        "#a36aa5",
+        "#8fa071",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#b6191e",
+        "accent": "#794e7a",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#2d0608",
+        "text": "#ebd3a2",
+        "accent": "#8fa071",
+        "onAccent": "#2d0608"
+      }
+    },
+    "302": {
+      "colors": [
+        "#007190",
+        "#c2ae93",
+        "#fdbf68",
+        "#bce4e5"
+      ],
+      "light": {
+        "background": "#bce4e5",
+        "text": "#006a87",
+        "accent": "#695e4f",
+        "onAccent": "#bce4e5"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#bce4e5",
+        "accent": "#fdbf68",
+        "onAccent": "#00171d"
+      }
+    },
+    "303": {
+      "colors": [
+        "#253122",
+        "#f15a30",
+        "#b6bfc1",
+        "#fbe6a0"
+      ],
+      "light": {
+        "background": "#fbe6a0",
+        "text": "#253122",
+        "accent": "#b24324",
+        "onAccent": "#fbe6a0"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#fbe6a0",
+        "accent": "#b6bfc1",
+        "onAccent": "#253122"
+      }
+    },
+    "304": {
+      "colors": [
+        "#793327",
+        "#8b835b",
+        "#00978d",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#793327",
+        "accent": "#5a553b",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#fdbf68",
+        "accent": "#70c5bf",
+        "onAccent": "#793327"
+      }
+    },
+    "305": {
+      "colors": [
+        "#b2b73e",
+        "#eeb480",
+        "#b5decc",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#626522",
+        "accent": "#795c41",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#24250c",
+        "text": "#ffdd00",
+        "accent": "#b5decc",
+        "onAccent": "#24250c"
+      }
+    },
+    "306": {
+      "colors": [
+        "#009465",
+        "#00978d",
+        "#bce4e5",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#007852",
+        "accent": "#00766e",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#001e14",
+        "text": "#f8ed43",
+        "accent": "#bce4e5",
+        "onAccent": "#001e14"
+      }
+    },
+    "307": {
+      "colors": [
+        "#501345",
+        "#cc1236",
+        "#a36aa5",
+        "#b5b1d8"
+      ],
+      "light": {
+        "background": "#f0eff7",
+        "text": "#501345",
+        "accent": "#cc1236",
+        "onAccent": "#f0eff7"
+      },
+      "dark": {
+        "background": "#501345",
+        "text": "#b5b1d8",
+        "accent": "#b485b5",
+        "onAccent": "#501345"
+      }
+    },
+    "308": {
+      "colors": [
+        "#cb2f43",
+        "#d96629",
+        "#d1b0a7",
+        "#96d1aa"
+      ],
+      "light": {
+        "background": "#96d1aa",
+        "text": "#982332",
+        "accent": "#823d19",
+        "onAccent": "#96d1aa"
+      },
+      "dark": {
+        "background": "#29090d",
+        "text": "#96d1aa",
+        "accent": "#d1b0a7",
+        "onAccent": "#29090d"
+      }
+    },
+    "309": {
+      "colors": [
+        "#40456a",
+        "#064f6e",
+        "#f68c50",
+        "#f3a257"
+      ],
+      "light": {
+        "background": "#fdecdd",
+        "text": "#40456a",
+        "accent": "#064f6e",
+        "onAccent": "#fdecdd"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#f3a45a",
+        "accent": "#f8a170",
+        "onAccent": "#40456a"
+      }
+    },
+    "310": {
+      "colors": [
+        "#253122",
+        "#837e31",
+        "#eeb480",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#253122",
+        "accent": "#716c2a",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#f5ecc2",
+        "accent": "#eeb480",
+        "onAccent": "#253122"
+      }
+    },
+    "311": {
+      "colors": [
+        "#ab2439",
+        "#b7c2a9",
+        "#c7d14f",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#a22236",
+        "accent": "#52574c",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#ab2439",
+        "text": "#fdc87d",
+        "accent": "#d0d86b",
+        "onAccent": "#ab2439"
+      }
+    },
+    "312": {
+      "colors": [
+        "#005b8d",
+        "#ae5224",
+        "#709390",
+        "#f99d1b"
+      ],
+      "light": {
+        "background": "#feebd1",
+        "text": "#005b8d",
+        "accent": "#ac5124",
+        "onAccent": "#feebd1"
+      },
+      "dark": {
+        "background": "#005b8d",
+        "text": "#fbc272",
+        "accent": "#c0cfce",
+        "onAccent": "#005b8d"
+      }
+    },
+    "313": {
+      "colors": [
+        "#111314",
+        "#1a7444",
+        "#cc1236",
+        "#fff200"
+      ],
+      "light": {
+        "background": "#fff200",
+        "text": "#111314",
+        "accent": "#1a7444",
+        "onAccent": "#fff200"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#fff200",
+        "accent": "#d84b66",
+        "onAccent": "#111314"
+      }
+    },
+    "314": {
+      "colors": [
+        "#4e1d4c",
+        "#1c4286",
+        "#793327",
+        "#f37f94"
+      ],
+      "light": {
+        "background": "#fde5ea",
+        "text": "#4e1d4c",
+        "accent": "#1c4286",
+        "onAccent": "#fde5ea"
+      },
+      "dark": {
+        "background": "#4e1d4c",
+        "text": "#f37f94",
+        "accent": "#b58f88",
+        "onAccent": "#4e1d4c"
+      }
+    },
+    "315": {
+      "colors": [
+        "#bf5892",
+        "#f48067",
+        "#f3a257",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#a44c7e",
+        "accent": "#a15444",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#26121d",
+        "text": "#f5ecc2",
+        "accent": "#f3a257",
+        "onAccent": "#26121d"
+      }
+    },
+    "316": {
+      "colors": [
+        "#59256a",
+        "#82241f",
+        "#4f4086",
+        "#009465"
+      ],
+      "light": {
+        "background": "#cceae0",
+        "text": "#59256a",
+        "accent": "#82241f",
+        "onAccent": "#cceae0"
+      },
+      "dark": {
+        "background": "#59256a",
+        "text": "#54b798",
+        "accent": "#a9a1c4",
+        "onAccent": "#59256a"
+      }
+    },
+    "317": {
+      "colors": [
+        "#c2ae93",
+        "#fcc79b",
+        "#b5decc",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#726757",
+        "accent": "#7b624c",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#27231d",
+        "text": "#f8ed43",
+        "accent": "#b5decc",
+        "onAccent": "#27231d"
+      }
+    },
+    "318": {
+      "colors": [
+        "#112f2c",
+        "#004f46",
+        "#42533e",
+        "#806e4b"
+      ],
+      "light": {
+        "background": "#e6e2db",
+        "text": "#112f2c",
+        "accent": "#004f46",
+        "onAccent": "#e6e2db"
+      },
+      "dark": {
+        "background": "#112f2c",
+        "text": "#9d8f74",
+        "accent": "#8a9487",
+        "onAccent": "#112f2c"
+      }
+    },
+    "319": {
+      "colors": [
+        "#437742",
+        "#bb7125",
+        "#f99d1b",
+        "#ffdd00"
+      ],
+      "light": {
+        "background": "#ffdd00",
+        "text": "#3e6d3d",
+        "accent": "#8c551c",
+        "onAccent": "#ffdd00"
+      },
+      "dark": {
+        "background": "#0d180d",
+        "text": "#ffdd00",
+        "accent": "#f99d1b",
+        "onAccent": "#0d180d"
+      }
+    },
+    "320": {
+      "colors": [
+        "#819238",
+        "#f58e84",
+        "#a5c8d1",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#63702b",
+        "accent": "#985852",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#1a1d0b",
+        "text": "#f5ecc2",
+        "accent": "#a5c8d1",
+        "onAccent": "#1a1d0b"
+      }
+    },
+    "321": {
+      "colors": [
+        "#253122",
+        "#b59392",
+        "#97acc8",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#253122",
+        "accent": "#7d6565",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#f5ecc2",
+        "accent": "#97acc8",
+        "onAccent": "#253122"
+      }
+    },
+    "322": {
+      "colors": [
+        "#6450a1",
+        "#a84222",
+        "#e31f26",
+        "#bf5892"
+      ],
+      "light": {
+        "background": "#f2dee9",
+        "text": "#6450a1",
+        "accent": "#a84222",
+        "onAccent": "#f2dee9"
+      },
+      "dark": {
+        "background": "#6450a1",
+        "text": "#eccfdf",
+        "accent": "#f9cbcd",
+        "onAccent": "#6450a1"
+      }
+    },
+    "323": {
+      "colors": [
+        "#111314",
+        "#762c19",
+        "#b2b73e",
+        "#fdc57e"
+      ],
+      "light": {
+        "background": "#fdc57e",
+        "text": "#111314",
+        "accent": "#762c19",
+        "onAccent": "#fdc57e"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#fdc57e",
+        "accent": "#b2b73e",
+        "onAccent": "#111314"
+      }
+    },
+    "324": {
+      "colors": [
+        "#ab2439",
+        "#a36aa5",
+        "#5a82b3",
+        "#b6bfc1"
+      ],
+      "light": {
+        "background": "#b6bfc1",
+        "text": "#931f31",
+        "accent": "#634165",
+        "onAccent": "#b6bfc1"
+      },
+      "dark": {
+        "background": "#ab2439",
+        "text": "#cbd2d3",
+        "accent": "#c5d3e4",
+        "onAccent": "#ab2439"
+      }
+    },
+    "325": {
+      "colors": [
+        "#112f2c",
+        "#da525d",
+        "#e2b540",
+        "#fbe6a0"
+      ],
+      "light": {
+        "background": "#fbe6a0",
+        "text": "#112f2c",
+        "accent": "#b1424b",
+        "onAccent": "#fbe6a0"
+      },
+      "dark": {
+        "background": "#112f2c",
+        "text": "#fbe6a0",
+        "accent": "#e2b540",
+        "onAccent": "#112f2c"
+      }
+    },
+    "326": {
+      "colors": [
+        "#f15a30",
+        "#87c540",
+        "#afd472",
+        "#f5ecc2"
+      ],
+      "light": {
+        "background": "#f5ecc2",
+        "text": "#b74424",
+        "accent": "#507426",
+        "onAccent": "#f5ecc2"
+      },
+      "dark": {
+        "background": "#30120a",
+        "text": "#f5ecc2",
+        "accent": "#afd472",
+        "onAccent": "#30120a"
+      }
+    },
+    "327": {
+      "colors": [
+        "#bb7125",
+        "#f37f94",
+        "#c0a9b3",
+        "#c2ae93"
+      ],
+      "light": {
+        "background": "#f3efe9",
+        "text": "#9b5e1f",
+        "accent": "#a35563",
+        "onAccent": "#f3efe9"
+      },
+      "dark": {
+        "background": "#251707",
+        "text": "#c2ae93",
+        "accent": "#c0a9b3",
+        "onAccent": "#251707"
+      }
+    },
+    "328": {
+      "colors": [
+        "#4b3317",
+        "#a84222",
+        "#00908a",
+        "#f68c50"
+      ],
+      "light": {
+        "background": "#fde8dc",
+        "text": "#4b3317",
+        "accent": "#a84222",
+        "onAccent": "#fde8dc"
+      },
+      "dark": {
+        "background": "#4b3317",
+        "text": "#f68c50",
+        "accent": "#4ab0ac",
+        "onAccent": "#4b3317"
+      }
+    },
+    "329": {
+      "colors": [
+        "#501345",
+        "#34454c",
+        "#c0a9b3",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#501345",
+        "accent": "#34454c",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#501345",
+        "text": "#fdbf68",
+        "accent": "#c0a9b3",
+        "onAccent": "#501345"
+      }
+    },
+    "330": {
+      "colors": [
+        "#099197",
+        "#97acc8",
+        "#c1c494",
+        "#bce4e5"
+      ],
+      "light": {
+        "background": "#bce4e5",
+        "text": "#076b70",
+        "accent": "#566272",
+        "onAccent": "#bce4e5"
+      },
+      "dark": {
+        "background": "#021d1e",
+        "text": "#bce4e5",
+        "accent": "#c1c494",
+        "onAccent": "#021d1e"
+      }
+    },
+    "331": {
+      "colors": [
+        "#1e0e3f",
+        "#4f4086",
+        "#c53c69",
+        "#9a72aa"
+      ],
+      "light": {
+        "background": "#ebe3ee",
+        "text": "#1e0e3f",
+        "accent": "#4f4086",
+        "onAccent": "#ebe3ee"
+      },
+      "dark": {
+        "background": "#1e0e3f",
+        "text": "#9a72aa",
+        "accent": "#ce5980",
+        "onAccent": "#1e0e3f"
+      }
+    },
+    "332": {
+      "colors": [
+        "#253122",
+        "#004f46",
+        "#cb2f43",
+        "#f58e84"
+      ],
+      "light": {
+        "background": "#fde8e6",
+        "text": "#253122",
+        "accent": "#004f46",
+        "onAccent": "#fde8e6"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#f58e84",
+        "accent": "#dd7683",
+        "onAccent": "#253122"
+      }
+    },
+    "333": {
+      "colors": [
+        "#006eb8",
+        "#ae5224",
+        "#96d1aa",
+        "#f8ed43"
+      ],
+      "light": {
+        "background": "#f8ed43",
+        "text": "#006cb4",
+        "accent": "#a74f23",
+        "onAccent": "#f8ed43"
+      },
+      "dark": {
+        "background": "#001625",
+        "text": "#f8ed43",
+        "accent": "#96d1aa",
+        "onAccent": "#001625"
+      }
+    },
+    "334": {
+      "colors": [
+        "#007190",
+        "#837e31",
+        "#afd472",
+        "#fdd4bd"
+      ],
+      "light": {
+        "background": "#fdd4bd",
+        "text": "#006986",
+        "accent": "#666226",
+        "onAccent": "#fdd4bd"
+      },
+      "dark": {
+        "background": "#00171d",
+        "text": "#fdd4bd",
+        "accent": "#afd472",
+        "onAccent": "#00171d"
+      }
+    },
+    "335": {
+      "colors": [
+        "#34454c",
+        "#82241f",
+        "#4f4086",
+        "#f99d1b"
+      ],
+      "light": {
+        "background": "#feebd1",
+        "text": "#34454c",
+        "accent": "#82241f",
+        "onAccent": "#feebd1"
+      },
+      "dark": {
+        "background": "#34454c",
+        "text": "#f99d1b",
+        "accent": "#b2abca",
+        "onAccent": "#34454c"
+      }
+    },
+    "336": {
+      "colors": [
+        "#793327",
+        "#42533e",
+        "#f37f94",
+        "#ffefae"
+      ],
+      "light": {
+        "background": "#ffefae",
+        "text": "#793327",
+        "accent": "#42533e",
+        "onAccent": "#ffefae"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#ffefae",
+        "accent": "#f69faf",
+        "onAccent": "#793327"
+      }
+    },
+    "337": {
+      "colors": [
+        "#111314",
+        "#713b4c",
+        "#6d4145",
+        "#ca92a8"
+      ],
+      "light": {
+        "background": "#f4e9ee",
+        "text": "#111314",
+        "accent": "#713b4c",
+        "onAccent": "#f4e9ee"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#ca92a8",
+        "accent": "#967679",
+        "onAccent": "#111314"
+      }
+    },
+    "338": {
+      "colors": [
+        "#004f46",
+        "#a62c37",
+        "#c0a9b3",
+        "#fcb315"
+      ],
+      "light": {
+        "background": "#fcb315",
+        "text": "#004f46",
+        "accent": "#922730",
+        "onAccent": "#fcb315"
+      },
+      "dark": {
+        "background": "#004f46",
+        "text": "#fcb315",
+        "accent": "#c3adb7",
+        "onAccent": "#004f46"
+      }
+    },
+    "339": {
+      "colors": [
+        "#40456a",
+        "#d96629",
+        "#d8a37b",
+        "#a5c8d1"
+      ],
+      "light": {
+        "background": "#a5c8d1",
+        "text": "#40456a",
+        "accent": "#803c18",
+        "onAccent": "#a5c8d1"
+      },
+      "dark": {
+        "background": "#40456a",
+        "text": "#a5c8d1",
+        "accent": "#dcac88",
+        "onAccent": "#40456a"
+      }
+    },
+    "340": {
+      "colors": [
+        "#111314",
+        "#f15a30",
+        "#00b49b",
+        "#b6bfc1"
+      ],
+      "light": {
+        "background": "#b6bfc1",
+        "text": "#111314",
+        "accent": "#85321a",
+        "onAccent": "#b6bfc1"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#b6bfc1",
+        "accent": "#00b49b",
+        "onAccent": "#111314"
+      }
+    },
+    "341": {
+      "colors": [
+        "#253122",
+        "#437742",
+        "#f48067",
+        "#a5c8d1"
+      ],
+      "light": {
+        "background": "#a5c8d1",
+        "text": "#253122",
+        "accent": "#325932",
+        "onAccent": "#a5c8d1"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#a5c8d1",
+        "accent": "#f48067",
+        "onAccent": "#253122"
+      }
+    },
+    "342": {
+      "colors": [
+        "#253122",
+        "#986f2d",
+        "#f8b6ba",
+        "#fdbf68"
+      ],
+      "light": {
+        "background": "#fdbf68",
+        "text": "#253122",
+        "accent": "#6d5020",
+        "onAccent": "#fdbf68"
+      },
+      "dark": {
+        "background": "#253122",
+        "text": "#fdbf68",
+        "accent": "#f8b6ba",
+        "onAccent": "#253122"
+      }
+    },
+    "343": {
+      "colors": [
+        "#064f6e",
+        "#635a3a",
+        "#ae5224",
+        "#ebd3a2"
+      ],
+      "light": {
+        "background": "#ebd3a2",
+        "text": "#064f6e",
+        "accent": "#635a3a",
+        "onAccent": "#ebd3a2"
+      },
+      "dark": {
+        "background": "#064f6e",
+        "text": "#ebd3a2",
+        "accent": "#dbb19c",
+        "onAccent": "#064f6e"
+      }
+    },
+    "344": {
+      "colors": [
+        "#111314",
+        "#1c4286",
+        "#a36aa5",
+        "#fdc57e"
+      ],
+      "light": {
+        "background": "#fdc57e",
+        "text": "#111314",
+        "accent": "#1c4286",
+        "onAccent": "#fdc57e"
+      },
+      "dark": {
+        "background": "#111314",
+        "text": "#fdc57e",
+        "accent": "#a36aa5",
+        "onAccent": "#111314"
+      }
+    },
+    "345": {
+      "colors": [
+        "#793327",
+        "#6450a1",
+        "#62c6bf",
+        "#bce4e5"
+      ],
+      "light": {
+        "background": "#bce4e5",
+        "text": "#793327",
+        "accent": "#6450a1",
+        "onAccent": "#bce4e5"
+      },
+      "dark": {
+        "background": "#793327",
+        "text": "#bce4e5",
+        "accent": "#64c7c0",
+        "onAccent": "#793327"
+      }
+    },
+    "346": {
+      "colors": [
+        "#b73f74",
+        "#6d7e77",
+        "#c7d14f",
+        "#b5decc"
+      ],
+      "light": {
+        "background": "#b5decc",
+        "text": "#9d3664",
+        "accent": "#525e59",
+        "onAccent": "#b5decc"
+      },
+      "dark": {
+        "background": "#250d17",
+        "text": "#b5decc",
+        "accent": "#c7d14f",
+        "onAccent": "#250d17"
+      }
+    },
+    "347": {
+      "colors": [
+        "#005b8d",
+        "#b984af",
+        "#a6a159",
+        "#00b49b"
+      ],
+      "light": {
+        "background": "#ccf0eb",
+        "text": "#005b8d",
+        "accent": "#825c7a",
+        "onAccent": "#ccf0eb"
+      },
+      "dark": {
+        "background": "#005b8d",
+        "text": "#85dbcf",
+        "accent": "#d0cda7",
+        "onAccent": "#005b8d"
+      }
+    },
+    "348": {
+      "colors": [
+        "#501345",
+        "#253122",
+        "#437742",
+        "#c1c494"
+      ],
+      "light": {
+        "background": "#c1c494",
+        "text": "#501345",
+        "accent": "#253122",
+        "onAccent": "#c1c494"
+      },
+      "dark": {
+        "background": "#501345",
+        "text": "#c1c494",
+        "accent": "#789d77",
+        "onAccent": "#501345"
+      }
+    }
+  }
+}

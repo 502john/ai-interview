@@ -1,17 +1,21 @@
 {
-  "schema": 1,
+  "schema": 2,
   "name": "timemap",
+  "long_name": "Time-based key-value store",
   "title": "TimeMap.get returns stale or phantom values",
-  "format": "seeded-problem",
+  "round": "existing-code",
+  "tasks": [
+    "bug-hunt"
+  ],
+  "size": "small",
+  "difficulty": "medium",
   "platform": "local",
   "profile": "default",
-  "round": 1,
-  "difficulty": "standard",
   "language": "python",
   "domain": "key-value-store",
   "problem_family": "LC 981 Time Based Key-Value Store",
   "task_id": "TM-9",
   "minutes": 45,
-  "history_puzzle": false,
+  "version": 1,
   "added": "2026-11-14"
 }

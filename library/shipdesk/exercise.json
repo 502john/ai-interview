@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "name": "shipdesk",
+  "long_name": "Parcel-tracking back office",
+  "title": "Four tickets on a parcel-tracking back office (pick two)",
+  "round": "existing-code",
+  "tasks": [
+    "bug-hunt"
+  ],
+  "size": "large",
+  "difficulty": "medium",
+  "platform": "local",
+  "profile": "default",
+  "language": "python",
+  "domain": "logistics",
+  "problem_family": "multi-ticket triage: carrier webhooks, tracking status, invoicing",
+  "task_id": "SHP-412/415/418/421",
+  "minutes": 50,
+  "version": 1,
+  "added": "2026-12-09"
+}
