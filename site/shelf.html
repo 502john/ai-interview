@@ -103,12 +103,24 @@ article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,20px)
 .intro{font-size:18px;margin:20px 0 0}
 article h2{font:700 20px/1.25 var(--serif);margin:120px 0 20px}
 .sub{color:var(--mute);margin:-8px 0 28px;max-width:62ch}
-.cmds{margin:0 0 40px;max-width:720px}
-.cmds div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px dotted var(--line)}
-.cmds div:last-child{border-bottom:1px dotted var(--line)}
-.cmds dt code{font-size:14px;white-space:nowrap}
-.cmds dd{margin:0;font-size:15px}
-@media(max-width:560px){.cmds div{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* What you type, and where it goes */
+.chat{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:14px 0;align-items:center;max-width:860px;margin:0 0 56px}
+.bubble{justify-self:end;margin:0;padding:10px 14px;border:1.5px solid var(--edge);border-radius:14px 14px 4px 14px;box-shadow:var(--drop);background:var(--bg)}
+.bubble code{font-size:14px}
+.wire{height:0;border-top:1.5px dashed var(--edge);margin:0 10px;position:relative}
+.wire::after{content:"";position:absolute;right:-2px;top:-5.5px;border:5px solid transparent;border-left:7px solid var(--edge);border-right:0}
+.dest{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.dest svg{flex:none;width:30px;height:30px;padding:4px;border:1.5px solid var(--edge);border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dest b{display:block;font:700 15px var(--serif)}
+.dest span{display:block;font-size:14px;color:var(--mute);line-height:1.45}
+.chat-split{grid-column:1/-1;margin:14px 0 0;padding-top:12px;border-top:1px dotted var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:600px){
+  .chat{grid-template-columns:minmax(0,1fr);gap:6px}
+  .bubble{justify-self:start}
+  .wire{width:0;height:22px;border-top:0;border-left:1.5px dashed var(--edge);margin:0 0 0 24px}
+  .wire::after{right:auto;top:auto;left:-6px;bottom:-2px;border:5px solid transparent;border-top:7px solid var(--edge);border-bottom:0}
+  .dest{padding:0 0 12px}
+}
 ol.steps{margin:0;padding-left:1.3em;display:grid;gap:12px}
 ol.steps li{padding-left:6px}
 ol.steps li::marker{font:600 15px var(--serif)}
@@ -434,6 +446,22 @@ ol.list .d{font-size:13px;color:var(--mute)}
     ['AI assistant', ['', 'Lists ambiguities, if you ask', 'Maps the code paths you point it at',
              'Writes the change you describe. You review every line', 'Drafts tests. You check what each one proves', '']],
   ];
+  // What you type, and where it goes: [message, icon, destination, what happens].
+  const ROUTES = [
+    ['AI: trace put(a) and show the list', 'ai', '[AI] assistant', 'Your coding agent. How it behaves is below.'],
+    ['Interviewer: can I assume ids are unique?', 'person', '[Interviewer]', 'Answers what you ask, nothing more. A plain message goes here too.'],
+    '-',
+    ['hint', 'bulb', 'Next hint', 'Logged, and it counts in the debrief.'],
+    ['pause · resume', 'clock', 'The clock', 'Stops and restarts.'],
+    ['END INTERVIEW', 'score', 'Debrief', 'Your score, the answer, then a short lesson.'],
+  ];
+  const ICONS = {
+    ai: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/>',
+    person: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/>',
+    bulb: '<path d="M9 17.5h6M10 20.5h4M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.8.6 1.3 1.5 1.3 2.6h4c0-1.1.5-2 1.3-2.6A5.5 5.5 0 0 0 12 3.5z"/>',
+    clock: '<circle cx="12" cy="12.5" r="8"/><path d="M12 8.5v4l2.5 2M9.5 2.5h5"/>',
+    score: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v2h6v-2M8.5 12l2.5 2.5 4.5-5"/>',
+  };
   const RUBRIC = [['Specification and invariants', 20], ['Navigation and diagnosis', 20], ['Solution judgment and scope', 20],
     ['AI prompting and verification', 15], ['Testing and proof', 15], ['Communication and ownership', 10]];
 
@@ -447,14 +475,13 @@ ol.list .d{font-size:13px;color:var(--mute)}
       <p class="intro">Explore practice exercises with Claude Code as your AI interviewer.</p>
 
       <h2 id="how">How a round runs</h2>
-      <p class="sub">A text-based simulation, about 45 minutes. One Claude session plays two roles, your interviewer and your AI assistant, and labels every reply <b>[Interviewer]</b> or <b>[AI]</b>.</p>
-      <dl class="cmds">
-        <div><dt><code>AI: …</code></dt><dd>Use the AI assistant, as you would your coding agent in the real round. Tool requests without it still go to the AI and are noted, since prompting is graded.</dd></div>
-        <div><dt><code>Interviewer: …</code></dt><dd>Talk to Claude acting as your interviewer: ask questions, explain your thinking. A plain message goes here too.</dd></div>
-        <div><dt><code>hint</code></dt><dd>Get the next hint. Hints are logged and count in the debrief.</dd></div>
-        <div><dt><code>pause</code> · <code>resume</code></dt><dd>Stop and restart the clock.</dd></div>
-        <div><dt><code>END INTERVIEW</code></dt><dd>Stop, get your score, see the answer, then a short lesson.</dd></div>
-      </dl>
+      <p class="sub">A text-based simulation, about 45 minutes. One Claude session plays both roles, and every reply says who's talking.</p>
+      <div class="chat">${ROUTES.map(r => r === '-' ? '<p class="chat-split">Controls</p>' : `
+        <p class="bubble"><code>${r[0]}</code></p>
+        <span class="wire" aria-hidden="true"></span>
+        <div class="dest"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[r[1]]}</svg>
+          <div><b>${r[2]}</b><span>${r[3]}</span></div></div>`).join('')}
+      </div>
       <div class="scroll"><div class="lanes" style="--n:${STAGES.length}">
         <div class="corner"></div>
         ${STAGES.map((st, i) => `<div class="stage"><span>${i + 1}</span>${st}</div>`).join('')}
