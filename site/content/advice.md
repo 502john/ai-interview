@@ -1,4 +1,7 @@
-- **Use the AI normally.** There's no need to hold back. Give it clear, confident instructions, then check what it gives you.
+- **Use the AI fully.** There's no need to hold back. Give it clear, confident instructions: trace the code, summarize the acceptance criteria, draw a diagram, build a table, draft the tests.
+- **Own what it writes.** Walk through every test it drafts and every line it changes before you rely on them.
+- **Do some code archaeology.** Code often looks odd for a reason. Check the acceptance criteria and any docs before you change it.
+- **Fix it upstream.** AI fixes tend to patch the symptom where it shows up. Find where the wrong value starts and fix it there.
 - **When you don't understand something,** walk through a concrete case with the interviewer.
 - **Explain as if you were tutoring the interviewer.** Give your process a simple story they can follow.
 - **In a large codebase,** keep a `NOTES.md` that you write yourself, and add context to it as you go.
