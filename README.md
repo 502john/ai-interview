@@ -1,5 +1,7 @@
 # AI-assisted coding interview practice
 
+**Browse the exercises: [502john.github.io/ai-interview](https://502john.github.io/ai-interview/)**
+
 Mock interviews for AI-assisted coding rounds, run by Claude Code inside real, runnable repos.
 Claude plays the interviewer and, when you ask, the in-interview AI assistant. You investigate the
 code, clarify the task, reproduce bugs, make a narrow change and prove it with tests. Then you
@@ -22,7 +24,7 @@ practice scores don't predict hiring outcomes.
 
 Requirements: Claude Code, Python 3.10+, git.
 
-To browse the library as a page: `python3 -I tools/catalog.py site && open _site/index.html`.
+The library is online at [502john.github.io/ai-interview](https://502john.github.io/ai-interview/). To build it locally: `python3 -I tools/catalog.py site && open _site/index.html`.
 
 ## Layout
 
