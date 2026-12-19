@@ -3,7 +3,7 @@
     python3 -I tools/publish_exercise.py <name> [--force]
 
 Reads   me/exercises/<name>/  (git repo; only `main` is published, never attempt branches)
-        me/keys/<name>/       (interviewer_notes.md, hidden/, exercise.json, key.json)
+        me/keys/<name>/       (interviewer_notes.md, hidden/, exercise.json, key.json, handout/)
 Writes  library/<name>/repo.bundle   git bundle of main
         library/<name>/TICKET.md     if the ticket is git-excluded rather than committed
         library/<name>/tickets/      likewise, for multi-ticket rounds (one file per ticket)
@@ -29,9 +29,10 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_PARTS = {"__pycache__", ".pytest_cache", ".DS_Store"}
+SKIP_PARTS = {"__pycache__", ".pytest_cache", ".DS_Store", "handout"}
 SKIP_SUFFIXES = {".zip", ".pyc"}
 HEADER_KEYS = re.compile(r"^(Milestones|Format|Repo|Recommended|Files|Ticket|Hidden|Verified|Skip|Oracle|In these notes)\b")
+ATTEMPT_STATE = re.compile(r"\b(?:\w+ sitting|on your branch|attempt_\d+|(?:is|are) (?:done|fixed) and|tickets? remain(?:s|ing)?)\b", re.I)
 STATUS_TEMPLATE = "Status: not yet run (library copy). Update this line when an attempt starts or ends."
 MILESTONES_TEMPLATE = "Milestones: start · repro · first hypothesis · root cause named · first fix · hidden green"
 
@@ -39,9 +40,10 @@ MILESTONES_TEMPLATE = "Milestones: start · repro · first hypothesis · root ca
 def milestone_labels(line: str) -> str:
     """Keep the exercise's milestone names, drop the times and remarks recorded during a run."""
     labels = []
-    for part in line.split(":", 1)[1].split("·"):
-        label = re.split(r"\s+(?:\d{1,2}:\d{2}|\(|-(?:\s|$))|\s*;", part.strip(), maxsplit=1)[0].strip(" -")
-        if label:
+    for part in re.split(r"\s*[·/]\s*", line.split(":", 1)[1]):
+        label = re.split(r"\s+(?:@|~?\d{1,2}:\d{2}|\(|-(?:\s|$))|\s*;", part.strip(), maxsplit=1)[0].strip(" -")
+        label = re.sub(r"^\(fill in\)\s*|\s+(?:none|n/a|skipped|not attempted)$", "", label, flags=re.I)
+        if re.match(r"[A-Za-z]", label):  # drop leftovers such as "51)"
             labels.append(label)
     return "Milestones: " + " · ".join(labels) if labels else MILESTONES_TEMPLATE
 
@@ -148,15 +150,19 @@ def main() -> int:
         except UnicodeDecodeError:
             continue
         problems += [f"repo {path}: {leak}" for leak in leaks(text, ids)]
-    # Hand-outs kept out of git: TICKET.md (one ticket) or tickets/ (one file per ticket).
-    tracked = set(git(repo, "ls-files", "TICKET.md", "tickets").splitlines())
+    # Hand-outs (TICKET.md, or tickets/ with one file per ticket) come only from the canonical copy in
+    # me/keys/<name>/handout/, written once at build time. Never from the exercise folder: a run or a
+    # retry may have rewritten the copy there.
+    canon = key / "handout"
     handouts: dict[str, str] = {}
-    candidates = [repo / "TICKET.md"] + sorted((repo / "tickets").rglob("*") if (repo / "tickets").is_dir() else [])
-    for path in candidates:
-        rel = path.relative_to(repo).as_posix()
-        if path.is_file() and rel not in tracked:
-            handouts[rel] = path.read_text()
-            problems += [f"{rel}: {leak}" for leak in leaks(handouts[rel], ids)]
+    if not canon.is_dir() or not any(canon.rglob("*.md")):
+        problems.append(f"no canonical hand-out in me/keys/{name}/handout/ (TICKET.md or tickets/)")
+    for path in sorted(canon.rglob("*.md")) if canon.is_dir() else []:
+        rel = path.relative_to(canon).as_posix()
+        handouts[rel] = path.read_text()
+        problems += [f"handout {rel}: {leak}" for leak in leaks(handouts[rel], ids)]
+        for m in ATTEMPT_STATE.finditer(handouts[rel]):
+            problems.append(f"handout {rel}: describes a practice attempt ({m.group(0)!r}); fix the canonical hand-out")
 
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:

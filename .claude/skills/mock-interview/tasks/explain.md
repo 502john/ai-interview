@@ -16,7 +16,7 @@ Understanding shown early is also what makes the later debugging credible.
 ## Handed out
 - Phase 1: the README (what the class does, its API) and the commands. Don't hand out `TICKET.md`.
   The opening ask is: "Walk me through how this works. Use a concrete example."
-- Phase 2: the interviewer reveals the symptom by copying `TICKET.md` from the key into the repo
+- Phase 2: the interviewer reveals the symptom by copying `TICKET.md` from `me/keys/<name>/handout/` into the repo
   (git-excluded), or by stating it in one or two sentences.
 
 ## Phase 1: walkthrough (about 15 of 45 minutes)
@@ -50,8 +50,8 @@ failing test per criterion. A strong candidate ties each bug back to an invarian
 phase 1 ("this breaks 'the head is most recent'").
 
 ## Building
-- Build exactly as a small `bug-hunt` (`tasks/bug-hunt.md`), but keep `TICKET.md` in the key
-  (`me/keys/<name>/TICKET.md`), not in the repo.
+- Build exactly as a small `bug-hunt` (`tasks/bug-hunt.md`), but keep `TICKET.md` only in the
+  key (`me/keys/<name>/handout/TICKET.md`), not in the repo.
 - Add a `## Walkthrough` section to the notes:
   - the explanation points a convincing walkthrough hits, per structure
   - 3-4 "why" probes and 2 "what if" probes

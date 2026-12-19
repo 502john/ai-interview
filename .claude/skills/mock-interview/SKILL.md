@@ -46,9 +46,11 @@ candidate would see before the debrief.
   `sh tools/install_exercise.sh <name>`, then *Running*.
 - **Run**: the exercise is in `me/exercises/` → *Running*.
 - **Retry**: cut the next `attempt_N` from `main` (`git -C me/exercises/<name> switch -c attempt_<N> main`),
-  then run. If the candidate has already seen the answer, say so and treat it as an implementation
-  drill (`"drill": true` in its session line). For an `explain` exercise, remove `TICKET.md` from
-  the repo before phase 1: git-excluded files survive the branch switch.
+  then run. Restore the hand-out from `me/keys/<name>/handout/` first: git-excluded files survive the
+  branch switch, and a brief adapted for a later sitting must never replace the canonical copy. If
+  the candidate has already seen the answer, say so and treat it as an implementation drill
+  (`"drill": true` in its session line). For an `explain` exercise, remove `TICKET.md` from the repo
+  before phase 1.
 - **Wrap-up**: "END INTERVIEW", "show me the answer", "coach me", "hint" mid-run → sections below.
 - **Publish**: "add it to the library", "make it shareable" → *Publishing*.
 - **Catalog**: "what have I done", "what's left" → `python3 -I tools/catalog.py list` / `suggest`.
@@ -67,9 +69,11 @@ candidate would see before the debrief.
    make the bug harder to *reach*, not the repo bigger. See the profile.
 4. **Build the repo** in `me/exercises/<name>/` with its own git repo. Use a repo-local fictional identity
    (`git -c user.name=... -c user.email=...@example.com`), believable `GIT_AUTHOR_DATE`/`GIT_COMMITTER_DATE`,
-   and end commit messages with the session's attribution trailer. Git-exclude the hand-out (`TICKET.md`, or
-   `tickets/` for a multi-ticket round: one file per ticket, see `tasks/bug-hunt.md`) unless the
-   platform says to commit it. Create `.venv` and confirm the existing tests pass.
+   and end commit messages with the session's attribution trailer. Write the hand-out (`TICKET.md`, or
+   `tickets/` for a multi-ticket round: one file per ticket, see `tasks/bug-hunt.md`) once, to
+   `me/keys/<name>/handout/`. That is the canonical copy: never edit it during a run. Copy it into the
+   repo and git-exclude it there unless the platform says to commit it. Create `.venv` and confirm
+   the existing tests pass.
 5. **Hidden acceptance suite** in `me/keys/<name>/hidden/`. One check per acceptance criterion plus
    the traps. Verify it fails on the buggy code, and passes on the reference fix *and* on any other
    legitimately correct fix. It must fail on the tempting wrong fixes. Snapshot values in
@@ -207,7 +211,7 @@ skip the summary and say you skipped it.
 ## Publishing an exercise
 
 To share an exercise the user built: `python3 -I tools/publish_exercise.py <name>`. Then run
-`python3 -I tools/catalog.py index` and commit `library/`. The script bundles `main` only and
-removes personal run data from the notes. It refuses to publish if absolute paths remain.
+`python3 -I tools/catalog.py index` and commit `library/`. The script bundles `main` only, takes the
+hand-out only from `me/keys/<name>/handout/`, and removes personal run data from the notes. It refuses to publish if absolute paths remain.
 Before committing, read the sanitized `interviewer_notes.md` inside the tarball for anything
 personal the script can't spot (names, scores in prose).

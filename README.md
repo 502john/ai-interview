@@ -57,7 +57,7 @@ exists and build something new:
 
 - **Spoiler-free fields:** `library/<name>/exercise.json` has a short `name` and a `long_name`,
   the round (`existing-code`, `new-code`, `system-design`), its tasks (one or more), size
-  (`small`, `large`), difficulty (`intro` to `hard`), domain, problem family, ticket and `version`.
+  (`small`, `large`), difficulty (`easy`, `medium`, `hard`), domain, problem family, ticket and `version`.
 - **Spoiler fields:** bug classes and traits are kept inside each answer key (`key.json`).
 - **Vocabulary:** `genres.json` defines every allowed value. Tasks and platforms are simply
   the file names in `tasks/` and `platforms/`.

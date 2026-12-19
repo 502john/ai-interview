@@ -11,8 +11,7 @@
     "large": "a bigger codebase with real boundaries and distractors, usually several tickets"
   },
   "difficulty": {
-    "intro": "few-line bugs, reproduction commands in the ticket, single commit",
-    "easy": "one root cause, direct symptom, few moving parts",
+    "easy": "one root cause, direct symptom, few moving parts; may give reproduction commands in the ticket",
     "medium": "2-3 bugs, at least one not shown by the ticket repro",
     "hard": "bug is hard to reach: indirect symptom, masking, data-dependent, or found only from an acceptance-criterion clue"
   },

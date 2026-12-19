@@ -24,8 +24,10 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime
+import subprocess
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,6 +45,8 @@ SESSION_REQUIRED = {"schema", "at", "exercise", "version", "attempt", "drill", "
                     "score", "rubric", "minutes", "hints", "hidden", "fix", "explained_back", "transcript"}
 AT = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}([+-]\d{2}:\d{2})?)?$")
 HIDDEN = re.compile(r"^\d+/\d+")
+# Same rule as publish_exercise.py: hand-outs must be the original, not a retry's rewrite.
+ATTEMPT_STATE = re.compile(r"\b(?:\w+ sitting|on your branch|attempt_\d+|(?:is|are) (?:done|fixed) and|tickets? remain(?:s|ing)?)\b", re.I)
 RUBRIC_LINE = re.compile(r"^([A-Z][^.]*?) \.{2,} ?(\d+)")
 
 
@@ -122,6 +126,10 @@ def check_exercise(ex: dict, g: dict) -> list[str]:
     if (ME / "keys" / name / "key.json").exists():
         keys.append(("local key", load(ME / "keys" / name / "key.json")))
     if ex.get("_source") == "library":
+        for f in [LIBRARY / name / "TICKET.md", *sorted((LIBRARY / name / "tickets").glob("*.md"))]:
+            if f.is_file():
+                for m in ATTEMPT_STATE.finditer(f.read_text()):
+                    problems.append(f"{name}: {f.relative_to(LIBRARY)} describes a practice attempt ({m.group(0)!r})")
         packed = packed_key(name)
         if packed is None:
             problems.append(f"{name}: library key.tar.gz is missing or has no key.json")
@@ -258,16 +266,16 @@ def index() -> None:
     print(f"wrote library/README.md ({len(rows)} exercises)")
 
 
-def handout(e: dict) -> str | None:
-    """The ticket text a candidate gets at the start: TICKET.md, or tickets/ (brief first). None for explain."""
+def handout(e: dict) -> list | None:
+    """The hand-out as [[file name, text], ...]: TICKET.md, or each file in tickets/ (brief first). None for explain."""
     if "explain" in e["tasks"]:  # an explain round starts with no ticket
         return None
     base = LIBRARY / e["name"]
     if (base / "TICKET.md").exists():
-        return (base / "TICKET.md").read_text()
+        return [["TICKET.md", (base / "TICKET.md").read_text()]]
     if (base / "tickets").is_dir():
         files = sorted((base / "tickets").glob("*.md"), key=lambda f: (f.name != "README.md", f.name))
-        return "\n\n".join(f.read_text() for f in files) or None
+        return [[f"tickets/{f.name}", f.read_text()] for f in files] or None
     return None
 
 
@@ -281,6 +289,18 @@ def themes() -> dict | None:
     return {"credits": w["credits"], "names": w["names"],
             "palettes": [[pid, p["colors"], [p["light"][k] for k in keys], [p["dark"][k] for k in keys]]
                          for pid, p in w["palettes"].items()]}
+
+
+def readme(name: str) -> str | None:
+    """README.md from the published repo's main branch (it's part of the hand-out), or None."""
+    bundle = LIBRARY / name / "repo.bundle"
+    if not bundle.exists():
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        if subprocess.run(["git", "clone", "-q", "--bare", str(bundle), tmp], capture_output=True).returncode:
+            return None
+        shown = subprocess.run(["git", "--git-dir", tmp, "show", "main:README.md"], capture_output=True)
+        return shown.stdout.decode(errors="replace") if shown.returncode == 0 else None
 
 
 def public(rows: list[dict]) -> list[dict]:
@@ -300,7 +320,7 @@ def site(out: Path, demo: int = 0) -> None:
     for e in exercises():
         if e["_source"] != "library":
             continue
-        rows.append({k: v for k, v in e.items() if not k.startswith("_")} | {"ticket": handout(e)})
+        rows.append({k: v for k, v in e.items() if not k.startswith("_")} | {"ticket": handout(e), "readme": readme(e["name"])})
     domains = ["payments", "auth", "inventory", "scheduling", "messaging", "analytics"]
     for i in range(demo):  # layout testing only: never deploy a --demo build
         rows.append({"name": f"demo-{i + 1:02d}", "long_name": f"Sample exercise {i + 1}",
@@ -313,9 +333,14 @@ def site(out: Path, demo: int = 0) -> None:
     data = {"rounds": g["rounds"], "sizes": g["sizes"], "difficulty": list(g["difficulty"]),
             "tasks": tasks, "exercises": rows, "notes": notes, "themes": themes()}
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text((ROOT / "site/shelf.html").read_text().replace("/*DATA*/null", json.dumps(data).replace("</", "<\\/")))
+    # Inline the sprites so they inherit the page's colour scheme and palette.
+    template = re.sub(r"<!-- ((?:advice/)?[a-z-]+\.svg) -->",
+                      lambda m: (ROOT / "site" / m[1]).read_text(),
+                      (ROOT / "site/shelf.html").read_text())
+    out.write_text(template.replace("/*DATA*/null", json.dumps(data).replace("</", "<\\/")))
     if not demo:  # the public catalog other tools can fetch next to the page
-        (out.parent / "catalog.json").write_text(json.dumps({"schema": 2, "exercises": public(rows)}, indent=2) + "\n")
+        lean = [{k: v for k, v in r.items() if k not in ("ticket", "readme")} for r in public(rows)]
+        (out.parent / "catalog.json").write_text(json.dumps({"schema": 2, "exercises": lean}, indent=2) + "\n")
     print(f"wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({len(rows)} exercises)")
 
 

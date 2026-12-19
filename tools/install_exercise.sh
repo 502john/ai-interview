@@ -34,12 +34,15 @@ else
   cp "$L/exercise.json" "$K/exercise.json"
 fi
 
-# Hand-outs stay out of git. An explain round starts with no ticket: it waits in the key until phase 2.
-if grep -q '"explain"' "$L/exercise.json"; then
-  if [ -f "$L/TICKET.md" ]; then cp "$L/TICKET.md" "$K/TICKET.md"; fi
-else
-  if [ -f "$L/TICKET.md" ]; then cp "$L/TICKET.md" "$E/TICKET.md"; echo "TICKET.md" >> "$E/.git/info/exclude"; fi
-  if [ -d "$L/tickets" ]; then cp -R "$L/tickets" "$E/tickets"; echo "tickets/" >> "$E/.git/info/exclude"; fi
+# The canonical hand-out lives in the key folder and is never edited during a run; retries restore from it.
+mkdir -p "$K/handout"
+if [ -f "$L/TICKET.md" ] && [ ! -f "$K/handout/TICKET.md" ]; then cp "$L/TICKET.md" "$K/handout/TICKET.md"; fi
+if [ -d "$L/tickets" ] && [ ! -d "$K/handout/tickets" ]; then cp -R "$L/tickets" "$K/handout/tickets"; fi
+
+# The candidate's copy stays out of git. An explain round starts with no ticket: it waits in the key until phase 2.
+if ! grep -q '"explain"' "$L/exercise.json"; then
+  if [ -f "$K/handout/TICKET.md" ]; then cp "$K/handout/TICKET.md" "$E/TICKET.md"; echo "TICKET.md" >> "$E/.git/info/exclude"; fi
+  if [ -d "$K/handout/tickets" ]; then cp -R "$K/handout/tickets" "$E/tickets"; echo "tickets/" >> "$E/.git/info/exclude"; fi
 fi
 
 python3 -m venv "$E/.venv"

@@ -7,7 +7,8 @@ Install one with `sh tools/install_exercise.sh <name>`, or ask Claude to run it.
 
 | Exercise | Name | Round | Tasks | Size | Difficulty | Domain | Ticket |
 |---|---|---|---|---|---|---|---|
-| `alertdesk` | Watchlist alerts | existing-code | bug-hunt | small | intro | alerts | ALR-23: Users receive alerts they never set; an alert never fired |
+| `shipdesk` | Parcel-tracking back office | existing-code | bug-hunt | large | medium | logistics | SHP-412/415/418/421: Four tickets on a parcel-tracking back office (pick two) |
+| `alertdesk` | Watchlist alerts | existing-code | bug-hunt | small | easy | alerts | ALR-23: Users receive alerts they never set; an alert never fired |
 | `fxblotter` | FX end-of-day summary | existing-code | bug-hunt | small | easy | fx | BLT-64: EOD summary disagrees with the PB statement |
 | `blockalloc` | Block trade allocation | existing-code | bug-hunt | small | medium | trading | ALC-212: Partial fills allocate shares we never bought |
 | `lrucache` | LRU cache | existing-code | bug-hunt | small | medium | caching | CACHE-12: LRUCache drops keys it shouldn't and misses keys it has |

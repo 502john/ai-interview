@@ -4,15 +4,20 @@
 product requirement and an almost empty file, and its artifact is the **spec**: a concrete
 example, the data model, the operations, pseudocode and complexity.
 
-**Usually paired with `productionize`** (`"tasks": ["spec-driven", "productionize"]`): one problem
-in one round, where part 2 hands over code for the candidate's design and they make it
-launch-ready (see `productionize.md`). Alone, the whole round is the spec.
+**Part 2 varies.** One problem in one round, and what follows the spec depends on the round:
+- **Build it yourself** (`"tasks": ["spec-driven", "implement"]`): the candidate implements their
+  own spec, a feature or a LeetCode-style problem, with tests. Write `tasks/implement.md` when the
+  first such exercise is built.
+- **The AI builds it, then productionize** (`"tasks": ["spec-driven", "productionize"]`): code for
+  the candidate's design is handed over (or the AI writes it from their spec) and they make it
+  launch-ready. See `productionize.md`.
+- **Spec only** (`"tasks": ["spec-driven"]`): the whole round is the spec.
 
 **Use when:** the user asks for "spec first", "spec-driven", "design", "data modeling", "empty
 file" or "ambiguous requirements".
 
-**Why it exists:** some rounds hand over no code to debug. The candidate has to turn vague
-requirements into a data model and leave an artifact that shows they understand the problem.
+**Why it exists:** some rounds hand over no code to debug. The candidate has to turn requirements
+written in plain English, often with gaps, into a data model and leave an artifact that shows they understand the problem.
 Jumping straight to code, or leaving behind notes that read like scattered pseudocode, fails
 even when the communication is good. Strong candidates ask about the ambiguities, work
 examples, define the data model and functions early, write pseudocode, discuss complexity, and

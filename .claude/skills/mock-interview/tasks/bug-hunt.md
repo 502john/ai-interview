@@ -39,8 +39,7 @@ the platform says to commit it, so it stays out of `git diff main` and the attem
   history in a 45-minute round. Asked "when did it start?", the answer is "always, since 1.0".
   (fxblotter and pxhist predate this and have a regression commit; `git log -p` there is fair game,
   but never point the candidate at it.)
-- **intro:** few-line bugs, with reproduction commands in the ticket.
-- **Easier levers:** reproduction commands in the ticket, one root cause, fewer moving parts.
+- **Easier levers:** reproduction commands in the ticket, one root cause, few-line bugs, fewer moving parts.
 - **Harder levers:** masking (fixing bug 1 alone changes how bug 2 shows), data-dependent
   triggers (repeats, ties, long gaps), symptoms far from the cause, concurrency, two interacting
   defects.
