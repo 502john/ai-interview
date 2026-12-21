@@ -307,6 +307,31 @@ def public(rows: list[dict]) -> list[dict]:
     return [{k: v for k, v in e.items() if not k.startswith("_")} for e in rows]
 
 
+SITE_URL = "https://502john.github.io/ai-interview/"
+REPO_URL = "https://github.com/502john/ai-interview"
+
+
+def llms_txt(rows: list) -> str:
+    """A plain-text summary for LLMs and crawlers: the page itself is built in JavaScript. No spoilers, only public metadata."""
+    lines = [
+        "# AI-assisted coding interview practice", "",
+        "> Mock interviews for AI-assisted coding rounds, run by Claude Code inside real, runnable repos. "
+        "Claude plays the interviewer and, when asked, the in-interview AI assistant. The exercises are invented for practice "
+        "and are not any company's real interview questions.", "",
+        "## Get started", "",
+        f"- [Repository and README]({REPO_URL}): clone it and open it in Claude Code. Requires Claude Code, Python 3.10+ and git.",
+        f"- [Library page]({SITE_URL}): browse exercises and read each ticket.",
+        f"- [What is an AI interview?]({SITE_URL}#what): the round, its types and what interviewers judge.",
+        f"- [Documentation]({SITE_URL}#docs): what to type, the AI assistant's rules and scoring.",
+        f"- [Machine-readable catalog]({SITE_URL}catalog.json): every exercise's public metadata as JSON.", "",
+        f"## Exercises ({len(rows)})", "",
+    ]
+    for r in rows:
+        lines.append(f"- [{r['long_name']}]({SITE_URL}#{r['name']}): {r['difficulty']}, {r['size']}, {', '.join(r['tasks'])}. "
+                     f"{r['task_id']}: {r['title']}. Run with `/mock-interview run {r['name']}`.")
+    return "\n".join(lines) + "\n"
+
+
 def site(out: Path, demo: int = 0) -> None:
     """Fill site/shelf.html with published exercises only: their metadata and ticket, never keys or me/."""
     g = genres()
@@ -341,6 +366,7 @@ def site(out: Path, demo: int = 0) -> None:
     if not demo:  # the public catalog other tools can fetch next to the page
         lean = [{k: v for k, v in r.items() if k not in ("ticket", "readme")} for r in public(rows)]
         (out.parent / "catalog.json").write_text(json.dumps({"schema": 2, "exercises": lean}, indent=2) + "\n")
+        (out.parent / "llms.txt").write_text(llms_txt(public(rows)), encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({len(rows)} exercises)")
 
 
