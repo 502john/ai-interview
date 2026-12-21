@@ -293,9 +293,9 @@ ol.list .d{font-size:13px;color:var(--mute)}
 }
 /* The ticket: a separate sheet handed to the candidate, not page text */
 .doc{margin-top:44px;border:1.5px solid var(--edge);border-radius:8px;box-shadow:var(--drop);background:var(--soft)}
-.doc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 24px;border-bottom:1.5px dashed var(--edge)}
-.doc-head b{font:700 15px var(--serif)}
-.doc-head span{font:13px var(--mono);color:var(--mute)}
+.doc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:12px 24px;border-bottom:1.5px dashed var(--edge)}
+.doc-head b{font:700 15px var(--serif);min-width:0;overflow-wrap:anywhere}
+.doc-head span{font:13px var(--mono);color:var(--mute);min-width:0;overflow-wrap:anywhere}
 .doc .md{margin:0;padding:24px 24px 8px}
 .readme-btn{display:inline-block;margin-top:28px;font:13px var(--mono);color:var(--mute);padding:6px 2px}
 .readme-btn:hover,.readme-btn[aria-expanded=true]{color:var(--ink)}
