@@ -10,9 +10,30 @@ get a scored debrief and a short teaching recap.
 The exercises are invented for practice. They aren't any company's real interview questions, and
 practice scores don't predict hiring outcomes.
 
+## Setup
+
+You need three things: **Claude Code**, **Python 3.11+** and **git**.
+
+1. **Install the tools.**
+   - Claude Code: the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
+     or the [CLI](https://code.claude.com/docs/en/setup).
+   - macOS and Linux: Python and git are usually there already. Check with `python3 --version` and `git --version`.
+   - Windows: install [Git for Windows](https://git-scm.com/download/win) (Claude Code uses its Git Bash)
+     and Python from [python.org](https://www.python.org/downloads/), ticking **"Add python.exe to PATH"**.
+     Check with `py --version` and `git --version`.
+2. **Get the repo and open the folder.** Claude needs to run commands inside it.
+   ```sh
+   git clone https://github.com/502john/ai-interview.git
+   cd ai-interview
+   code .        # VS Code; or run `claude` here for the CLI
+   ```
+   In VS Code, open the Claude Code panel *from this folder*, not from another project.
+3. **Say hi.** Type "I'm new, what do I do?". Claude checks your setup, shows a short welcome and
+   points you to [What is an AI interview?](https://502john.github.io/ai-interview/#what).
+
 ## Quick start
 
-1. Clone this repo and open it in Claude Code.
+1. Open the repo in Claude Code (see *Setup*).
 2. Pick one:
    - **Use a library exercise:** say "run lrucache" (see [library/README.md](library/README.md)).
      Claude installs it into `me/` and starts the clock.
@@ -21,8 +42,6 @@ practice scores don't predict hiring outcomes.
      and type `/mock-interview run <name>`.
 3. During the interview, prefix requests to the assistant with `AI:`. You can also say "hint",
    "pause", or "END INTERVIEW".
-
-Requirements: Claude Code, Python 3.10+, git.
 
 The library is online at [502john.github.io/ai-interview](https://502john.github.io/ai-interview/). To build it locally: `python3 -I tools/catalog.py site && open _site/index.html`.
 
@@ -39,7 +58,7 @@ The library is online at [502john.github.io/ai-interview](https://502john.github
 library/<name>/     shareable exercises: repo.bundle, TICKET.md or tickets/, exercise.json, key.tar.gz
 site/               the library page (shelf.html), its notes (content/) and colour palettes
 .github/            CI: runs tools/verify.sh on every pull request
-tools/              install_exercise.sh, publish_exercise.py, catalog.py, export_transcript.py, verify.sh
+tools/              install_exercise.py, publish_exercise.py, catalog.py, export_transcript.py, verify.sh
 me/                 YOUR practice space, gitignored: exercises, answer keys, progress, transcripts
 ```
 

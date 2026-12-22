@@ -1,6 +1,6 @@
 ---
 name: mock-interview
-description: Build, run, retry, and debrief AI-assisted mock coding interviews in this workspace (tasks in tasks/: bug-hunt, spec-driven, productionize, explain, and any added later). Use this whenever the user wants to start or continue a mock interview, asks for a new practice question/exercise/ticket ("make me a new question", "something I haven't done", "slightly easier/harder", "small/large", "round 1/2"), wants to install or run a library exercise (lrucache, throttle, ...), retry an attempt, get hints, end the interview, see the answer, get coached or debriefed, publish an exercise to the library, or export an interview transcript — even if they don't say "skill" or "mock interview" explicitly.
+description: Build, run, retry, and debrief AI-assisted mock coding interviews in this workspace (tasks in tasks/: bug-hunt, spec-driven, productionize, explain, and any added later). Use this whenever the user wants to start or continue a mock interview, asks for a new practice question/exercise/ticket ("make me a new question", "something I haven't done", "slightly easier/harder", "small/large", "round 1/2"), wants to install or run a library exercise (lrucache, throttle, ...), retry an attempt, get hints, end the interview, see the answer, get coached or debriefed, publish an exercise to the library, export an interview transcript, or is new here and asks what to do or how this works — even if they don't say "skill" or "mock interview" explicitly.
 ---
 
 # Mock interview runner
@@ -21,6 +21,40 @@ repo. The user is the candidate.
 Where these disagree: the task files win on what the task is, interviewer.md wins on
 behaviour, and this file wins on files, branches and logistics.
 
+## First run
+
+A user is new when `me/` doesn't exist yet (a fresh clone), or when they ask what to do or how
+this works. Before doing anything else for them:
+
+1. **Check the tools quietly.** Run `git --version`, then find a Python 3.11+: try `python3`, then
+   `python`, then `py -3` (on Windows, `python3` is often a Microsoft Store stub). Use the first that
+   works for the rest of the session. If git or Python is missing, say exactly what to install
+   (Windows: Python from python.org with "Add python.exe to PATH" ticked, and Git for Windows),
+   then stop.
+2. **Show the welcome card,** once, as a quote block, close to this:
+
+   > **👋 Welcome to mock AI interviews**
+   >
+   > New here? Read **What is an AI interview?** first (3 minutes):
+   > https://502john.github.io/ai-interview/#what
+   >
+   > - I play your interviewer. Start a message with `AI:` when you want coding help.
+   > - Type `hint` or `pause` any time, and `END INTERVIEW` for your score and feedback.
+   > - Your work stays on your machine in `me/`.
+   >
+   > A good first exercise: `alertdesk` or `fxblotter` (easy). Say "run alertdesk" when you're ready.
+
+   Swap in the tool check's result if setup needs attention. Keep it this short.
+3. **Then do what they asked,** if they asked for something. The card is a greeting, not a gate.
+
+## Platform notes
+
+On **Windows**, Claude Code runs commands through Git Bash:
+- Wherever this skill or the tools say `python3`, use the Python found in *First run* (usually `py`).
+- A venv's interpreter is `.venv/Scripts/python.exe`, not `.venv/bin/python`. Tickets, notes and
+  hidden-suite commands written with `.venv/bin/...` mean that path: translate commands when you
+  show them to the candidate, and never edit the hand-out to do it.
+
 ## Layout: shareable vs personal
 
 Everything except `me/` is shareable and committed. `me/` is the user's own and gitignored.
@@ -29,7 +63,7 @@ Everything except `me/` is shareable and committed. `me/` is the user's own and 
 |---|---|---|
 | `.claude/skills/mock-interview/` | this skill, tasks, platforms, profiles, `genres.json` vocabulary | yes |
 | `library/<name>/` | shareable exercise: `repo.bundle` (main), `TICKET.md` or `tickets/`, `exercise.json` (spoiler-free), `key.tar.gz` (answer key) | yes, but the key is packed |
-| `tools/` | `install_exercise.sh`, `publish_exercise.py`, `catalog.py`, `export_transcript.py` | yes |
+| `tools/` | `install_exercise.py`, `publish_exercise.py`, `catalog.py`, `export_transcript.py` | yes |
 | `me/exercises/<name>/` | the candidate's repo, its own git repo; `main` = handed-out state; attempts on `attempt_N` | yes |
 | `me/keys/<name>/` | `interviewer_notes.md`, `hidden/`, `key.json`, `exercise.json` | **no**: hidden by `.vscode/settings.json` |
 | `me/progress/` | `profile.md`, `history.md` (the user's own summaries), `sessions.jsonl` (one line per session) | yes |
@@ -43,7 +77,7 @@ candidate would see before the debrief.
 
 - **Build**: "new question", "something I haven't done", "harder", "large", "round 2" → *Building*.
 - **Install**: "run lrucache" where it's in `library/` but not in `me/exercises/` →
-  `sh tools/install_exercise.sh <name>`, then *Running*.
+  `python3 tools/install_exercise.py <name>` (`py` on Windows, see *Platform notes*), then *Running*.
 - **Run**: the exercise is in `me/exercises/` → *Running*.
 - **Retry**: cut the next `attempt_N` from `main` (`git -C me/exercises/<name> switch -c attempt_<N> main`),
   then run. Restore the hand-out from `me/keys/<name>/handout/` first: git-excluded files survive the

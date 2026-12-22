@@ -36,11 +36,11 @@ fi
 
 echo "== every exercise installs cleanly and its handed-out tests pass"
 mkdir -p "$T/root/tools"
-cp tools/install_exercise.sh "$T/root/tools/"
+cp tools/install_exercise.py "$T/root/tools/"
 cp -R library "$T/root/library"
 for bundle in library/*/repo.bundle; do
   name=$(basename "$(dirname "$bundle")")
-  sh "$T/root/tools/install_exercise.sh" "$name"
+  python3 "$T/root/tools/install_exercise.py" "$name"
 done
 
 echo "ok"
