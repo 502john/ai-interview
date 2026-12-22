@@ -23,6 +23,25 @@ jobs:
           if [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE=""; fi
           sh tools/verify.sh
 
+  # Windows users install exercises too: every exercise must install there, on the oldest supported Python.
+  windows-install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install every exercise
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          foreach ($d in Get-ChildItem library -Directory) {
+            if (Test-Path "$($d.FullName)/repo.bundle") {
+              python tools/install_exercise.py $d.Name
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+          }
+
   # Publish the library page to GitHub Pages after the checks pass, on pushes to main only.
   # One-time setup: repo Settings → Pages → Source: GitHub Actions.
   pages:
