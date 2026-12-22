@@ -26,7 +26,7 @@ behaviour, and this file wins on files, branches and logistics.
 A user is new when `me/` doesn't exist yet (a fresh clone), or when they ask what to do or how
 this works. Before doing anything else for them:
 
-1. **Check the tools quietly.** Run `git --version`, then find a Python 3.10+: try `python3`, then
+1. **Check the tools quietly.** Run `git --version`, then find a Python 3.11+: try `python3`, then
    `python`, then `py -3` (on Windows, `python3` is often a Microsoft Store stub). Use the first that
    works for the rest of the session. If git or Python is missing, say exactly what to install
    (Windows: Python from python.org with "Add python.exe to PATH" ticked, and Git for Windows),

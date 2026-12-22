@@ -37,6 +37,8 @@ def remove(path: Path) -> None:
 def main():
     if len(sys.argv) != 2:
         sys.exit("usage: python3 tools/install_exercise.py <name>   (Windows: py ...; see library/README.md)")
+    if sys.version_info < (3, 11):
+        sys.exit(f"Python 3.11 or newer is needed; this is {sys.version.split()[0]}. Install a newer one from python.org.")
     name = sys.argv[1]
     lib, ex, key = ROOT / "library" / name, ROOT / "me/exercises" / name, ROOT / "me/keys" / name
     if not (lib / "repo.bundle").is_file():

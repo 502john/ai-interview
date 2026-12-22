@@ -12,7 +12,7 @@ practice scores don't predict hiring outcomes.
 
 ## Setup
 
-You need three things: **Claude Code**, **Python 3.10+** and **git**.
+You need three things: **Claude Code**, **Python 3.11+** and **git**.
 
 1. **Install the tools.**
    - Claude Code: the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
